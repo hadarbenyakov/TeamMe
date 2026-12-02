@@ -214,6 +214,11 @@ main{position:relative}
 }
 @media (max-width:760px){
   :root{--dtop:104px}
+  .trusted{padding:28px 0}
+  .trusted .marq{margin:0}
+  .logos li{height:30px;padding:0 18px}
+  .logos img{height:20px;max-width:110px}
+  .logos .word{font-size:19px}
   .deco{width:62vw;left:calc(100% - 31vw)}
   .stories__intro br{display:none}
   .foot__links{justify-content:center;gap:12px 26px}
