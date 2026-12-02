@@ -97,15 +97,6 @@ const pxBox = document.getElementById("stories-px");
   else new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { pxBox.classList.add("in"); o.disconnect(); } }), { threshold: 0.2 }).observe(pxBox);
 }
 
-/* ---------- footer word fills the width exactly ---------- */
-const fw = document.getElementById("foot-word"), fws = fw.firstElementChild;
-function fitWord() {
-  fw.style.fontSize = "100px";
-  const avail = fw.parentElement.clientWidth - parseFloat(getComputedStyle(fw.parentElement).paddingLeft) * 2;
-  fw.style.fontSize = (100 * avail / fws.getBoundingClientRect().width).toFixed(2) + "px";
-}
-addEventListener("resize", fitWord); (document.fonts ? document.fonts.ready : Promise.resolve()).then(fitWord); fitWord();
-
 /* ---------- in-page links ---------- */
 document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener("click", e => {
   const id = a.getAttribute("href").slice(1), el = document.getElementById(id);
