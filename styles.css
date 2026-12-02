@@ -43,8 +43,8 @@ main{position:relative}
 .nav__links a:hover{color:var(--lilac)}
 
 /* decoration from the design: one big pixel mark, hero into statement */
-.deco{position:absolute;z-index:0;opacity:1;left:calc(100% - 38vw);top:120px;width:76vw;height:auto;pointer-events:none}
-.deco--state{top:calc(120px - var(--heroH,900px))}
+.deco{position:absolute;z-index:0;opacity:1;left:calc(100% - 38vw);top:var(--dtop,120px);width:76vw;height:auto;pointer-events:none}
+.deco--state{top:calc(var(--dtop,120px) - var(--heroH,900px))}
 
 /* 01 hero */
 .hero{position:relative;overflow:hidden;height:900px;min-height:100svh;max-height:1100px;background:var(--black);display:flex;align-items:center;justify-content:center;padding:0 var(--pad)}
@@ -84,7 +84,7 @@ main{position:relative}
 .when__stick{position:sticky;top:0;height:100vh;min-height:580px;display:flex;align-items:center;padding:0 var(--pad);overflow:hidden}
 .when__in{width:100%;max-width:1328px;margin:0 auto;display:flex;gap:59px;align-items:center;justify-content:space-between}
 .when__title{flex:1;min-width:0;font-family:var(--ham);font-weight:900;font-size:clamp(40px,6.1vw,88px);line-height:1}
-.stack{position:relative;flex:none;width:404px;height:368px;perspective:1200px}
+.stack{position:relative;flex:none;width:min(404px,calc(100% - 10px));height:368px;perspective:1200px}
 .screen{position:absolute;inset:0;background:var(--white);color:var(--ink);display:flex;flex-direction:column;transform-origin:50% 100%;will-change:transform,opacity;box-shadow:10px 10px 0 var(--violet)}
 .chat{box-shadow:10px 10px 0 var(--red)}
 .screen__bar{display:flex;justify-content:space-between;align-items:center;background:#2b2b2b;color:var(--white);padding:12px 18px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;line-height:1.4}
@@ -204,17 +204,27 @@ main{position:relative}
 .js .cards li.in{opacity:1;transform:none}
 
 /* small screens */
+@media (min-width:600px) and (max-width:1000px){
+  .cards li{flex:0 0 calc(50% - 14px)}
+}
 @media (max-width:1000px){
   .when__in{flex-direction:column;align-items:flex-start;gap:36px}
   .state{min-height:0}
   .video{min-height:420px}
 }
 @media (max-width:760px){
+  :root{--dtop:104px}
+  .deco{width:62vw;left:calc(100% - 31vw)}
+  .stories__intro br{display:none}
+  .foot__links{justify-content:center;gap:12px 26px}
+  .foot__bar{flex-direction:column}
+  .strip{height:240px}
+  .strip img{width:72px;margin-right:36px}
+  .when__stick{padding-top:84px;align-items:flex-start}
   .nav{height:64px;padding:10px 18px}
   .nav__logo img{height:34px}
   .nav__links{gap:18px;font-size:18px}
   .hero{min-height:640px}
-  .deco{display:none}
   .form__row{flex-direction:column}
   .foot__cols{gap:48px}
   .strip{gap:28px}
