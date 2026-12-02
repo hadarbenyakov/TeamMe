@@ -61,11 +61,11 @@ function whenFrame() {
   /* 0.00-0.38 the email writes itself, 0.38-0.52 it flips away and the chat swings in, 0.52-0.92 chat writes, reply pops */
   typeTo(tTo, seg(p, 0.02, 0.07)); chip.classList.toggle("is-done", p > 0.07); typeTo(tSub, seg(p, 0.08, 0.16)); typeTo(tBody, seg(p, 0.17, 0.34));
   const s = ease(seg(p, 0.4, 0.54));
-  mailEl.style.transform = `translate3d(${-s * 120}%,${-s * 8}%,0) rotate(${-s * 24}deg) scale(${1 - s * 0.15})`;
+  mailEl.style.transform = `translate3d(${s * 120}%,${-s * 8}%,0) rotate(${s * 24}deg) scale(${1 - s * 0.15})`;
   mailEl.style.opacity = String(1 - clamp((s - 0.55) / 0.45));
   mailEl.style.zIndex = s < 0.5 ? 2 : 1;
   const c = ease(seg(p, 0.44, 0.6)), over = Math.sin(c * Math.PI) * 4;
-  chatEl.style.transform = `translate3d(${(1 - c) * 120}%,${(1 - c) * 8}%,0) rotate(${(1 - c) * 24 - over}deg) scale(${0.85 + c * 0.15})`;
+  chatEl.style.transform = `translate3d(${-(1 - c) * 120}%,${(1 - c) * 8}%,0) rotate(${-(1 - c) * 24 + over}deg) scale(${0.85 + c * 0.15})`;
   chatEl.style.opacity = String(clamp(c * 2));
   chatEl.style.zIndex = c > 0.5 ? 3 : 0;
   typeTo(tQ, seg(p, 0.6, 0.8));
