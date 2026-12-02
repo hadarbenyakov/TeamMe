@@ -59,7 +59,7 @@ function whenFrame() {
   }
   const r = sceneWhen.getBoundingClientRect(), p = clamp(-r.top / (r.height - innerHeight));
   /* 0.00-0.38 the email writes itself, 0.38-0.52 it flips away and the chat swings in, 0.52-0.92 chat writes, reply pops */
-  typeTo(tSub, seg(p, 0.02, 0.1)); typeTo(tTo, seg(p, 0.11, 0.15)); chip.classList.toggle("is-done", p > 0.15); typeTo(tBody, seg(p, 0.16, 0.34));
+  typeTo(tTo, seg(p, 0.02, 0.07)); chip.classList.toggle("is-done", p > 0.07); typeTo(tSub, seg(p, 0.08, 0.16)); typeTo(tBody, seg(p, 0.17, 0.34));
   const s = ease(seg(p, 0.4, 0.54));
   mailEl.style.transform = `translate3d(${-s * 120}%,${-s * 8}%,0) rotate(${-s * 24}deg) scale(${1 - s * 0.15})`;
   mailEl.style.opacity = String(1 - clamp((s - 0.55) / 0.45));
