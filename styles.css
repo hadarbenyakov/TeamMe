@@ -109,8 +109,8 @@ main{position:relative}
 @keyframes blink{50%{opacity:0}}
 
 /* 05 video placeholder */
-.video{background:#DCDCE0;color:var(--ink);min-height:900px;display:flex;align-items:center;justify-content:center}
-.video p{font-family:var(--ham);font-weight:900;font-size:88px;line-height:1}
+.video{background:#DCDCE0;line-height:0}
+.video video{display:block;width:100%;height:auto;max-height:100svh;object-fit:cover}
 
 /* figures strip: runs across the screen */
 .strip{background:var(--white);height:325px;display:flex;align-items:center;overflow:hidden}
@@ -220,7 +220,6 @@ main{position:relative}
 @media (max-width:1000px){
   .when__in{flex-direction:column;align-items:flex-start;gap:36px}
   .state{min-height:0}
-  .video{min-height:420px}
 }
 @media (max-width:760px){
   :root{--dtop:104px;--dw:62vw;--gutter:var(--pad)}
