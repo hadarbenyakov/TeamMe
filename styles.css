@@ -138,10 +138,11 @@ main{position:relative}
 .cta__title{font-family:var(--ham);font-weight:300;font-size:clamp(36px,6.3vw,92px);line-height:1.04;letter-spacing:-.01em;background:linear-gradient(90deg,var(--ink),var(--violet) 80%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .cta__go{align-self:flex-end;display:inline-flex;align-items:center;gap:16px;font-family:var(--ham);font-weight:300;font-size:clamp(20px,2.1vw,30px)}
 .cta__card:focus-visible{outline:3px solid var(--white);outline-offset:4px}
-.cta__card::before{content:"";position:absolute;left:0;right:0;top:0;height:100%;z-index:-1;transform:translateY(-100%);background:linear-gradient(180deg,var(--violet),var(--lilac));transition:transform .8s cubic-bezier(.22,.8,.2,1)}
-.cta__card:hover::before,.cta__card:focus-visible::before{transform:translateY(0)}
-.cta__title{transition:color .5s .1s,transform .8s cubic-bezier(.22,.8,.2,1)}
-.cta__go{transition:color .5s .1s,transform .8s cubic-bezier(.22,.8,.2,1)}
+.cta__px{position:absolute;inset:0;z-index:-1;display:grid;grid-template-columns:repeat(var(--c,12),1fr);grid-template-rows:repeat(var(--r,6),1fr);pointer-events:none}
+.cta__px i{display:block;background:linear-gradient(180deg,var(--red),var(--violet) 50%,var(--lilac)) calc(var(--x) * -1) calc(var(--y) * -1)/var(--W) var(--H) no-repeat;transform:scale(0);transition:transform .4s cubic-bezier(.2,.9,.3,1.25) var(--d,0s)}
+.cta__card:hover .cta__px i,.cta__card:focus-visible .cta__px i{transform:scale(1.03)}
+.cta__title{transition:color .3s .15s}
+.cta__go{transition:color .3s .15s}
 .cta__card:hover .cta__title,.cta__card:focus-visible .cta__title{background:none;color:var(--ink)}
 .cta__card:hover .cta__go,.cta__card:focus-visible .cta__go{color:var(--ink)}
 
@@ -270,6 +271,7 @@ main{position:relative}
   .state{height:auto}.state__stick{position:static;height:auto;min-height:0;padding:100px var(--pad)}
   .state__text .w{opacity:1}
   .js .cards li{opacity:1;transform:none}
+  .cta__px i{transition:none}
   .stories__px i{transform:none;opacity:1}
   .when{height:auto}
   .when__stick{position:static;height:auto;padding:100px var(--pad)}

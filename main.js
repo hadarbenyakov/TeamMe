@@ -151,3 +151,18 @@ document.getElementById("case-close").addEventListener("click", closeCase);
 document.getElementById("case-back").addEventListener("click", closeCase);
 document.getElementById("case-contact").addEventListener("click", () => { const pre = CASES[currentCase]?.prefill; lastTrigger = null; location.href = "contact.html" + (pre ? "?about=" + encodeURIComponent(pre) : ""); });
 document.addEventListener("click", e => { const t = e.target.closest("[data-case]"); if (t) { e.preventDefault(); openCase(t.dataset.case, t); } });
+
+/* ---------- contact card: on hover a field of pixels fills it, red to violet to lilac ---------- */
+const ctaCard = document.querySelector(".cta__card");
+if (ctaCard) {
+  const px = document.createElement("span"); px.className = "cta__px"; px.setAttribute("aria-hidden", "true"); ctaCard.prepend(px);
+  const buildPx = () => {
+    const w = ctaCard.clientWidth, h = ctaCard.clientHeight, size = w < 600 ? 56 : 80;
+    const c = Math.ceil(w / size), r = Math.ceil(h / size), cw = w / c, ch = h / r;
+    px.style.setProperty("--c", c); px.style.setProperty("--r", r); px.style.setProperty("--W", w + "px"); px.style.setProperty("--H", h + "px");
+    let out = "";
+    for (let y = 0; y < r; y++) for (let x = 0; x < c; x++) out += `<i style="--x:${(x * cw).toFixed(1)}px;--y:${(y * ch).toFixed(1)}px;--d:${(rnd() * .5).toFixed(2)}s"></i>`;
+    px.innerHTML = out;
+  };
+  buildPx(); let pxT; addEventListener("resize", () => { clearTimeout(pxT); pxT = setTimeout(buildPx, 150); });
+}
