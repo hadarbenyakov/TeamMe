@@ -118,13 +118,12 @@ main{position:relative}
 .strip img{flex:none;width:98px;height:auto;margin-right:60px}
 
 /* 06 stories */
-.stories{position:relative;z-index:2;background:var(--red);padding:140px var(--pad);display:flex;flex-direction:column;gap:70px}
+.stories{position:relative;z-index:2;background:var(--red);padding:140px var(--pad) clamp(260px,34vw,520px);display:flex;flex-direction:column;gap:70px}
 .stories>.stories__px{--s:clamp(380px,64vw,940px);position:absolute;right:0;bottom:calc(var(--s) * -.3);width:var(--s);aspect-ratio:1;display:grid;grid-template-columns:repeat(14,1fr);grid-template-rows:repeat(14,1fr);pointer-events:none;z-index:0}
-.stories__px i{background:#B93333;transform:scale(0);opacity:0}
-.stories__px.in i{animation:pxin .55s var(--d,0ms) cubic-bezier(.2,.9,.3,1.25) forwards}
-.stories__px.in i.tw{animation:pxin .55s var(--d,0ms) cubic-bezier(.2,.9,.3,1.25) forwards,twink 3.6s var(--t,2s) ease-in-out infinite}
-@keyframes pxin{to{transform:none;opacity:1}}
-@keyframes twink{0%,100%{opacity:1}50%{opacity:.25}}
+.stories__px i{background:#B93333;transform:scale(0);opacity:0;pointer-events:auto}
+.stories__px.in i{opacity:1;transform:none;animation:pxpop .55s var(--d,0ms) cubic-bezier(.2,.9,.3,1.25) backwards;transition:opacity .7s 1.4s,transform .7s 1.4s}
+.stories__px.in i:hover{opacity:0;transform:scale(.3);transition-duration:.18s;transition-delay:0s}
+@keyframes pxpop{from{transform:scale(0);opacity:0}}
 .stories>.stories__intro,.cards{position:relative;z-index:1}
 .stories__intro{max-width:var(--wrap);width:100%;margin:0 auto}
 .stories__intro{font-family:var(--ham);font-weight:400;font-size:clamp(34px,4.45vw,64px);line-height:1.1}
