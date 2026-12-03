@@ -86,11 +86,15 @@ document.querySelectorAll(".cards li").forEach(li => io ? io.observe(li) : li.cl
   const N = 14;
   const field = (box, side) => {
     const cells = [], taken = new Set();
-    const add = (x, y) => { if (x < 0 || y < 0 || x >= N || y >= N || taken.has(x + "," + y)) return; taken.add(x + "," + y); cells.push([x, y]); };
+    const add = (x, y) => { if (x < 0 || y < 0 || x >= N || y >= N + 2 || taken.has(x + "," + y)) return; taken.add(x + "," + y); cells.push([x, y]); };
     // x is counted from the outer edge (0 = the viewport edge); each side has its own run lengths
     for (let y = 4; y < N; y++) {
       const run = side === "r" ? (y - 3) * 0.95 + rnd() * 2 : (y - 4) * 1.0 + rnd() * 2.6;
       for (let x = 0; x < (y >= N - 1 ? N : run); x++) if (x < 2 || rnd() > 0.04) add(x, y);
+    }
+    for (let x = 0; x < N; x++) {                                  // extra squares under the meeting row, scattered like the ones above
+      const edge = 1 - x / N;                                        // x counts from the outer edge: more of them near the edge
+      if (rnd() < 0.2 + edge * 0.5) { add(x, N); if (rnd() < 0.35 + edge * 0.3) add(x, N + 1); }
     }
     for (let k = 0; k < 16; k++) { const y = 1 + Math.floor(rnd() * 9), x = Math.floor(Math.max(0, y - 3) * 0.8 + 1 + rnd() * 3); add(x, y); }   // loose pixels
     box.innerHTML = cells.map(([x, y]) => {
