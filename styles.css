@@ -137,8 +137,12 @@ main{position:relative}
 .cta__card{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:48px;max-width:var(--wrap);margin:0 auto;min-height:clamp(340px,34vw,500px);padding:clamp(28px,4.4vw,64px);border-radius:28px;overflow:hidden;isolation:isolate;color:var(--white);background:#2A2740}
 .cta__title{font-family:var(--ham);font-weight:300;font-size:clamp(36px,6.3vw,92px);line-height:1.04;letter-spacing:-.01em;background:linear-gradient(90deg,var(--lilac),#fff 75%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .cta__go{align-self:flex-end;display:inline-flex;align-items:center;gap:16px;font-family:var(--ham);font-weight:300;font-size:clamp(20px,2.1vw,30px)}
-.cta__go svg{width:44px;height:18px}
 .cta__card:focus-visible{outline:3px solid var(--white);outline-offset:4px}
+.cta__card::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .5s;background:radial-gradient(circle at 78% 45%,rgba(255,255,255,.9) 0,rgba(241,177,255,.6) 24%,rgba(241,177,255,0) 62%),linear-gradient(100deg,var(--violet),#8C6BF8 55%,var(--lilac))}
+.cta__card:hover::before,.cta__card:focus-visible::before{opacity:1}
+.cta__title,.cta__go{transition:color .5s}
+.cta__card:hover .cta__title,.cta__card:focus-visible .cta__title{background:none;color:var(--ink)}
+.cta__card:hover .cta__go,.cta__card:focus-visible .cta__go{color:var(--ink)}
 
 /* contact page */
 .contact{background:#000;padding:clamp(120px,16vh,170px) var(--pad) clamp(64px,10vh,110px)}
@@ -235,7 +239,6 @@ main{position:relative}
   .strip{gap:28px}
   .card{height:auto;min-height:240px}
   .cta__card{border-radius:20px;min-height:360px;gap:36px}
-  .cta__go svg{width:36px}
 }
 
 /* contact page: everything fits in one screen on desktop and tablet */
