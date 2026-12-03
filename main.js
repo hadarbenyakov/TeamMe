@@ -68,7 +68,7 @@ function whenFrame() {
   mailEl.style.opacity = String(1 - clamp((s - 0.55) / 0.45));
   mailEl.style.zIndex = s < 0.5 ? 2 : 1;
   const c = ease(seg(p, 0.44, 0.6)), over = Math.sin(c * Math.PI) * 4;
-  chatEl.style.transform = `translate3d(${-(1 - c) * 120}%,${(1 - c) * 8}%,0) rotate(${-(1 - c) * 24 + over}deg) scale(${0.85 + c * 0.15})`;
+  chatEl.style.transform = `translate3d(${(1 - c) * 120}%,${(1 - c) * 8}%,0) rotate(${(1 - c) * 24 - over}deg) scale(${0.85 + c * 0.15})`;
   chatEl.style.opacity = String(clamp(c * 2));
   chatEl.style.zIndex = c > 0.5 ? 3 : 0;
   typeTo(tQ, seg(p, 0.6, 0.8));
