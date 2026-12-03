@@ -48,6 +48,8 @@ main{position:relative}
 :root{--dw:min(76vw,121.6svh);--dtop:max(76px,13.3svh)}
 .deco{position:absolute;z-index:0;opacity:1;left:calc(100% - var(--dw) / 2);top:var(--dtop);width:var(--dw);height:auto;pointer-events:none}
 .deco--state{top:calc(var(--dtop) - var(--heroH,900px))}
+.deco{animation:decospin 8s infinite}
+@keyframes decospin{0%{transform:rotate(0);animation-timing-function:ease-in-out}50%{transform:rotate(180deg);animation-timing-function:ease-in-out}100%{transform:rotate(360deg)}}
 
 /* 01 hero */
 .hero{position:relative;overflow:hidden;height:100svh;min-height:560px;background:linear-gradient(180deg,var(--white),var(--lilac));color:var(--ink);display:flex;align-items:center;justify-content:flex-start;padding:0 var(--gutter)}
@@ -268,7 +270,7 @@ main{position:relative}
   .page-contact .foot__col--end{align-items:flex-start;text-align:left}
 }
 @media (prefers-reduced-motion:reduce){
-  .logo-star{animation:none}
+  .logo-star,.deco{animation:none}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .ch{opacity:1;transform:none}
