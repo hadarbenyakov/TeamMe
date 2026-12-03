@@ -110,7 +110,6 @@ const CASES = {
   act: { tags: ["ACT Security", "Case study"], title: "ACT Security", facts: [["The company", "Cloud security that removes excess access across the cloud, so attackers have fewer paths in."], ["The story", SOON]], decision: "", prefill: "Something like the ACT Security project." },
   bay: { tags: ["Bay", "Case study"], title: "Bay", facts: [["The company", "A security platform for the AI agents, plugins and extensions now running across a company’s devices and cloud."], ["The story", SOON]], decision: "", prefill: "Something like the Bay project." },
   yad2: { tags: ["Yad2", "Case study"], title: "Yad2", facts: [["The company", "Israel’s marketplace for homes, cars, jobs and second-hand everything."], ["The story", SOON]], decision: "", prefill: "Something like the Yad2 project." },
-  orca: { tags: ["Orca AI", "Case study"], title: "Orca AI", facts: [["The company", "AI-powered vision for ship crews, and insights for the teams who run fleets from shore."], ["The story", SOON]], decision: "", prefill: "Something like the Orca AI project." },
   hibob: {
     tags: ["HiBob", "Employer brand & culture", "Office Spotlights"],
     title: "HiBob has people in a lot of cities. We asked every office the same questions.",
