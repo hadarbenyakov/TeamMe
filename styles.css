@@ -262,6 +262,19 @@ main{position:relative}
   .page-contact .foot__col{font-size:clamp(14px,2svh,18px);gap:4px}
   .page-contact .foot__col--end{align-items:flex-start;text-align:left}
 }
+
+/* contact page: dark purple page, gradient form card */
+.page-contact,.page-contact .contact,.page-contact .foot{background:var(--ink)}
+.page-contact .form{padding:clamp(18px,3.4svh,40px) clamp(20px,3vw,44px);border-radius:24px;color:var(--ink);background:linear-gradient(100deg,var(--violet) 0%,var(--violet) 42%,var(--lilac) 100%)}
+.page-contact .field label{color:rgba(20,16,43,.75)}
+.page-contact .field input,.page-contact .field textarea{color:var(--ink);border-color:rgba(20,16,43,.4)}
+.page-contact .field input::placeholder,.page-contact .field textarea::placeholder{color:rgba(20,16,43,.55)}
+.page-contact .field input:hover,.page-contact .field textarea:hover{border-color:rgba(20,16,43,.75)}
+.page-contact .field input:focus,.page-contact .field textarea:focus{border-color:var(--ink);box-shadow:0 1px 0 var(--ink)}
+.page-contact .field--box textarea:focus{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.page-contact .btn--line{background:var(--ink);border-color:var(--ink);color:var(--white)}
+.page-contact .btn--line:hover{background:var(--white);border-color:var(--white);color:var(--ink)}
+.page-contact .form__status{color:var(--ink)}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
