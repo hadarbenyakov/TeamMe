@@ -239,6 +239,28 @@ main{position:relative}
   .cta__card{border-radius:20px;min-height:360px;gap:36px}
   .cta__go svg{width:36px}
 }
+
+/* contact page: everything fits in one screen on desktop and tablet */
+@media (min-width:761px){
+  .page-contact{height:100svh;display:flex;flex-direction:column;overflow:hidden}
+  .page-contact main{flex:1;min-height:0;display:flex;flex-direction:column}
+  .page-contact .contact{flex:1;min-height:0;display:flex;align-items:center;padding:max(92px,13svh) var(--pad) 2svh}
+  .page-contact .contact__grid{gap:clamp(18px,4svh,44px);height:100%;max-height:100%;justify-content:center}
+  .page-contact .contact__title{font-size:clamp(28px,min(4.6vw,7.6svh),88px);line-height:1.04}
+  .page-contact .form{max-width:none;display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2.6svh,28px) clamp(28px,4vw,64px);min-height:0}
+  .page-contact .form__row{grid-column:1;gap:24px}
+  .page-contact .form>.field:not(.field--box){grid-column:1}
+  .page-contact .field--box{grid-column:2;grid-row:1/3;min-height:0}
+  .page-contact .field--box textarea{flex:1;min-height:0;resize:none}
+  .page-contact .form__end{grid-column:1/-1}
+  .page-contact .field input,.page-contact .field textarea{font-size:clamp(17px,2.4svh,22px)}
+  .page-contact .btn--line{padding:clamp(10px,1.8svh,16px) 26px;font-size:clamp(18px,2.4svh,22px)}
+  .page-contact .foot{display:flex;align-items:center;justify-content:space-between;gap:32px;padding:clamp(12px,2.2svh,22px) var(--pad)}
+  .page-contact .foot__word{order:-1;margin:0;font-size:clamp(30px,6svh,64px);line-height:1;padding:0}
+  .page-contact .foot__cols{display:flex;align-items:center;gap:clamp(28px,4vw,64px);margin:0}
+  .page-contact .foot__col{font-size:clamp(14px,2svh,18px);gap:4px}
+  .page-contact .foot__col--end{align-items:flex-start;text-align:left}
+}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
