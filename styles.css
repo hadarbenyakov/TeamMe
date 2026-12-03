@@ -37,7 +37,7 @@ main{position:relative}
 .btn--ink:hover{background:var(--violet)}
 
 /* nav */
-.nav{position:fixed;z-index:60;top:18px;left:50%;translate:-50% 0;width:min(1317px,calc(100% - 2*var(--pad) + 20px));height:78px;display:flex;align-items:center;justify-content:space-between;padding:18px 27px;border-radius:44px;background:rgba(20,16,43,.9);color:var(--white);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.nav{position:fixed;z-index:60;top:18px;left:50%;translate:-50% 0;width:min(1317px,calc(100% - 2*var(--pad) + 20px));height:78px;display:flex;align-items:center;justify-content:space-between;padding:18px 27px;border-radius:44px;background:rgba(236,236,240,.88);color:var(--ink);box-shadow:0 0 0 1px rgba(20,16,43,.08);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 .nav__logo img{height:42px;width:auto}
 .nav__links{display:flex;gap:34px;font-family:var(--ham);font-weight:300;font-size:22px;line-height:38px}
 
@@ -84,7 +84,7 @@ main{position:relative}
 .when__title{flex:1;min-width:0;font-family:var(--ham);font-weight:900;font-size:clamp(34px,min(6.1vw,9.8svh),200px);line-height:1}
 .stack{position:relative;flex:none;width:min(404px,calc(100% - 10px));height:368px;perspective:1200px}
 .screen{position:absolute;inset:0;background:var(--white);color:var(--ink);border:2px solid var(--ink);display:flex;flex-direction:column;transform-origin:50% 100%;will-change:transform,opacity}
-.screen__bar{display:flex;justify-content:space-between;align-items:center;background:#2b2b2b;color:var(--white);padding:12px 18px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;line-height:1.4}
+.screen__bar{display:flex;justify-content:space-between;align-items:center;background:#E4E4E8;color:var(--ink);padding:12px 18px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;line-height:1.4}
 .dots{display:flex;gap:6px}
 .dots i{width:8px;height:8px;background:var(--lilac)}
 .dots i:nth-child(2){background:var(--red)}
@@ -106,7 +106,7 @@ main{position:relative}
 @keyframes blink{50%{opacity:0}}
 
 /* 05 video placeholder */
-.video{background:#686868;min-height:900px;display:flex;align-items:center;justify-content:center}
+.video{background:#DCDCE0;color:var(--ink);min-height:900px;display:flex;align-items:center;justify-content:center}
 .video p{font-family:var(--ham);font-weight:900;font-size:88px;line-height:1}
 
 /* figures strip: runs across the screen */
@@ -134,8 +134,8 @@ main{position:relative}
 
 /* 07 contact card (home) */
 .cta{position:relative;z-index:1;background:var(--white);padding:calc(clamp(380px,64vw,940px) * .3 + 40px) var(--pad) clamp(56px,8vw,120px)}
-.cta__card{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:48px;max-width:var(--wrap);margin:0 auto;min-height:clamp(340px,34vw,500px);padding:clamp(28px,4.4vw,64px);border-radius:28px;overflow:hidden;isolation:isolate;color:var(--white);background:#2C2C2E}
-.cta__title{font-family:var(--ham);font-weight:300;font-size:clamp(36px,6.3vw,92px);line-height:1.04;letter-spacing:-.01em;background:linear-gradient(90deg,var(--lilac),#fff 75%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cta__card{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:48px;max-width:var(--wrap);margin:0 auto;min-height:clamp(340px,34vw,500px);padding:clamp(28px,4.4vw,64px);border-radius:28px;overflow:hidden;isolation:isolate;color:var(--ink);background:#ECECF0}
+.cta__title{font-family:var(--ham);font-weight:300;font-size:clamp(36px,6.3vw,92px);line-height:1.04;letter-spacing:-.01em;background:linear-gradient(90deg,var(--ink),var(--violet) 80%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .cta__go{align-self:flex-end;display:inline-flex;align-items:center;gap:16px;font-family:var(--ham);font-weight:300;font-size:clamp(20px,2.1vw,30px)}
 .cta__card:focus-visible{outline:3px solid var(--white);outline-offset:4px}
 .cta__card::before{content:"";position:absolute;left:0;right:0;top:0;height:100%;z-index:-1;transform:translateY(-100%);background:linear-gradient(180deg,var(--violet),var(--lilac));transition:transform .8s cubic-bezier(.22,.8,.2,1)}
