@@ -1,4 +1,4 @@
-/* Team Me — landing. PRODUCTION: set CONTACT_EMAIL to the approved address before publishing. */
+/* TeamMe — landing. PRODUCTION: set CONTACT_EMAIL to the approved address before publishing. */
 const CONTACT_EMAIL = ""; // not connected yet
 
 const root = document.documentElement;
@@ -118,7 +118,7 @@ const CASES = {
       ["The moment", "A company with offices in many cities, and an eleventh birthday to mark."],
       ["Who it had to reach", "Candidates in each city, and HiBob’s own people."],
       ["Our angle", "One format, office by office: a city cover, then employees answering the same questions in their own words."],
-      ["What Team Me did", "Office Spotlight photography and carousels, and the 11 years film."]
+      ["What TeamMe did", "Office Spotlight photography and carousels, and the 11 years film."]
     ],
     decision: "Same questions in every city. The answers change by city, so the series does the comparing.",
     prefill: "Something like the HiBob Office Spotlights."
