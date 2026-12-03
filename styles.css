@@ -40,7 +40,6 @@ main{position:relative}
 .nav{position:fixed;z-index:60;top:18px;left:50%;translate:-50% 0;width:min(1317px,calc(100% - 2*var(--pad) + 20px));height:78px;display:flex;align-items:center;justify-content:space-between;padding:18px 27px;border-radius:44px;background:rgba(255,255,255,.2);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 .nav__logo img{height:42px;width:auto}
 .nav__links{display:flex;gap:34px;font-family:var(--ham);font-weight:300;font-size:22px;line-height:38px}
-.nav__links a:hover{color:var(--lilac)}
 
 /* decoration from the design: one big pixel mark, hero into statement */
 :root{--dw:min(76vw,121.6svh);--dtop:max(76px,13.3svh)}
