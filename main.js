@@ -81,22 +81,27 @@ document.querySelectorAll(".cards li").forEach((li, i) => li.style.setProperty("
 const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.15 }) : null;
 document.querySelectorAll(".cards li").forEach(li => io ? io.observe(li) : li.classList.add("in"));
 
-/* ---------- stories: pixel staircase builds itself, then a few pixels twinkle ---------- */
-const pxBox = document.getElementById("stories-px");
+/* ---------- stories: pixels grow in from both sides (each side different) and meet in the middle; hover makes them vanish ---------- */
 {
-  const N = 14, cells = [], taken = new Set();
-  const add = (x, y) => { if (x < 0 || y < 0 || x >= N || y >= N || taken.has(x + "," + y)) return; taken.add(x + "," + y); cells.push([x, y]); };
-  for (let y = 5; y < N; y++) for (let x = 12 - (y - 5); x < N; x++) {
-    const edge = x - (12 - (y - 5)) < 2;                 // keep the diagonal edge solid
-    if (edge || rnd() > 0.14) add(x, y);                 // a few holes inside
-  }
-  for (let k = 0; k < 11; k++) {                         // loose pixels drifting off the edge
-    const y = 1 + Math.floor(rnd() * 7), x = 12 - (y - 5) - 2 - Math.floor(rnd() * 3);
-    add(x, y);
-  }
-  pxBox.innerHTML = cells.map(([x, y]) => `<i style="grid-column:${x + 1};grid-row:${y + 1};--d:${((N - 1 - x) + (N - 1 - y)) * 38}ms;--t:${(1.5 + rnd() * 3).toFixed(2)}s" class="${rnd() < 0.22 ? "tw" : ""}"></i>`).join("");
-  if (reduce || !("IntersectionObserver" in window)) pxBox.classList.add("in");
-  else new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { pxBox.classList.add("in"); o.disconnect(); } }), { threshold: 0.2 }).observe(pxBox);
+  const N = 14;
+  const field = (box, side) => {
+    const cells = [], taken = new Set();
+    const add = (x, y) => { if (x < 0 || y < 0 || x >= N || y >= N || taken.has(x + "," + y)) return; taken.add(x + "," + y); cells.push([x, y]); };
+    // x is counted from the outer edge (0 = the viewport edge); each side has its own run lengths
+    for (let y = 4; y < N; y++) {
+      const run = side === "r" ? (y - 4) * 0.8 + rnd() * 2 : (y - 5) * 0.9 + rnd() * 2.4;
+      for (let x = 0; x < run; x++) if (x < 2 || rnd() > 0.04) add(x, y);
+    }
+    for (let k = 0; k < 16; k++) { const y = 1 + Math.floor(rnd() * 9), x = Math.floor(Math.max(0, y - 3) * 0.8 + 1 + rnd() * 3); add(x, y); }   // loose pixels
+    box.innerHTML = cells.map(([x, y]) => {
+      const col = side === "r" ? N - x : x + 1;
+      return `<i style="grid-column:${col};grid-row:${y + 1};--d:${Math.round((N - y) * 45 + x * 40 + rnd() * 120)}ms"></i>`;
+    }).join("");
+  };
+  const boxes = [["stories-px", "r"], ["stories-px-l", "l"]].map(([id, s]) => { const b = document.getElementById(id); field(b, s); return b; });
+  const show = () => boxes.forEach(b => b.classList.add("in"));
+  if (reduce || !("IntersectionObserver" in window)) show();
+  else new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { show(); o.disconnect(); } }), { threshold: 0.2 }).observe(boxes[0]);
 }
 
 /* ---------- in-page links ---------- */
