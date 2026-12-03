@@ -149,7 +149,7 @@ main{position:relative}
 .contact__grid{display:flex;flex-direction:column;gap:clamp(40px,7vh,72px);width:100%;max-width:var(--wrap);margin:0 auto}
 .contact__intro{display:flex;flex-direction:column;gap:18px}
 .contact__title{font-family:var(--ham);font-weight:900;font-size:clamp(38px,min(7vw,11svh),120px);line-height:1.02;color:var(--white)}
-.contact__title span{display:block;color:var(--red)}
+.contact__title span{display:block;color:var(--white)}
 .contact__sub{display:none}
 .direct{font-family:var(--ham);font-size:22px}
 .form{display:flex;flex-direction:column;gap:30px;max-width:900px;color:var(--white)}
