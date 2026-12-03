@@ -134,14 +134,10 @@ main{position:relative}
 
 /* 07 contact card (home) */
 .cta{position:relative;z-index:1;background:#000;padding:calc(clamp(380px,64vw,940px) * .3 + 40px) var(--pad) clamp(56px,8vw,120px)}
-.cta__card{--mx:78%;--my:45%;position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:48px;max-width:var(--wrap);margin:0 auto;min-height:clamp(340px,34vw,500px);padding:clamp(28px,4.4vw,64px);border-radius:28px;overflow:hidden;isolation:isolate;color:var(--white);background:#2A2740}
-.cta__card::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .5s;background:radial-gradient(circle at var(--mx) var(--my),rgba(255,255,255,.85) 0,rgba(241,177,255,.55) 22%,rgba(241,177,255,0) 60%),linear-gradient(100deg,var(--violet),#8C6BF8 60%,var(--lilac))}
-.cta__card:hover::before,.cta__card:focus-visible::before{opacity:1}
-.cta__title{font-family:var(--ham);font-weight:300;font-size:clamp(36px,6.3vw,92px);line-height:1.04;letter-spacing:-.01em;background:linear-gradient(90deg,var(--lilac),#fff 75%);-webkit-background-clip:text;background-clip:text;color:transparent;transition:filter .5s}
-.cta__card:hover .cta__title,.cta__card:focus-visible .cta__title{background:none;color:var(--white)}
+.cta__card{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:48px;max-width:var(--wrap);margin:0 auto;min-height:clamp(340px,34vw,500px);padding:clamp(28px,4.4vw,64px);border-radius:28px;overflow:hidden;isolation:isolate;color:var(--white);background:#2A2740}
+.cta__title{font-family:var(--ham);font-weight:300;font-size:clamp(36px,6.3vw,92px);line-height:1.04;letter-spacing:-.01em;background:linear-gradient(90deg,var(--lilac),#fff 75%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .cta__go{align-self:flex-end;display:inline-flex;align-items:center;gap:16px;font-family:var(--ham);font-weight:300;font-size:clamp(20px,2.1vw,30px)}
-.cta__go svg{width:44px;height:18px;transition:transform .35s}
-.cta__card:hover .cta__go svg,.cta__card:focus-visible .cta__go svg{transform:translateX(8px)}
+.cta__go svg{width:44px;height:18px}
 .cta__card:focus-visible{outline:3px solid var(--white);outline-offset:4px}
 
 /* contact page */

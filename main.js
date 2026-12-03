@@ -151,11 +151,3 @@ document.getElementById("case-close").addEventListener("click", closeCase);
 document.getElementById("case-back").addEventListener("click", closeCase);
 document.getElementById("case-contact").addEventListener("click", () => { const pre = CASES[currentCase]?.prefill; lastTrigger = null; location.href = "contact.html" + (pre ? "?about=" + encodeURIComponent(pre) : ""); });
 document.addEventListener("click", e => { const t = e.target.closest("[data-case]"); if (t) { e.preventDefault(); openCase(t.dataset.case, t); } });
-
-/* ---------- contact card: glow follows the pointer ---------- */
-const ctaCard = document.querySelector(".cta__card");
-if (ctaCard) ctaCard.addEventListener("pointermove", e => {
-  const r = ctaCard.getBoundingClientRect();
-  ctaCard.style.setProperty("--mx", ((e.clientX - r.left) / r.width * 100).toFixed(1) + "%");
-  ctaCard.style.setProperty("--my", ((e.clientY - r.top) / r.height * 100).toFixed(1) + "%");
-});
