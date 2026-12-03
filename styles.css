@@ -84,8 +84,7 @@ main{position:relative}
 .when__in{width:100%;max-width:1328px;margin:0 auto;display:flex;gap:59px;align-items:center;justify-content:space-between}
 .when__title{flex:1;min-width:0;font-family:var(--ham);font-weight:900;font-size:clamp(34px,min(6.1vw,9.8svh),200px);line-height:1}
 .stack{position:relative;flex:none;width:min(404px,calc(100% - 10px));height:368px;perspective:1200px}
-.screen{position:absolute;inset:0;background:var(--white);color:var(--ink);display:flex;flex-direction:column;transform-origin:50% 100%;will-change:transform,opacity;box-shadow:10px 10px 0 var(--violet)}
-.chat{box-shadow:10px 10px 0 var(--red)}
+.screen{position:absolute;inset:0;background:var(--white);color:var(--ink);display:flex;flex-direction:column;transform-origin:50% 100%;will-change:transform,opacity}
 .screen__bar{display:flex;justify-content:space-between;align-items:center;background:#2b2b2b;color:var(--white);padding:12px 18px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;line-height:1.4}
 .dots{display:flex;gap:6px}
 .dots i{width:8px;height:8px;background:var(--lilac)}
@@ -94,8 +93,7 @@ main{position:relative}
 .mail__row{display:flex;gap:14px;align-items:center;padding:12px 18px;border-bottom:3px solid #F2EEFF;min-height:49px}
 .mail__k{width:78px;flex:none;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#8a82b0;line-height:1.4}
 .mail__row:first-of-type .mail__k{width:auto}
-.mail__chip{font-family:var(--ham);font-size:15px;line-height:1;min-height:23px}
-.mail__chip.is-done{background:var(--lilac);padding:4px 8px}
+.mail__chip{display:inline-block;box-sizing:border-box;font-family:var(--ham);font-size:15px;line-height:1;min-height:23px;padding:4px 8px;white-space:nowrap;background:linear-gradient(var(--lilac),var(--lilac)) no-repeat left center/var(--m,0%) 100%}
 .mail__subject{font-family:var(--ham);font-size:16px;line-height:1.4}
 .mail__body{padding:18px;font-size:13px;line-height:1.4;flex:1}
 .mail__send{padding:0 18px 18px}

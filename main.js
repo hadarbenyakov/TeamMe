@@ -51,15 +51,18 @@ function typeTo(el, t) {
   if (el.textContent.length !== n) el.textContent = full.slice(0, n);
   el.classList.toggle("is-typing", t > 0 && t < 1);
 }
+/* reserve the chip's final width so the marker never moves the text */
+const sizeChip = () => { const t = tTo.textContent; chip.style.width = ""; tTo.textContent = tTo.dataset.text; chip.style.width = chip.offsetWidth + "px"; tTo.textContent = t; };
+sizeChip(); addEventListener("resize", sizeChip); if (document.fonts) document.fonts.ready.then(sizeChip);
 const stackLive = () => !reduce && getComputedStyle(sceneWhen.querySelector(".when__stick")).position === "sticky";
 function whenFrame() {
   if (!stackLive()) {
     [tTo, tSub, tBody, tQ].forEach(e => e.textContent = e.dataset.text);
-    chip.classList.add("is-done"); mailEl.removeAttribute("style"); chatEl.removeAttribute("style"); return;
+    chip.style.setProperty("--m", "100%"); mailEl.removeAttribute("style"); chatEl.removeAttribute("style"); return;
   }
   const r = sceneWhen.getBoundingClientRect(), p = clamp(-r.top / (r.height - innerHeight));
   /* 0.00-0.38 the email writes itself, 0.38-0.52 it flips away and the chat swings in, 0.52-0.92 chat writes, reply pops */
-  typeTo(tSub, seg(p, 0.02, 0.1)); typeTo(tBody, seg(p, 0.11, 0.28)); typeTo(tTo, seg(p, 0.3, 0.37)); chip.classList.toggle("is-done", p > 0.37);
+  chip.style.setProperty("--m", ease(seg(p, 0.02, 0.07)) * 100 + "%"); typeTo(tTo, seg(p, 0.06, 0.11)); typeTo(tSub, seg(p, 0.12, 0.2)); typeTo(tBody, seg(p, 0.21, 0.36));
   const s = ease(seg(p, 0.4, 0.54));
   mailEl.style.transform = `translate3d(${s * 120}%,${-s * 8}%,0) rotate(${s * 24}deg) scale(${1 - s * 0.15})`;
   mailEl.style.opacity = String(1 - clamp((s - 0.55) / 0.45));
