@@ -43,8 +43,9 @@ main{position:relative}
 .nav__links a:hover{color:var(--lilac)}
 
 /* decoration from the design: one big pixel mark, hero into statement */
-.deco{position:absolute;z-index:0;opacity:1;left:calc(100% - 38vw);top:var(--dtop,120px);width:76vw;height:auto;pointer-events:none}
-.deco--state{top:calc(var(--dtop,120px) - var(--heroH,900px))}
+:root{--dw:min(76vw,121.6svh);--dtop:max(76px,13.3svh)}
+.deco{position:absolute;z-index:0;opacity:1;left:calc(100% - var(--dw) / 2);top:var(--dtop);width:var(--dw);height:auto;pointer-events:none}
+.deco--state{top:calc(var(--dtop) - var(--heroH,900px))}
 
 /* 01 hero */
 .hero{position:relative;overflow:hidden;height:100svh;min-height:560px;background:var(--black);display:flex;align-items:center;justify-content:center;padding:0 var(--pad)}
@@ -214,13 +215,13 @@ main{position:relative}
   .video{min-height:420px}
 }
 @media (max-width:760px){
-  :root{--dtop:104px}
+  :root{--dtop:104px;--dw:62vw}
   .trusted{padding:28px 0}
   .trusted .marq{margin:0}
   .logos li{height:30px;padding:0 18px}
   .logos img{height:20px;max-width:110px}
   .logos .word{font-size:19px}
-  .deco{width:62vw;left:calc(100% - 31vw)}
+  .deco{--dw:62vw}
   .stories__intro br{display:none}
   .foot__links{justify-content:center;gap:12px 26px}
   .foot__bar{flex-direction:column}
