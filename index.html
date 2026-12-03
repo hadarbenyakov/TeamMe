@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="styles.css?v=10">
+<link rel="stylesheet" href="styles.css?v=12">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -18,7 +18,7 @@
   <div class="nav__links">
     <a href="#studio">Studio</a>
     <a href="#stories">Stories</a>
-    <a href="#contact">Contact</a>
+    <a href="contact.html">Contact</a>
   </div>
 </nav>
 
@@ -31,7 +31,7 @@
       <h1 class="hero__title" id="hero-title">Ready to make your people your strongest asset?</h1>
       <div class="hero__sub">
         <p>Hi, we’re TeamMe.<br>A branding studio that starts with people.</p>
-        <a class="btn btn--white" href="#contact">Let’s Work Together</a>
+        <a class="btn btn--white" href="contact.html">Let’s Work Together</a>
       </div>
     </div>
   </section>
@@ -90,22 +90,12 @@
     </ul>
   </section>
 
-  <!-- 07 Contact -->
-  <section class="contact" id="contact" aria-labelledby="contact-title">
-    <h2 class="contact__title" id="contact-title"><span class="c-ink">Have a date and<br>an open question?</span><br><span class="c-white">That’s enough to start.</span></h2>
-    <form class="form" id="contact-form" novalidate>
-      <div class="form__row">
-        <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required></div>
-        <div class="field"><label for="f-company">Company</label><input id="f-company" name="company" autocomplete="organization"></div>
-      </div>
-      <div class="field"><label for="f-what">What’s coming up?</label><textarea id="f-what" name="what" rows="3" required placeholder="A launch in March, a brand film, a careers page that needs real people…"></textarea></div>
-      <div class="field"><label for="f-date">Any date we should know about?</label><input id="f-date" name="date" placeholder="e.g. announcement on 14 April"></div>
-      <div class="form__end">
-        <button class="btn btn--ink" type="submit">Send to TeamMe</button>
-        <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
-      </div>
-    </form>
-    <p class="direct" id="direct" hidden><span id="direct-mail"></span></p>
+  <!-- 07 Contact: one card that opens the contact page -->
+  <section class="cta" id="contact" aria-label="Start a project">
+    <a class="cta__card" href="contact.html">
+      <span class="cta__title">Let the world<br>meet your people.</span>
+      <span class="cta__go">Start a project <svg viewBox="0 0 48 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M0 10h44M35 1l9 9-9 9"/></svg></span>
+    </a>
   </section>
 
   <!-- 08 Footer -->
@@ -122,9 +112,9 @@
         <span class="foot__follow">Follow us</span>
       </div>
       <i class="foot__div" id="foot-div" aria-hidden="true" hidden></i>
-      <a class="foot__mail" id="foot-mail" href="#contact" hidden></a>
+      <a class="foot__mail" id="foot-mail" href="contact.html" hidden></a>
       <i class="foot__div" aria-hidden="true"></i>
-      <nav class="foot__links" aria-label="Footer"><a href="#stories">Stories</a><a href="#contact">Start a project</a></nav>
+      <nav class="foot__links" aria-label="Footer"><a href="#stories">Stories</a><a href="contact.html">Start a project</a></nav>
     </div>
     <p class="label foot__legal">© 2026 TeamMe · A branding studio that starts with people</p>
   </footer>
@@ -146,6 +136,7 @@
   </div>
 </dialog>
 
-<script src="main.js?v=10"></script>
+<script src="config.js"></script>
+<script src="main.js?v=11"></script>
 </body>
 </html>

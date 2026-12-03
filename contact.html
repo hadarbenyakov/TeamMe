@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Start a project — TeamMe</title>
+<meta name="description" content="Tell TeamMe what’s coming up.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css?v=12">
+</head>
+<body class="page-contact">
+<nav class="nav" aria-label="Main">
+  <a class="nav__logo" href="index.html" aria-label="TeamMe, back to top"><img src="brand/nav-logo.svg" alt="" width="24" height="42"></a>
+  <div class="nav__links">
+    <a href="index.html#studio">Studio</a>
+    <a href="index.html#stories">Stories</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</nav>
+
+<main id="main">
+  <section class="contact" id="contact" aria-labelledby="contact-title">
+    <h2 class="contact__title" id="contact-title"><span class="c-ink">Have a date and<br>an open question?</span><br><span class="c-white">That’s enough to start.</span></h2>
+    <form class="form" id="contact-form" novalidate>
+      <div class="form__row">
+        <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="f-company">Company</label><input id="f-company" name="company" autocomplete="organization"></div>
+      </div>
+      <div class="field"><label for="f-what">What’s coming up?</label><textarea id="f-what" name="what" rows="3" required placeholder="A launch in March, a brand film, a careers page that needs real people…"></textarea></div>
+      <div class="field"><label for="f-date">Any date we should know about?</label><input id="f-date" name="date" placeholder="e.g. announcement on 14 April"></div>
+      <div class="form__end">
+        <button class="btn btn--ink" type="submit">Send to TeamMe</button>
+        <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+    <p class="direct" id="direct" hidden><span id="direct-mail"></span></p>
+  </section>
+
+  <!-- 08 Footer -->
+  <footer class="foot">
+    <div class="foot__brand">
+    <svg class="foot__logo" viewBox="215 205 290 510" aria-hidden="true"><polygon fill="currentColor" points="360,217 377,269 429,250 399,296 446,325 391,330 398,384 360,345 322,384 329,330 274,325 321,296 291,250 343,269"/><rect fill="currentColor" x="224" y="415" width="273" height="35"/><rect fill="currentColor" x="346" y="450" width="35" height="130"/><polygon fill="currentColor" points="224,705 224,506 259,506 362,578 465,506 497,506 497,705 461,705 461,548 362,616 260,548 260,705"/></svg>
+    <p class="foot__word" id="foot-word" aria-hidden="true"><span>TEAMME</span></p>
+    </div>
+    <div class="foot__bar">
+      <div class="foot__social">
+        <!-- TODO: replace the # links with the studio's real LinkedIn and Instagram pages -->
+        <a href="#" aria-label="TeamMe on LinkedIn" class="soc"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+        <a href="#" aria-label="TeamMe on Instagram" class="soc"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.7" cy="6.3" r="1.1" fill="currentColor" stroke="none"/></svg></a>
+        <span class="foot__follow">Follow us</span>
+      </div>
+      <i class="foot__div" id="foot-div" aria-hidden="true" hidden></i>
+      <a class="foot__mail" id="foot-mail" href="contact.html" hidden></a>
+      <i class="foot__div" aria-hidden="true"></i>
+      <nav class="foot__links" aria-label="Footer"><a href="index.html#stories">Stories</a><a href="contact.html">Start a project</a></nav>
+    </div>
+    <p class="label foot__legal">© 2026 TeamMe · A branding studio that starts with people</p>
+  </footer>
+</main>
+<script src="config.js"></script>
+<script src="contact.js"></script>
+</body>
+</html>

@@ -1,5 +1,4 @@
-/* TeamMe — landing. PRODUCTION: set CONTACT_EMAIL to the approved address before publishing. */
-const CONTACT_EMAIL = ""; // not connected yet
+/* TeamMe — landing. The contact address lives in config.js. */
 
 const root = document.documentElement;
 root.classList.add("js");
@@ -150,25 +149,13 @@ dlg.addEventListener("close", () => {
 dlg.addEventListener("click", e => { if (e.target === dlg) closeCase(); });
 document.getElementById("case-close").addEventListener("click", closeCase);
 document.getElementById("case-back").addEventListener("click", closeCase);
-document.getElementById("case-contact").addEventListener("click", () => { const pre = CASES[currentCase]?.prefill; lastTrigger = null; closeCase(); goContact(pre); });
+document.getElementById("case-contact").addEventListener("click", () => { const pre = CASES[currentCase]?.prefill; lastTrigger = null; location.href = "contact.html" + (pre ? "?about=" + encodeURIComponent(pre) : ""); });
 document.addEventListener("click", e => { const t = e.target.closest("[data-case]"); if (t) { e.preventDefault(); openCase(t.dataset.case, t); } });
 
-/* ---------- contact ---------- */
-const what = document.getElementById("f-what");
-function goContact(prefill) {
-  if (prefill && !what.value.trim()) what.value = prefill + " ";
-  scrollTo({ top: document.getElementById("contact").getBoundingClientRect().top + scrollY, behavior: reduce ? "auto" : "smooth" });
-  setTimeout(() => document.getElementById("f-name").focus({ preventScroll: true }), reduce ? 0 : 700);
-}
-if (CONTACT_EMAIL) { const fm = document.getElementById("foot-mail"); fm.textContent = CONTACT_EMAIL; fm.href = "mailto:" + CONTACT_EMAIL; fm.hidden = false; document.getElementById("foot-div").hidden = false; document.getElementById("direct-mail").textContent = CONTACT_EMAIL; document.getElementById("direct").hidden = false; }
-const form = document.getElementById("contact-form"), status = document.getElementById("form-status");
-form.addEventListener("submit", e => {
-  e.preventDefault();
-  const d = Object.fromEntries(new FormData(form));
-  if (!d.name.trim() || !d.what.trim()) { status.textContent = "Add your name and a line about what’s coming up."; (!d.name.trim() ? form.name : form.what).focus(); return; }
-  if (!CONTACT_EMAIL) { status.textContent = "Preview only: the studio’s contact address isn’t connected yet, so nothing was sent."; return; }
-  const subject = `New project${d.company ? " · " + d.company : ""}`;
-  const body = `${d.what}\n\nDate: ${d.date || "—"}\n\n${d.name}${d.company ? ", " + d.company : ""}`;
-  location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  status.textContent = `Your email app should open with the message ready. If it doesn’t, write to ${CONTACT_EMAIL}.`;
+/* ---------- contact card: glow follows the pointer ---------- */
+const ctaCard = document.querySelector(".cta__card");
+if (ctaCard) ctaCard.addEventListener("pointermove", e => {
+  const r = ctaCard.getBoundingClientRect();
+  ctaCard.style.setProperty("--mx", ((e.clientX - r.left) / r.width * 100).toFixed(1) + "%");
+  ctaCard.style.setProperty("--my", ((e.clientY - r.top) / r.height * 100).toFixed(1) + "%");
 });
