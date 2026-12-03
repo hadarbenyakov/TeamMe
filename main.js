@@ -89,8 +89,8 @@ document.querySelectorAll(".cards li").forEach(li => io ? io.observe(li) : li.cl
     const add = (x, y) => { if (x < 0 || y < 0 || x >= N || y >= N || taken.has(x + "," + y)) return; taken.add(x + "," + y); cells.push([x, y]); };
     // x is counted from the outer edge (0 = the viewport edge); each side has its own run lengths
     for (let y = 4; y < N; y++) {
-      const run = side === "r" ? (y - 4) * 0.8 + rnd() * 2 : (y - 5) * 0.9 + rnd() * 2.4;
-      for (let x = 0; x < run; x++) if (x < 2 || rnd() > 0.04) add(x, y);
+      const run = side === "r" ? (y - 3) * 0.95 + rnd() * 2 : (y - 4) * 1.0 + rnd() * 2.6;
+      for (let x = 0; x < (y >= N - 1 ? N : run); x++) if (x < 2 || rnd() > 0.04) add(x, y);
     }
     for (let k = 0; k < 16; k++) { const y = 1 + Math.floor(rnd() * 9), x = Math.floor(Math.max(0, y - 3) * 0.8 + 1 + rnd() * 3); add(x, y); }   // loose pixels
     box.innerHTML = cells.map(([x, y]) => {
@@ -99,6 +99,14 @@ document.querySelectorAll(".cards li").forEach(li => io ? io.observe(li) : li.cl
     }).join("");
   };
   const boxes = [["stories-px", "r"], ["stories-px-l", "l"]].map(([id, s]) => { const b = document.getElementById(id); field(b, s); return b; });
+  const hit = el => { if (!el || el.tagName !== "I" || !el.parentNode.classList.contains("stories__px") || el.classList.contains("gone")) return; el.classList.add("gone"); setTimeout(() => el.classList.remove("gone"), 1800); };
+  let lx = null, ly = null;
+  addEventListener("pointermove", e => {
+    if (e.pointerType === "touch") return;
+    const x = e.clientX, y = e.clientY, n = lx === null ? 1 : Math.max(1, Math.ceil(Math.hypot(x - lx, y - ly) / 16));
+    for (let k = 1; k <= n; k++) hit(document.elementFromPoint(lx === null ? x : lx + (x - lx) * k / n, ly === null ? y : ly + (y - ly) * k / n));
+    lx = x; ly = y;
+  }, { passive: true });
   const show = () => boxes.forEach(b => b.classList.add("in"));
   if (reduce || !("IntersectionObserver" in window)) show();
   else new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { show(); o.disconnect(); } }), { threshold: 0.2 }).observe(boxes[0]);
