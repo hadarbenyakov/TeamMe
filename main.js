@@ -103,6 +103,18 @@ document.querySelectorAll(".cards li").forEach(li => io ? io.observe(li) : li.cl
     }).join("");
   };
   const boxes = [["stories-px", "r"], ["stories-px-l", "l"]].map(([id, s]) => { const b = document.getElementById(id); field(b, s); return b; });
+  const timers = new WeakMap();
+  const hit = el => {
+    if (!el || el.tagName !== "I" || !el.parentNode.classList.contains("stories__px")) return;
+    el.classList.add("gone"); clearTimeout(timers.get(el));
+    timers.set(el, setTimeout(() => el.classList.remove("gone"), 2000));         // touching is enough: it shrinks fully, comes back after 2s
+  };
+  let lx = null, ly = null;
+  addEventListener("pointermove", e => {
+    const x = e.clientX, y = e.clientY, n = lx === null ? 1 : Math.max(1, Math.ceil(Math.hypot(x - lx, y - ly) / 12));
+    for (let k = 1; k <= n; k++) hit(document.elementFromPoint(lx === null ? x : lx + (x - lx) * k / n, ly === null ? y : ly + (y - ly) * k / n));
+    lx = x; ly = y;
+  }, { passive: true });
   const show = () => boxes.forEach(b => b.classList.add("in"));
   if (reduce || !("IntersectionObserver" in window)) show();
   else new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { show(); o.disconnect(); } }), { threshold: 0.2 }).observe(boxes[0]);
