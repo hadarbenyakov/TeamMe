@@ -113,9 +113,10 @@ main{position:relative}
 .video video{display:block;width:100%;height:auto;max-height:100svh;object-fit:cover}
 
 /* figures strip: runs across the screen */
-.strip{background:var(--white);height:325px;display:flex;align-items:center;overflow:hidden}
-.strip .marq__track{animation-duration:40s}
-.strip img{flex:none;width:98px;height:auto;margin-right:60px}
+.strip{background:var(--white);height:150px;display:flex;align-items:center;overflow:hidden}
+.strip .marq__track{animation-duration:16s}
+.strip:hover .marq__track{animation-play-state:paused}
+.strip img{flex:none;width:46px;height:auto;margin-right:34px}
 
 /* 06 stories */
 .stories{position:relative;z-index:2;background:var(--red);padding:140px var(--pad) clamp(260px,34vw,520px);display:flex;flex-direction:column;gap:70px}
@@ -228,8 +229,8 @@ main{position:relative}
   .stories__intro br{display:none}
   .foot__cols{grid-template-columns:1fr 1fr}
   .foot__col--end{grid-column:1/-1;align-items:flex-start;text-align:left}
-  .strip{height:240px}
-  .strip img{width:72px;margin-right:36px}
+  .strip{height:110px}
+  .strip img{width:34px;margin-right:24px}
   .when__stick{padding-top:84px;align-items:flex-start}
   .nav{height:64px;padding:10px 18px}
   .nav__logo svg{height:34px}
