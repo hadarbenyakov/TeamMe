@@ -38,19 +38,21 @@
     }
     // 2. sample it on a grid: every filled cell becomes a little person
     const step = Math.max(8, fs / 6.5), data = o.getImageData(0, 0, off.width, off.height).data;
-    fh = step * 2.6; fw = fh * 98 / 173.5;
+    fh = step * 3.6; fw = fh * 98 / 173.5;
     people = [];
     for (let y = step / 2; y < off.height; y += step) for (let x = step / 2; x < off.width; x += step) {
       if (data[((Math.round(y) * off.width) + Math.round(x)) * 4 + 3] > 120) {
         people.push({ x, y, vx: 0, vy: 0, wait: rnd(0, .5), state: "hold", dir: Math.random() < .5 ? -1 : 1, sp: rnd(40, 110), ph: rnd(0, 6.3), turn: rnd(.6, 3), floor: H - fh / 2, big: 1, tx: rnd(0, W) });
       }
     }
+    // keep only about 20, spread evenly over the letters
+    const N = 20; if (people.length > N) { const all = people; people = []; for (let i = 0; i < N; i++) people.push(all[Math.floor((i + .5) * all.length / N)]); }
     // the logo star becomes one bigger person
     const st = word.querySelector(".foot__star");
-    if (st) { const r = st.getBoundingClientRect(), k = 2.4;
+    if (st) { const r = st.getBoundingClientRect(), k = 1.6;
       people.push({ x: r.left - fr.left + r.width / 2, y: r.top - wr.top + PAD + r.height / 2, vx: 0, vy: 0, wait: .3, state: "hold", dir: 1, sp: 22, ph: 0, turn: 2, floor: H - fh * k / 2, big: k, tx: W * .5 }); }
     // sprite
-    sprite = document.createElement("canvas"); sprite.width = Math.ceil(fw * 2.4 * dpr); sprite.height = Math.ceil(fh * 2.4 * dpr);
+    sprite = document.createElement("canvas"); sprite.width = Math.ceil(fw * 1.6 * dpr); sprite.height = Math.ceil(fh * 1.6 * dpr);
     const draw = () => sprite.getContext("2d").drawImage(fig, 0, 0, sprite.width, sprite.height);
     fig.complete ? draw() : fig.addEventListener("load", draw, { once: true });
   };
