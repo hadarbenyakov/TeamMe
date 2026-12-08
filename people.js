@@ -10,12 +10,13 @@
   const fig = new Image(); fig.src = "brand/figure-strip.svg";
   const rnd = (a, b) => a + Math.random() * (b - a);
 
-  let people = [], W = 0, H = 0, dpr = 1, running = false, raf = 0, last = 0, t0 = 0, sprite = null, fw = 0, fh = 0;
+  let PAD = 0, people = [], W = 0, H = 0, dpr = 1, running = false, raf = 0, last = 0, t0 = 0, sprite = null, fw = 0, fh = 0;
 
   const build = () => {
     const fr = foot.getBoundingClientRect(), wr = word.getBoundingClientRect();
     dpr = Math.min(2, devicePixelRatio || 1);
-    W = fr.width; H = wr.height; const top = wr.top - fr.top;
+    const fs0 = parseFloat(getComputedStyle(word).fontSize); PAD = Math.round(fs0 * .6);
+    W = fr.width; H = wr.height + PAD; const top = wr.top - fr.top - PAD;
     cvs.style.cssText = `top:${top}px;left:0;width:${W}px;height:${H}px`;
     cvs.width = Math.round(W * dpr); cvs.height = Math.round(H * dpr);
 
@@ -32,7 +33,7 @@
         if (!s[i].trim()) continue;
         rg.setStart(n, i); rg.setEnd(n, i + 1);
         const r = rg.getBoundingClientRect();
-        o.fillText(s[i], r.left - fr.left, r.top - wr.top + r.height / 2 + fs * 0.04);
+        o.fillText(s[i], r.left - fr.left, r.top - wr.top + PAD + r.height / 2 + fs * 0.04);
       }
     }
     // 2. sample it on a grid: every filled cell becomes a little person
@@ -41,13 +42,13 @@
     people = [];
     for (let y = step / 2; y < off.height; y += step) for (let x = step / 2; x < off.width; x += step) {
       if (data[((Math.round(y) * off.width) + Math.round(x)) * 4 + 3] > 120) {
-        people.push({ x, y, vx: 0, vy: 0, wait: rnd(0, 1.1), state: "hold", dir: Math.random() < .5 ? -1 : 1, sp: rnd(40, 110), ph: rnd(0, 6.3), turn: rnd(.6, 3), floor: H - fh / 2, big: 1, tx: rnd(0, W) });
+        people.push({ x, y, vx: 0, vy: 0, wait: x / W * .9 + rnd(0, .35), state: "hold", dir: Math.random() < .5 ? -1 : 1, sp: rnd(40, 110), ph: rnd(0, 6.3), turn: rnd(.6, 3), floor: H - fh / 2, big: 1, tx: rnd(0, W) });
       }
     }
     // the logo star becomes one bigger person
     const st = word.querySelector(".foot__star");
     if (st) { const r = st.getBoundingClientRect(), k = 2.4;
-      people.push({ x: r.left - fr.left + r.width / 2, y: r.top - wr.top + r.height / 2, vx: 0, vy: 0, wait: rnd(.2, .8), state: "hold", dir: 1, sp: 22, ph: 0, turn: 2, floor: H - fh * k / 2, big: k, tx: W * .5 }); }
+      people.push({ x: r.left - fr.left + r.width / 2, y: r.top - wr.top + PAD + r.height / 2, vx: 0, vy: 0, wait: .3, state: "hold", dir: 1, sp: 22, ph: 0, turn: 2, floor: H - fh * k / 2, big: k, tx: W * .5 }); }
     // sprite
     sprite = document.createElement("canvas"); sprite.width = Math.ceil(fw * 2.4 * dpr); sprite.height = Math.ceil(fh * 2.4 * dpr);
     const draw = () => sprite.getContext("2d").drawImage(fig, 0, 0, sprite.width, sprite.height);

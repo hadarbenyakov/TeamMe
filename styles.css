@@ -314,3 +314,5 @@ main{position:relative}
 .foot__people.is-on{opacity:1}
 .foot__word.is-people .foot__mark{color:transparent}
 .foot__word.is-people .foot__star{color:transparent}
+.foot__mark,.foot__star{transition:color .45s ease}
+.foot__people{transition:opacity .45s ease}
