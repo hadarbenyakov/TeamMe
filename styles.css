@@ -313,4 +313,4 @@ main{position:relative}
 .foot__people{position:absolute;pointer-events:none;opacity:0;transition:opacity .2s}
 .foot__people.is-on{opacity:1}
 .foot__word.is-people .foot__mark{color:transparent}
-.foot__word.is-people .foot__star{color:var(--red)}
+.foot__word.is-people .foot__star{color:transparent}
