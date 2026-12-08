@@ -64,7 +64,9 @@
 .words{padding:clamp(80px,10vw,150px) var(--cs-pad)}
 .words>*{max-width:var(--cs-wrap);margin-left:auto;margin-right:auto}
 .words__fig{margin-top:clamp(24px,3vw,44px);margin-bottom:0}
-.words blockquote{font-family:var(--ham);font-weight:500;font-size:clamp(26px,3.5vw,54px);line-height:1.15;letter-spacing:-.005em;max-width:24em}
+.words blockquote{font-family:var(--ham);font-weight:400;font-size:clamp(30px,5.2vw,86px);line-height:1;letter-spacing:0;max-width:19em}
+.words blockquote .w{opacity:.22;transition:opacity .35s}
+.words blockquote .w.is-lit{opacity:1}
 .words figcaption{display:flex;align-items:center;gap:18px;margin-top:clamp(24px,3vw,40px);font-size:clamp(15px,1.3vw,19px);line-height:1.35}
 .words figcaption img{width:72px;height:72px;object-fit:cover}
 

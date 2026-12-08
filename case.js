@@ -53,3 +53,20 @@ document.querySelectorAll(".film--tall").forEach(b => {
   });
   b.addEventListener("pointerleave", () => { if (!v) return; v.pause(); b.classList.remove("is-playing"); try { v.currentTime = 0; } catch (_) {} });
 });
+
+/* the quote runs like the statement on the home page: words light up as you scroll */
+{
+  const q = document.querySelector(".words blockquote");
+  if (q) {
+    q.innerHTML = q.textContent.trim().split(/\s+/).map(w => `<span class="w">${w}</span>`).join(" ");
+    const ws = [...q.querySelectorAll(".w")];
+    const frame = () => {
+      if (reduce) { ws.forEach(w => w.classList.add("is-lit")); return; }
+      const r = q.getBoundingClientRect(), vh = innerHeight;
+      const p = Math.min(1, Math.max(0, (vh * 0.78 - r.top) / (r.height + vh * 0.2)));
+      const n = Math.round(p * ws.length);
+      ws.forEach((w, i) => w.classList.toggle("is-lit", i < n));
+    };
+    addEventListener("scroll", frame, { passive: true }); addEventListener("resize", frame); frame();
+  }
+}
