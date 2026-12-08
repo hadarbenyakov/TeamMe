@@ -36,18 +36,18 @@
       }
     }
     // 2. sample it on a grid: every filled cell becomes a little person
-    const step = Math.max(8, fs / 10), data = o.getImageData(0, 0, off.width, off.height).data;
-    fh = step * 2.3; fw = fh * 98 / 173.5;
+    const step = Math.max(8, fs / 6.5), data = o.getImageData(0, 0, off.width, off.height).data;
+    fh = step * 2.6; fw = fh * 98 / 173.5;
     people = [];
     for (let y = step / 2; y < off.height; y += step) for (let x = step / 2; x < off.width; x += step) {
       if (data[((Math.round(y) * off.width) + Math.round(x)) * 4 + 3] > 120) {
-        people.push({ x, y, vx: 0, vy: 0, wait: rnd(0, 1.1), state: "hold", dir: Math.random() < .5 ? -1 : 1, sp: rnd(14, 42), ph: rnd(0, 6.3), turn: rnd(.6, 3), floor: H - fh / 2, big: 1 });
+        people.push({ x, y, vx: 0, vy: 0, wait: rnd(0, 1.1), state: "hold", dir: Math.random() < .5 ? -1 : 1, sp: rnd(40, 110), ph: rnd(0, 6.3), turn: rnd(.6, 3), floor: H - fh / 2, big: 1, tx: rnd(0, W) });
       }
     }
     // the logo star becomes one bigger person
     const st = word.querySelector(".foot__star");
     if (st) { const r = st.getBoundingClientRect(), k = 2.4;
-      people.push({ x: r.left - fr.left + r.width / 2, y: r.top - wr.top + r.height / 2, vx: 0, vy: 0, wait: rnd(.2, .8), state: "hold", dir: 1, sp: 22, ph: 0, turn: 2, floor: H - fh * k / 2, big: k }); }
+      people.push({ x: r.left - fr.left + r.width / 2, y: r.top - wr.top + r.height / 2, vx: 0, vy: 0, wait: rnd(.2, .8), state: "hold", dir: 1, sp: 22, ph: 0, turn: 2, floor: H - fh * k / 2, big: k, tx: W * .5 }); }
     // sprite
     sprite = document.createElement("canvas"); sprite.width = Math.ceil(fw * 2.4 * dpr); sprite.height = Math.ceil(fh * 2.4 * dpr);
     const draw = () => sprite.getContext("2d").drawImage(fig, 0, 0, sprite.width, sprite.height);
@@ -64,7 +64,8 @@
         p.vy += 1900 * dt; p.y += p.vy * dt; p.x += p.vx * dt;
         if (p.y >= p.floor) { p.y = p.floor; p.vy = 0; p.vx = 0; p.state = "walk"; }
       } else {
-        p.turn -= dt; if (p.turn <= 0) { p.dir = Math.random() < .5 ? -1 : 1; p.turn = rnd(.6, 3.2); }
+        if (p.tx != null) { p.dir = p.tx > p.x ? 1 : -1; if (Math.abs(p.tx - p.x) < 8) { p.tx = null; p.turn = rnd(3, 8); } }
+        else { p.turn -= dt; if (p.turn <= 0) { p.tx = rnd(0, W); } }
         p.x += p.dir * p.sp * dt; p.ph += dt * (6 + p.sp / 8);
         if (p.x < fw * p.big / 2) { p.x = fw * p.big / 2; p.dir = 1; } else if (p.x > W - fw * p.big / 2) { p.x = W - fw * p.big / 2; p.dir = -1; }
       }
