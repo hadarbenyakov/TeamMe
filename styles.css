@@ -123,7 +123,7 @@ main{position:relative}
 .stories>.stories__px--l{right:auto;left:0}
 .stories__px i{display:block;position:relative;pointer-events:auto}
 .stories__px i::before{content:"";position:absolute;inset:0;background:#B93333;box-shadow:0 0 0 .6px #B93333;transform:scale(0);opacity:0}
-.stories__px.in i::before{opacity:1;transform:none;animation:pxpop .55s var(--d,0ms) cubic-bezier(.2,.9,.3,1.25) backwards;transition:transform .55s .05s cubic-bezier(.3,1.9,.5,1),opacity .15s .05s}
+.stories__px.in i::before{opacity:1;transform:none;animation:pxpop .55s var(--d,0ms) cubic-bezier(.2,.9,.3,1.25) backwards;transition:transform .35s 2s ease-out,opacity .2s 2s ease-out}
 .stories__px.in i:hover::before{opacity:0;transform:scale(0);transition:transform .16s cubic-bezier(.5,0,.9,.4),opacity .16s ease-in;transition-delay:0s}
 @keyframes pxpop{from{transform:scale(0);opacity:0}}
 .stories>.stories__intro,.cards{position:relative;z-index:1}
