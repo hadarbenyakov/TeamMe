@@ -140,7 +140,7 @@ main{position:relative}
 .cta{position:relative;z-index:1;background:var(--white);padding:calc(clamp(400px,60vw,900px) / 14 * 2 + clamp(80px,9vw,140px)) var(--pad) clamp(56px,8vw,120px)}
 .cta__card{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:48px;max-width:var(--wrap);margin:0 auto;min-height:clamp(340px,34vw,500px);padding:clamp(28px,4.4vw,64px);border-radius:28px;overflow:hidden;isolation:isolate;color:var(--ink);background:#ECECF0;transition:background-color .45s ease}
 .cta__title{font-family:var(--ham);font-weight:300;font-size:clamp(36px,6.3vw,92px);line-height:1.04;letter-spacing:-.01em;color:var(--ink)}
-.cta__go{align-self:flex-end;display:inline-flex;align-items:center;gap:16px;font-family:var(--ham);font-weight:300;font-size:clamp(20px,2.1vw,30px)}
+.cta__go{align-self:flex-start;display:inline-flex;align-items:center;gap:16px;font-family:var(--ham);font-weight:300;font-size:clamp(20px,2.1vw,30px)}
 .cta__card:focus-visible{outline:3px solid var(--white);outline-offset:4px}
 .cta__card:hover,.cta__card:focus-visible{background:#000}
 .cta__title{transition:color .45s ease}
