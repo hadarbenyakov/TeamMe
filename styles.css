@@ -281,9 +281,9 @@ main{position:relative}
 
 /* Footer wordmark: TEAMME in Hamburg Hand Bold with the logo's 7-point star above the T */
 .foot__word{font-weight:700;letter-spacing:0;font-size:min(18.5vw,280px)}
-.foot__mark{position:relative;display:inline-block;padding-top:.34em}
-.foot__star{position:absolute;top:.04em;left:.155em;width:.25em;height:auto;color:currentColor}
-.page-contact .foot__star{top:.11em}
+.foot__mark{display:inline-block;padding-top:.3em}
+.foot__t{position:relative;display:inline-block}
+.foot__star{position:absolute;left:50%;bottom:100%;width:.2em;height:auto;margin-bottom:.04em;translate:-50% 0;color:currentColor}
 
 /* Story cards with a looping film preview (ACT, Bay): film fills the card, name sits on top */
 .card--media{position:relative;overflow:hidden;background:var(--ink);color:var(--white);isolation:isolate}
