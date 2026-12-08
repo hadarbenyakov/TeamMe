@@ -146,7 +146,7 @@ main{position:relative}
 .cta__title{transition:color .45s ease}
 .cta__go{transition:color .45s ease}
 .cta__card:hover .cta__title,.cta__card:focus-visible .cta__title{background:none;color:var(--white)}
-.cta__card:hover .cta__go,.cta__card:focus-visible .cta__go{color:var(--white)}
+.cta__card:hover .cta__go,.cta__card:focus-visible .cta__go{color:var(--violet)}
 
 /* contact page */
 .contact{background:var(--white);color:var(--ink);padding:clamp(120px,16vh,170px) var(--pad) clamp(64px,10vh,110px)}
