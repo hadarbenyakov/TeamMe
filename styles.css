@@ -40,14 +40,14 @@ main{position:relative}
 /* nav */
 .nav{position:fixed;z-index:60;top:18px;left:50%;translate:-50% 0;width:min(1317px,calc(100% - 2*var(--pad) + 20px));height:78px;display:flex;align-items:center;justify-content:space-between;padding:18px 27px;border-radius:44px;background:rgba(236,236,240,.88);color:var(--ink);box-shadow:0 0 0 1px rgba(0,0,0,.08);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 .nav__logo svg{display:block;height:42px;width:auto}
-.logo-star{transform-box:view-box;transform-origin:11.26px 6.9px;animation:starspin 4.4s ease-in-out infinite}
+.logo-star{transform-box:view-box;transform-origin:148.5px 84px;animation:starspin 4.4s ease-in-out infinite}
 @keyframes starspin{0%{transform:rotate(0)}18%{transform:rotate(180deg)}41%{transform:rotate(180deg)}59%{transform:rotate(360deg)}100%{transform:rotate(360deg)}}
 .nav__links{display:flex;gap:34px;font-family:var(--ham);font-weight:300;font-size:22px;line-height:38px}
 
 /* decoration from the design: one big pixel mark, hero into statement */
 :root{--dw:min(76vw,121.6svh);--dtop:max(76px,13.3svh)}
-.deco{position:absolute;z-index:0;opacity:1;left:calc(100% - var(--dw) / 2);top:var(--dtop);width:var(--dw);height:auto;pointer-events:none}
-.deco--state{top:calc(var(--dtop) - var(--heroH,900px))}
+.deco{position:absolute;z-index:0;opacity:1;left:calc(100% - var(--dw) / 2 - var(--dw) * .022918);top:calc(var(--dtop) - var(--dw) * .18334);width:calc(var(--dw) * 1.04583);height:auto;pointer-events:none}
+.deco--state{top:calc(var(--dtop) - var(--heroH,900px) - var(--dw) * .18334)}
 
 /* 01 hero */
 .hero{position:relative;overflow:hidden;height:100svh;min-height:560px;background:linear-gradient(180deg,var(--white),var(--lilac));color:var(--ink);display:flex;align-items:center;justify-content:flex-start;padding:0 var(--gutter)}
