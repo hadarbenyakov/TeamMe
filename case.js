@@ -3,6 +3,7 @@ const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const dlg = document.getElementById("player"), vid = document.getElementById("player-video"), ttl = document.getElementById("player-title");
 let lastTrigger = null;
 
+if (dlg) {
 document.addEventListener("click", e => {
   const b = e.target.closest(".film"); if (!b) return;
   lastTrigger = b;
@@ -15,6 +16,7 @@ const close = () => { if (dlg.open) dlg.close(); };
 dlg.addEventListener("close", () => { vid.pause(); vid.removeAttribute("src"); vid.load(); lastTrigger?.focus({ preventScroll: true }); });
 dlg.addEventListener("click", e => { if (e.target === dlg) close(); });
 document.getElementById("player-close").addEventListener("click", close);
+}
 
 if (reduce) document.querySelectorAll(".bts video").forEach(v => { v.removeAttribute("autoplay"); v.pause(); });
 
@@ -39,3 +41,15 @@ if (reduce) document.querySelectorAll(".bts video").forEach(v => { v.removeAttri
     place();
   }
 }
+
+/* phone films: hovering plays a muted preview right on the card, leaving stops it */
+document.querySelectorAll(".film--tall").forEach(b => {
+  if (reduce) return;
+  let v = null;
+  b.addEventListener("pointerenter", e => {
+    if (e.pointerType === "touch") return;
+    if (!v) { v = document.createElement("video"); v.muted = true; v.loop = true; v.playsInline = true; v.preload = "auto"; v.setAttribute("aria-hidden", "true"); v.src = b.dataset.file; b.insertBefore(v, b.querySelector(".film__dur")); v.addEventListener("playing", () => b.classList.add("is-playing")); }
+    v.play().catch(() => {});
+  });
+  b.addEventListener("pointerleave", () => { if (!v) return; v.pause(); b.classList.remove("is-playing"); try { v.currentTime = 0; } catch (_) {} });
+});

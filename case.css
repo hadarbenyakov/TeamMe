@@ -8,8 +8,10 @@
 .cs-tag{display:flex;align-items:center;gap:20px;margin:0 0 clamp(24px,3vw,44px);font-family:var(--ham);font-weight:700;font-size:clamp(14px,1.2vw,17px);letter-spacing:.14em;text-transform:uppercase}
 .cs-logo{height:clamp(30px,3.4vw,46px);width:auto;display:block}
 .cs-tag span{padding-left:20px;border-left:2px solid var(--ink)}
+.cs-tag__first{padding-left:0!important;border-left:0!important}
+.cs-shot{display:block;width:min(100%,900px);margin-top:clamp(30px,4vw,56px);border-radius:14px}
 .cs-title{font-family:var(--ham);font-weight:700;font-size:clamp(44px,8.2vw,138px);line-height:.92;letter-spacing:-.015em;max-width:12.5em}
-.cs-title em{font-style:normal;color:var(--violet)}
+.cs-title em{font-style:normal}
 .cs-lead{max-width:44em;margin-top:clamp(28px,3.4vw,52px);font-size:clamp(18px,1.7vw,25px);line-height:1.45}
 
 /* the three acts */
@@ -36,6 +38,8 @@
 .film{position:relative;display:block;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:18px;background:#000;color:var(--white);text-align:left}
 .film--tall{aspect-ratio:9/13}
 .film img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s ease}
+.film.is-playing video{opacity:1}
 .film::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.78))}
 .film:hover img,.film:focus-visible img{transform:scale(1.05)}
 .film__dur{position:absolute;z-index:2;left:16px;top:16px;padding:6px 10px;background:var(--white);color:var(--ink);font-family:var(--mag);font-weight:400;font-size:15px;line-height:1}

@@ -174,7 +174,7 @@ dlg.addEventListener("click", e => { if (e.target === dlg) closeCase(); });
 document.getElementById("case-close").addEventListener("click", closeCase);
 document.getElementById("case-back").addEventListener("click", closeCase);
 document.getElementById("case-contact").addEventListener("click", () => { const pre = CASES[currentCase]?.prefill; lastTrigger = null; location.href = "contact.html" + (pre ? "?about=" + encodeURIComponent(pre) : ""); });
-const CASE_PAGES = { act: "act.html" };                      // cases that have a full page of their own
+const CASE_PAGES = { act: "act.html", bay: "bay.html", rival: "rival.html", tenable: "tenable.html" };                      // cases that have a full page of their own
 document.addEventListener("click", e => { const t = e.target.closest("[data-case]"); if (!t) return; e.preventDefault(); const page = CASE_PAGES[t.dataset.case]; if (page) location.href = page; else openCase(t.dataset.case, t); });
 
 
