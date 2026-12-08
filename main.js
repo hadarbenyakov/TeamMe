@@ -127,20 +127,9 @@ document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener("click
 const SOON = "Full story coming soon.";
 const CASES = {
   act: { tags: ["ACT Security", "Case study"], title: "ACT Security", facts: [["The company", "Cloud security that removes excess access across the cloud, so attackers have fewer paths in."], ["The story", SOON]], decision: "", prefill: "Something like the ACT Security project." },
-  bay: { tags: ["Bay", "Case study"], title: "Bay", facts: [["The company", "A security platform for the AI agents, plugins and extensions now running across a company’s devices and cloud."], ["The story", SOON]], decision: "", prefill: "Something like the Bay project." },
-  yad2: { tags: ["Yad2", "Case study"], title: "Yad2", facts: [["The company", "Israel’s marketplace for homes, cars, jobs and second-hand everything."], ["The story", SOON]], decision: "", prefill: "Something like the Yad2 project." },
-  hibob: {
-    tags: ["HiBob", "Employer brand & culture", "Office Spotlights"],
-    title: "HiBob has people in a lot of cities. We asked every office the same questions.",
-    facts: [
-      ["The moment", "A company with offices in many cities, and an eleventh birthday to mark."],
-      ["Who it had to reach", "Candidates in each city, and HiBob’s own people."],
-      ["Our angle", "One format, office by office: a city cover, then employees answering the same questions in their own words."],
-      ["What TeamMe did", "Office Spotlight photography and carousels, and the 11 years film."]
-    ],
-    decision: "Same questions in every city. The answers change by city, so the series does the comparing.",
-    prefill: "Something like the HiBob Office Spotlights."
-  }
+  bay: { tags: ["Bay Security", "Case study"], title: "Bay Security", facts: [["The company", "A security platform for the AI agents, plugins and extensions now running across a company’s devices and cloud."], ["The story", SOON]], decision: "", prefill: "Something like the Bay Security project." },
+  rival: { tags: ["Rival", "Case study"], title: "Rival", facts: [["The story", SOON]], decision: "", prefill: "Something like the Rival project." },
+  tenable: { tags: ["Tenable", "Case study"], title: "Tenable", facts: [["The company", "Exposure management: helping organizations see and close cyber risk across their whole attack surface."], ["The story", SOON]], decision: "", prefill: "Something like the Tenable project." }
 };
 const dlg = document.getElementById("case");
 const els = { tags: document.getElementById("case-tags"), title: document.getElementById("case-title"), facts: document.getElementById("case-facts"), decision: document.getElementById("case-decision") };
@@ -169,3 +158,11 @@ document.getElementById("case-back").addEventListener("click", closeCase);
 document.getElementById("case-contact").addEventListener("click", () => { const pre = CASES[currentCase]?.prefill; lastTrigger = null; location.href = "contact.html" + (pre ? "?about=" + encodeURIComponent(pre) : ""); });
 document.addEventListener("click", e => { const t = e.target.closest("[data-case]"); if (t) { e.preventDefault(); openCase(t.dataset.case, t); } });
 
+
+/* ---------- story cards with film previews: loop silently while on screen ---------- */
+document.querySelectorAll(".card__video").forEach(v => {
+  const play = () => { if (v.preload === "none") v.preload = "auto"; const p = v.play(); if (p) p.catch(() => {}); };
+  if (reduce) return;                       // reduced motion: keep the still cover
+  if (!("IntersectionObserver" in window)) { play(); return; }
+  new IntersectionObserver(([e]) => e.isIntersecting ? play() : v.pause(), { threshold: 0.25 }).observe(v);
+});
