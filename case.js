@@ -48,7 +48,7 @@ document.querySelectorAll(".film--tall").forEach(b => {
   let v = null;
   b.addEventListener("pointerenter", e => {
     if (e.pointerType === "touch") return;
-    if (!v) { v = document.createElement("video"); v.muted = true; v.loop = true; v.playsInline = true; v.preload = "auto"; v.setAttribute("aria-hidden", "true"); v.src = b.dataset.file; b.insertBefore(v, b.querySelector(".film__dur")); v.addEventListener("playing", () => b.classList.add("is-playing")); }
+    if (!v) { v = document.createElement("video"); v.muted = true; v.loop = true; v.playsInline = true; v.preload = "auto"; v.setAttribute("aria-hidden", "true"); v.src = b.dataset.file; b.insertBefore(v, b.querySelector(".film__cap")); v.addEventListener("playing", () => b.classList.add("is-playing")); }
     v.play().catch(() => {});
   });
   b.addEventListener("pointerleave", () => { if (!v) return; v.pause(); b.classList.remove("is-playing"); try { v.currentTime = 0; } catch (_) {} });
