@@ -316,3 +316,5 @@ main{position:relative}
 .foot__word.is-people .foot__star{color:transparent}
 .foot__mark,.foot__star{transition:color .45s ease}
 .foot__people{transition:opacity .45s ease}
+.foot__mark,.foot__star{transition:color 1.2s ease .1s}
+.foot__people{transition:opacity .3s ease}

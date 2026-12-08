@@ -42,7 +42,7 @@
     people = [];
     for (let y = step / 2; y < off.height; y += step) for (let x = step / 2; x < off.width; x += step) {
       if (data[((Math.round(y) * off.width) + Math.round(x)) * 4 + 3] > 120) {
-        people.push({ x, y, vx: 0, vy: 0, wait: rnd(0, .5), state: "hold", dir: Math.random() < .5 ? -1 : 1, sp: rnd(40, 110), ph: rnd(0, 6.3), turn: rnd(.6, 3), floor: H - fh / 2, big: 1, tx: rnd(0, W) });
+        people.push({ x, y, vx: 0, vy: 0, wait: .15 + x / W * 1.3 + rnd(0, .3), state: "hold", dir: Math.random() < .5 ? -1 : 1, sp: rnd(40, 110), ph: rnd(0, 6.3), turn: rnd(.6, 3), floor: H - fh / 2, big: 1, tx: rnd(0, W) });
       }
     }
     // keep only about 20, spread evenly over the letters
@@ -50,7 +50,7 @@
     // the logo star becomes one bigger person
     const st = word.querySelector(".foot__star");
     if (st) { const r = st.getBoundingClientRect(), k = 1.6;
-      people.push({ x: r.left - fr.left + r.width / 2, y: r.top - wr.top + PAD + r.height / 2, vx: 0, vy: 0, wait: .3, state: "hold", dir: 1, sp: 22, ph: 0, turn: 2, floor: H - fh * k / 2, big: k, tx: W * .5 }); }
+      people.push({ x: r.left - fr.left + r.width / 2, y: r.top - wr.top + PAD + r.height / 2, vx: 0, vy: 0, wait: .6, state: "hold", dir: 1, sp: 22, ph: 0, turn: 2, floor: H - fh * k / 2, big: k, tx: W * .5 }); }
     // sprite
     sprite = document.createElement("canvas"); sprite.width = Math.ceil(fw * 1.6 * dpr); sprite.height = Math.ceil(fh * 1.6 * dpr);
     const draw = () => sprite.getContext("2d").drawImage(fig, 0, 0, sprite.width, sprite.height);
@@ -62,9 +62,10 @@
     const dt = Math.min(.05, (now - last) / 1000); last = now; const el = (now - t0) / 1000;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
     for (const p of people) {
-      if (p.state === "hold") { p.wait -= dt; if (p.wait <= 0) p.state = "air"; }
+      if (p.state === "hold") { p.wait -= dt; if (p.wait <= 0) { p.state = "pop"; p.age = 0; } continue; }
+      else if (p.state === "pop") { p.age += dt; if (p.age >= .45) { p.state = "air"; p.vy = -rnd(60, 160); p.vx = rnd(-40, 40); } }
       else if (p.state === "air") {
-        p.vy += 1900 * dt; p.y += p.vy * dt; p.x += p.vx * dt;
+        p.vy += 1100 * dt; p.y += p.vy * dt; p.x += p.vx * dt;
         if (p.y >= p.floor) { p.y = p.floor; p.vy = 0; p.vx = 0; p.state = "walk"; }
       } else {
         if (p.tx != null) { p.dir = p.tx > p.x ? 1 : -1; if (Math.abs(p.tx - p.x) < 8) { p.tx = null; p.turn = rnd(3, 8); } }
@@ -75,7 +76,8 @@
       const hop = p.state === "walk" ? Math.abs(Math.sin(p.ph)) * 5 : 0;
       const tilt = p.state === "walk" ? p.dir * 0.1 * Math.sin(p.ph) : p.vx * 0.001;
       ctx.save(); ctx.translate(p.x, p.y - hop); ctx.rotate(tilt);
-      const k = p.big; ctx.drawImage(sprite, -fw * k / 2, -fh * k / 2, fw * k, fh * k); ctx.restore();
+      let k = p.big; if (p.state === "pop") { const u = Math.min(1, p.age / .45); k *= u < 1 ? 1 - Math.pow(1 - u, 3) * Math.cos(u * 9) : 1; }
+      ctx.drawImage(sprite, -fw * k / 2, -fh * k / 2, fw * k, fh * k); ctx.restore();
     }
     raf = requestAnimationFrame(tick);
   };
