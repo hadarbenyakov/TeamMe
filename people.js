@@ -1,4 +1,4 @@
-/* Footer: when it comes into view the big TEAMME breaks into little people, they drop to the floor and wander left and right. Move the mouse through them and they jump. */
+/* Footer: when you touch it the big TEAMME breaks into little people, they drop to the floor and wander left and right. Move the mouse through them and they jump. */
 (() => {
   const foot = document.querySelector(".foot"), word = document.querySelector(".foot__word");
   if (!foot || !word || document.body.classList.contains("page-contact")) return;
@@ -42,7 +42,7 @@
     people = [];
     for (let y = step / 2; y < off.height; y += step) for (let x = step / 2; x < off.width; x += step) {
       if (data[((Math.round(y) * off.width) + Math.round(x)) * 4 + 3] > 120) {
-        people.push({ x, y, vx: 0, vy: 0, wait: x / W * .9 + rnd(0, .35), state: "hold", dir: Math.random() < .5 ? -1 : 1, sp: rnd(40, 110), ph: rnd(0, 6.3), turn: rnd(.6, 3), floor: H - fh / 2, big: 1, tx: rnd(0, W) });
+        people.push({ x, y, vx: 0, vy: 0, wait: rnd(0, .5), state: "hold", dir: Math.random() < .5 ? -1 : 1, sp: rnd(40, 110), ph: rnd(0, 6.3), turn: rnd(.6, 3), floor: H - fh / 2, big: 1, tx: rnd(0, W) });
       }
     }
     // the logo star becomes one bigger person
@@ -85,11 +85,9 @@
   };
   const reset = () => { running = false; cancelAnimationFrame(raf); word.classList.remove("is-people"); cvs.classList.remove("is-on"); };
 
-  new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting && e.intersectionRatio >= .35) setTimeout(() => { if (e.target.dataset.in !== "0") start(); }, 500);
-    if (!e.isIntersecting) reset();
-    e.target.dataset.in = e.isIntersecting ? "1" : "0";
-  }), { threshold: [0, .35] }).observe(foot);
+  // touching the word turns it into people; leaving the footer puts the word back
+  ["pointerenter", "pointerdown"].forEach(ev => word.addEventListener(ev, start, { passive: true }));
+  new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) reset(); }), { threshold: 0 }).observe(foot);
 
   // the mouse stirs them up
   addEventListener("pointermove", e => {
