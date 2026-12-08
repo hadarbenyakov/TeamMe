@@ -33,10 +33,24 @@ const LOGOS = [["Gong","gong.svg"],["DIG","dig-white.svg"],["Orca Security","orc
 const esc0 = s => s.replace(/&/g, "&amp;");
 const logoSet = copy => LOGOS.map(([n, f]) =>
   `<li${copy ? ' aria-hidden="true"' : ""}>${f ? `<img src="clients/logos/${f}" alt="${copy ? "" : esc0(n)}">` : `<span class="word">${esc0(n)}</span>`}</li>`).join("");
-document.getElementById("logos").innerHTML = logoSet(false) + logoSet(true);
+/* both rows loop forever: each half of the track is repeated until it is wider than the screen, so there is never an empty stretch */
+function endless(track, oneSet, copySet) {
+  let k = 0;
+  const build = n => { k = n; track.innerHTML = oneSet.repeat(n) + copySet.repeat(n); };
+  const fit = () => {
+    build(1);
+    const w = track.scrollWidth / 2;
+    if (w > 0) { const need = Math.ceil(innerWidth * 1.25 / w); if (need !== 1) build(need); }
+  };
+  fit(); addEventListener("load", fit); let t; addEventListener("resize", () => { clearTimeout(t); t = setTimeout(fit, 200); });
+}
+endless(document.getElementById("logos"), logoSet(false), logoSet(true));
 
 /* ---------- figures strip ---------- */
-document.getElementById("strip-track").innerHTML = Array.from({ length: 24 }, () => `<img src="brand/figure-strip.svg" alt="">`).join("");
+{
+  const one = Array.from({ length: 8 }, () => `<img src="brand/figure-strip.svg" alt="">`).join("");
+  endless(document.getElementById("strip-track"), one, one);
+}
 
 /* ---------- when people call us: scroll swaps the two messages ---------- */
 const sceneWhen = document.querySelector(".when");
