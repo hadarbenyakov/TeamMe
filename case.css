@@ -43,6 +43,10 @@
 .film::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.78));transition:opacity .3s ease}
 .film:hover .film__cap,.film:focus-visible .film__cap,.film:hover::after,.film:focus-visible::after{opacity:0}
 .film:hover img,.film:focus-visible img{transform:scale(1.05)}
+/* long films: a play icon appears on hover */
+.film__play{position:absolute;z-index:2;left:50%;top:50%;width:clamp(64px,7vw,96px);height:clamp(64px,7vw,96px);margin:calc(clamp(64px,7vw,96px) / -2) 0 0 calc(clamp(64px,7vw,96px) / -2);background:var(--red);opacity:0;transform:scale(.6);transition:opacity .25s ease,transform .45s cubic-bezier(.2,.9,.3,1.4),background-color .25s}
+.film__play::before{content:"";position:absolute;left:50%;top:50%;margin:-.7em 0 0 -.35em;font-size:clamp(22px,2.4vw,32px);border-left:1em solid var(--white);border-top:.7em solid transparent;border-bottom:.7em solid transparent}
+.film:hover .film__play,.film:focus-visible .film__play{opacity:1;transform:none}
 .film__cap{transition:opacity .3s ease;position:absolute;z-index:2;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:6px;padding:clamp(16px,1.8vw,26px)}
 .film__name{font-family:var(--ham);font-weight:900;font-size:clamp(22px,2vw,32px);line-height:1}
 .film__role{font-family:var(--ham);font-weight:500;font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
