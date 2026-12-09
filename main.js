@@ -29,7 +29,7 @@ function stateFrame() {
 addEventListener("scroll", stateFrame, { passive: true }); addEventListener("resize", stateFrame); stateFrame();
 
 /* ---------- client logos (Riskified: the supplied file is Gong's, so text until the right one arrives) ---------- */
-const LOGOS = [["Gong","gong.svg"],["DIG","dig-white.svg"],["Orca Security","orca-white.png"],["Tenable","tenable-white.png"],["SysAid","sysaid-white.svg"],["Cellebrite","cellebrite.svg"],["HiBob","hibob.png"],["Justt","justt.svg"],["Riskified",null],["Claroty","claroty-crop.png"],["CaPow","capow.svg"],["Mend","mend.svg"],["aiOla","aiola-white.png"],["Connecteam","connecteam.svg"],["Imperva & Thales","imperva-thales.png"],["Payoneer","payoneer-white.png"]];
+const LOGOS = [["Gong","gong.svg"],["DIG","dig-white.svg"],["Orca Security","orca-white.png"],["Tenable","tenable-white.png"],["monday.com","monday.svg"],["Playtika","playtika.png"],["SysAid","sysaid-white.svg"],["Cellebrite","cellebrite.svg"],["HiBob","hibob.png"],["Justt","justt.svg"],["Riskified",null],["Claroty","claroty-crop.png"],["CaPow","capow.svg"],["Mend","mend.svg"],["aiOla","aiola-white.png"],["Connecteam","connecteam.svg"],["Imperva & Thales","imperva-thales.png"],["Payoneer","payoneer-white.png"]];
 const esc0 = s => s.replace(/&/g, "&amp;");
 const logoSet = copy => LOGOS.map(([n, f]) =>
   `<li${copy ? ' aria-hidden="true"' : ""}>${f ? `<img src="clients/logos/${f}" alt="${copy ? "" : esc0(n)}">` : `<span class="word">${esc0(n)}</span>`}</li>`).join("");
@@ -147,7 +147,9 @@ const CASES = {
   act: { tags: ["ACT Security", "Case study"], title: "ACT Security", facts: [["The company", "Cloud security that removes excess access across the cloud, so attackers have fewer paths in."], ["The story", SOON]], decision: "", prefill: "Something like the ACT Security project." },
   bay: { tags: ["Bay Security", "Case study"], title: "Bay Security", facts: [["The company", "A security platform for the AI agents, plugins and extensions now running across a company’s devices and cloud."], ["The story", SOON]], decision: "", prefill: "Something like the Bay Security project." },
   rival: { tags: ["Rival", "Case study"], title: "Rival", facts: [["The story", SOON]], decision: "", prefill: "Something like the Rival project." },
-  tenable: { tags: ["Tenable", "Case study"], title: "Tenable", facts: [["The company", "Exposure management: helping organizations see and close cyber risk across their whole attack surface."], ["The story", SOON]], decision: "", prefill: "Something like the Tenable project." }
+  tenable: { tags: ["Tenable", "Case study"], title: "Tenable", facts: [["The company", "Exposure management: helping organizations see and close cyber risk across their whole attack surface."], ["The story", SOON]], decision: "", prefill: "Something like the Tenable project." },
+  monday: { tags: ["monday.com", "Case study"], title: "monday.com", facts: [["The company", "A work platform teams use to run projects, workflows and day-to-day work."], ["The story", SOON]], decision: "", prefill: "Something like the monday.com project." },
+  playtika: { tags: ["Playtika", "Case study"], title: "Playtika", facts: [["The company", "A mobile games company behind titles played by millions every day."], ["The story", SOON]], decision: "", prefill: "Something like the Playtika project." }
 };
 const dlg = document.getElementById("case");
 const els = { tags: document.getElementById("case-tags"), title: document.getElementById("case-title"), facts: document.getElementById("case-facts"), decision: document.getElementById("case-decision") };

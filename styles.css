@@ -318,3 +318,11 @@ main{position:relative}
 .foot__people{transition:opacity .45s ease}
 .foot__mark,.foot__star{transition:color 1.2s ease .1s}
 .foot__people{transition:opacity .3s ease}
+/* stories: six client tiles, three per row, smaller */
+@media (min-width:761px){
+  .cards{grid-template-columns:repeat(3,1fr);gap:22px}
+  .card{height:clamp(220px,24vw,360px)}
+  .card__client{font-size:clamp(28px,2.6vw,38px)}
+  .card__client--act .card__logo{width:clamp(66px,6.4vw,94px)}
+  .card__client--bay .card__logo{width:clamp(52px,5.1vw,74px)}
+}
