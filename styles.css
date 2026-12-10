@@ -318,11 +318,44 @@ main{position:relative}
 .foot__people{transition:opacity .45s ease}
 .foot__mark,.foot__star{transition:color 1.2s ease .1s}
 .foot__people{transition:opacity .3s ease}
-/* stories: six client tiles, three per row, smaller */
-@media (min-width:761px){
-  .cards{grid-template-columns:repeat(3,1fr);gap:22px}
-  .card{height:clamp(220px,24vw,360px)}
-  .card__client{font-size:clamp(28px,2.6vw,38px)}
-  .card__client--act .card__logo{width:clamp(66px,6.4vw,94px)}
-  .card__client--bay .card__logo{width:clamp(52px,5.1vw,74px)}
-}
+/* nav: the last link is the call to action */
+.nav__cta{font-weight:500}
+/* work grid: tile, then a plain caption row (name left, what we made right), no outlines */
+.cards.work{grid-template-columns:repeat(2,1fr);gap:clamp(30px,3.2vw,48px) clamp(18px,2vw,28px)}
+.work__card{display:flex;flex-direction:column;gap:12px;width:100%;text-align:left;color:var(--white);cursor:pointer}
+.work__media{position:relative;display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:4/3;overflow:hidden;background:#0c0c0c;isolation:isolate}
+.work__media .card__video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.work__media:not(.work__media--logo)::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at center,rgba(0,0,0,.36) 0%,rgba(0,0,0,.1) 60%,rgba(0,0,0,.04) 100%)}
+.work__mark{display:block;line-height:0;color:var(--white)}
+.work__mark .card__logo{display:block;height:auto;filter:drop-shadow(0 1px 12px rgba(0,0,0,.25))}
+.work__mark--act .card__logo{width:clamp(78px,8vw,112px)}
+.work__mark--bay .card__logo{width:clamp(62px,6.4vw,88px)}
+.work__logo{display:block;width:auto;height:clamp(26px,2.9vw,42px);max-width:48%;object-fit:contain;filter:brightness(0) invert(1);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.work__logo--claroty{height:clamp(22px,2.4vw,34px)}
+.work__logo--cellebrite{height:clamp(30px,3.4vw,50px);max-width:52%}
+.work__card:hover .card__video,.work__card:hover .work__logo{transform:scale(1.04)}
+.work__card:focus-visible{outline:3px solid var(--white);outline-offset:6px}
+.work__cap{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-family:var(--ham);font-weight:400;font-size:clamp(15px,1.2vw,18px);line-height:1.3}
+.work__what{opacity:.78;text-align:right}
+@media (max-width:760px){.cards.work{grid-template-columns:1fr;gap:34px}}
+/* We are TeamMe: text then the button */
+.state__in{position:relative;z-index:1;width:100%;display:flex;flex-direction:column;align-items:flex-start;gap:clamp(28px,3.4vw,52px)}
+.state__in .state__text{font-size:clamp(26px,min(4.7vw,7svh),170px)}
+.cta{padding-top:clamp(40px,5vw,80px)}
+/* work grid, smaller tiles like guts: 3 per row on desktop, 2 on tablet, 1 on narrow phones */
+.cards.work{grid-template-columns:repeat(3,1fr);gap:clamp(26px,2.6vw,40px) clamp(14px,1.4vw,20px)}
+.work__card{gap:9px}
+.work__cap{font-size:clamp(13px,.95vw,15px)}
+.work__logo{height:clamp(20px,2vw,30px);max-width:52%}
+.work__logo--claroty{height:clamp(17px,1.7vw,25px)}
+.work__logo--cellebrite{height:clamp(24px,2.4vw,36px);max-width:56%}
+.work__mark--act .card__logo{width:clamp(60px,5.6vw,82px)}
+.work__mark--bay .card__logo{width:clamp(48px,4.5vw,64px)}
+@media (max-width:1000px){.cards.work{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.cards.work{grid-template-columns:1fr;gap:28px}}
+/* work section in the opening's colours: white to lilac gradient, violet pixels, black text */
+.stories{background:linear-gradient(180deg,var(--white),var(--lilac));color:var(--ink)}
+.stories__px i::before{background:#E496F7;box-shadow:0 0 0 .6px #E496F7}
+.work__card{color:var(--ink)}
+.work__what{opacity:.65}
+.work__card:focus-visible{outline-color:var(--violet)}

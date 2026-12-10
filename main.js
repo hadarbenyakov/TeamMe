@@ -144,12 +144,17 @@ document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener("click
 /* ---------- cases ---------- */
 const SOON = "Full story coming soon.";
 const CASES = {
-  act: { tags: ["ACT Security", "Case study"], title: "ACT Security", facts: [["The company", "Cloud security that removes excess access across the cloud, so attackers have fewer paths in."], ["The story", SOON]], decision: "", prefill: "Something like the ACT Security project." },
+  act: { tags: ["ACT Security", "Out of stealth"], title: "ACT Security", facts: [["The company", "Cloud security that removes excess access across the cloud, so attackers have fewer paths in."], ["The story", SOON]], decision: "", prefill: "Something like the ACT Security project." },
   bay: { tags: ["Bay Security", "Case study"], title: "Bay Security", facts: [["The company", "A security platform for the AI agents, plugins and extensions now running across a company’s devices and cloud."], ["The story", SOON]], decision: "", prefill: "Something like the Bay Security project." },
   rival: { tags: ["Rival", "Case study"], title: "Rival", facts: [["The story", SOON]], decision: "", prefill: "Something like the Rival project." },
   tenable: { tags: ["Tenable", "Case study"], title: "Tenable", facts: [["The company", "Exposure management: helping organizations see and close cyber risk across their whole attack surface."], ["The story", SOON]], decision: "", prefill: "Something like the Tenable project." },
   monday: { tags: ["monday.com", "Case study"], title: "monday.com", facts: [["The company", "A work platform teams use to run projects, workflows and day-to-day work."], ["The story", SOON]], decision: "", prefill: "Something like the monday.com project." },
-  playtika: { tags: ["Playtika", "Case study"], title: "Playtika", facts: [["The company", "A mobile games company behind titles played by millions every day."], ["The story", SOON]], decision: "", prefill: "Something like the Playtika project." }
+  playtika: { tags: ["Playtika", "Case study"], title: "Playtika", facts: [["The company", "A mobile games company behind titles played by millions every day."], ["The story", SOON]], decision: "", prefill: "Something like the Playtika project." },
+  gong: { tags: ["Gong", "Case study"], title: "Gong", facts: [["The company", "Revenue AI that captures customer conversations and turns them into insight for revenue teams."], ["The story", SOON]], decision: "", prefill: "Something like the Gong project." },
+  payoneer: { tags: ["Payoneer", "Careers site"], title: "Payoneer", facts: [["The company", "Global payments for businesses selling and working across borders."], ["What TeamMe did", "A careers site."], ["The story", SOON]], decision: "", prefill: "Something like the Payoneer careers site." },
+  cellebrite: { tags: ["Cellebrite", "Case study"], title: "Cellebrite", facts: [["The company", "Digital investigation tools used by law enforcement and enterprises."], ["The story", SOON]], decision: "", prefill: "Something like the Cellebrite project." },
+  claroty: { tags: ["Claroty", "Case study"], title: "Claroty", facts: [["The company", "Security for the cyber-physical systems behind industry, healthcare and commercial buildings."], ["The story", SOON]], decision: "", prefill: "Something like the Claroty project." },
+  silverfort: { tags: ["Silverfort", "Case study"], title: "Silverfort", facts: [["The company", "Identity security that protects every user and service account across the organization."], ["The story", SOON]], decision: "", prefill: "Something like the Silverfort project." }
 };
 const dlg = document.getElementById("case");
 const els = { tags: document.getElementById("case-tags"), title: document.getElementById("case-title"), facts: document.getElementById("case-facts"), decision: document.getElementById("case-decision") };

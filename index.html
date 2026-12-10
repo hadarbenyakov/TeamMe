@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="styles.css?v=74">
+<link rel="stylesheet" href="styles.css?v=77">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -16,9 +16,9 @@
 <nav class="nav is-top" aria-label="Main">
   <a class="nav__logo" href="#top" aria-label="TeamMe, back to top"><svg class="logo-svg" viewBox="0 0 297 468" width="27" height="42" aria-hidden="true" fill="#000"><path class="logo-star" d="M142.01 0H154.921L167.347 47.849L212.533 27.7572L220.602 37.8434L190.908 77.4621L234.884 100.217L231.979 112.804L182.517 114.337L192.119 162.832L180.499 168.48L148.465 130.717L116.432 168.48L104.812 162.832L114.414 114.337L64.9517 112.804L62.0469 100.217L106.023 77.4621L76.329 37.8434L84.3979 27.7572L129.584 47.849L142.01 0Z"/><path d="M296.131 219.476H166.221V331.767L261.435 278.379H296.938V468H261.435V319.128L148.469 382.469L35.5029 319.128V468H0V278.379H35.5029L130.717 331.767V219.476H0.806641V183.973H296.131V219.476Z"/></svg></a>
   <div class="nav__links">
-    <a href="#studio">Studio</a>
-    <a href="#stories">Stories</a>
-    <a href="contact.html">Contact</a>
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+    <a class="nav__cta" href="contact.html">Start a project</a>
   </div>
 </nav>
 
@@ -36,17 +36,40 @@
     </div>
   </section>
 
-  <!-- 02 Statement -->
-  <section class="state" aria-label="About TeamMe">
-    <div class="state__stick"><img class="deco deco--state" src="brand/hero-pixels.svg?v=6" alt="" aria-hidden="true"><p class="state__text" id="state-text">Your people are your superpower.<br>We put them on camera and build the digital assets that keep them in front of buyers, investors and talent. From startups coming out of stealth to companies scaling global teams.</p></div>
+  <!-- 02 Video -->
+  <section class="video" aria-label="Video">
+    <video src="media/video.mp4" autoplay muted loop playsinline preload="metadata"></video>
   </section>
 
-  <!-- 04 Trusted by -->
+  <!-- 03 Work: tiles with a plain caption row (name · what we made) -->
+  <section class="stories" id="work" aria-labelledby="stories-title">
+    <div class="stories__px" id="stories-px" aria-hidden="true"></div>
+    <div class="stories__px stories__px--l" id="stories-px-l" aria-hidden="true"></div>
+    <h2 class="sr-only" id="stories-title">Work</h2>
+    <p class="stories__intro">Lately at TeamMe</p>
+    <ul class="cards work">
+      <li><button class="work__card" type="button" data-case="act"><span class="work__media"><video class="card__video" src="media/stories/act-preview.mp4" poster="media/stories/act-poster.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span class="work__mark work__mark--act"><svg class="card__logo" role="img" aria-label="ACT Security" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 26" fill="none"><path d="M38.759 4.09267C39.5678 4.09267 40.7377 4.20319 42.0384 4.8655C43.3398 5.5282 44.6906 6.70156 45.9351 8.69861L44.0237 9.88984C42.9625 8.18689 41.9001 7.32244 41.0164 6.87243C40.1319 6.42207 39.3445 6.3449 38.759 6.3449H32.1633C29.2313 6.3449 26.8545 8.7217 26.8545 11.6536V14.7639H26.8543V17.8731C26.8543 20.805 29.2311 23.1818 32.1631 23.1818H38.7588C39.3442 23.1818 40.1317 23.1047 41.0162 22.6543C41.8999 22.2043 42.9622 21.3399 44.0235 19.6369L45.9349 20.8281C44.6904 22.8252 43.3396 23.9985 42.0382 24.6612C40.7375 25.3236 39.5676 25.4341 38.7588 25.4341H32.1631C27.9872 25.4341 24.6021 22.0489 24.6021 17.8731V14.7629H24.6023V11.6536C24.6023 7.47784 27.9875 4.09267 32.1633 4.09267H38.759Z" fill="currentColor"></path><path d="M14.7836 4.09119C18.9594 4.09121 22.3446 7.47636 22.3446 11.6522V22.2697C22.3446 24.017 20.9281 25.4335 19.1808 25.4335H18.4656C17.4297 25.4335 16.4592 24.9263 15.8678 24.0758L10.1445 15.844C9.33243 14.6759 7.99999 13.9795 6.57738 13.9794C4.1779 13.9794 2.23272 15.9246 2.2327 18.3241V18.5804C2.23272 21.1214 4.29262 23.1813 6.83364 23.1813H12.8769V25.4335H6.83364C3.04876 25.4335 -0.0195161 22.3653 -0.0195312 18.5804V18.3241C-0.0195103 14.6807 2.93404 11.7273 6.57738 11.7273C8.73743 11.7273 10.7607 12.7847 11.9937 14.5582L17.717 22.7901C17.8874 23.0352 18.1671 23.1813 18.4656 23.1813H19.1808C19.6843 23.1813 20.0924 22.7732 20.0924 22.2697V11.6522C20.0924 8.72023 17.7156 6.34339 14.7836 6.34337H0.197912V4.09119H14.7836Z" fill="currentColor"></path><path d="M50.4975 4.02182H58.3266V6.27399H50.4975V19.0902C50.4975 21.341 52.3221 23.1656 54.5729 23.1656H56.8251C57.4106 23.1656 58.198 23.0884 59.0825 22.6381C59.9662 22.1881 61.0286 21.3236 62.0898 19.6207L64.0012 20.8119C62.7567 22.8089 61.4059 23.9823 60.1045 24.645C58.8038 25.3073 57.6339 25.4178 56.8251 25.4178H54.5729C51.0783 25.4178 48.2453 22.5848 48.2453 19.0902V0H50.4975V4.02182Z" fill="currentColor"></path></svg></span></span><span class="work__cap"><span class="work__name">Act</span><span class="work__what">Out of stealth</span></span></button></li>
+      <li><button class="work__card" type="button" data-case="bay"><span class="work__media"><video class="card__video" src="media/stories/bay-preview.mp4" poster="media/stories/bay-poster.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span class="work__mark work__mark--bay"><svg class="card__logo" role="img" aria-label="Bay Security" viewBox="0 0 64 43.1373" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path d="M13.0732 13.3992C15.1449 13.3992 16.9677 14.4821 18.0087 16.1111C18.5853 13.5313 19.8572 11.2136 21.6173 9.36611C19.3243 7.38184 16.337 6.18027 13.0732 6.18027C11.4594 6.18027 9.91305 6.47472 8.48445 7.01235V15.6248C9.5578 14.2703 11.2153 13.3983 13.0732 13.3983V13.3992Z" fill="currentColor"/><path d="M64 19.2547V6.18172H56.781V19.2547C56.781 22.4833 54.1547 25.1087 50.927 25.1087C47.6994 25.1087 45.073 22.4824 45.073 19.2547V6.18172H37.854V7.56852C36.092 6.6823 34.103 6.18172 32 6.18172C24.7915 6.18172 18.927 12.0462 18.927 19.2547C18.927 22.4824 16.3006 25.1087 13.073 25.1087C9.84535 25.1087 7.21897 22.4824 7.21897 19.2547V0H0V19.2547C0 26.4632 5.86447 32.3277 13.073 32.3277C20.2815 32.3277 26.146 26.4632 26.146 19.2547C26.146 16.0271 28.7724 13.4007 32 13.4007C35.2276 13.4007 37.854 16.0271 37.854 19.2547C37.854 26.4632 43.7185 32.3277 50.927 32.3277C53.0015 32.3277 54.9649 31.8414 56.7098 30.977C56.27 33.7724 53.845 35.9182 50.927 35.9182H45.073V43.1372H50.927C58.1355 43.1372 64 37.2727 64 30.0642V19.2557V19.2547Z" fill="currentColor"/><path d="M36.9352 22.3981C35.8942 24.0271 34.0724 25.1099 31.9997 25.1099C29.9271 25.1099 28.1053 24.0271 27.0642 22.3981C26.4877 24.9779 25.2158 27.2956 23.4557 29.1431C25.7487 31.1273 28.736 32.3289 31.9988 32.3289C34.1018 32.3289 36.0908 31.8293 37.8528 30.9421V32.3289H45.029C40.975 30.4976 37.9269 26.8358 36.9343 22.3981H36.9352Z" fill="currentColor"/></g></svg></span></span><span class="work__cap"><span class="work__name">Bay Security</span><span class="work__what">AI agent security</span></span></button></li>
+      <li><button class="work__card" type="button" data-case="gong"><span class="work__media work__media--logo"><img class="work__logo work__logo--gong" src="clients/logos/gong.svg" alt="Gong"></span><span class="work__cap"><span class="work__name">Gong</span><span class="work__what">Revenue AI</span></span></button></li>
+      <li><button class="work__card" type="button" data-case="payoneer"><span class="work__media work__media--logo"><img class="work__logo work__logo--payoneer" src="clients/logos/payoneer-white.png" alt="Payoneer"></span><span class="work__cap"><span class="work__name">Payoneer</span><span class="work__what">Careers site</span></span></button></li>
+      <li><button class="work__card" type="button" data-case="tenable"><span class="work__media work__media--logo"><img class="work__logo work__logo--tenable" src="clients/logos/tenable-white.png" alt="Tenable"></span><span class="work__cap"><span class="work__name">Tenable</span><span class="work__what">Exposure management</span></span></button></li>
+      <li><button class="work__card" type="button" data-case="cellebrite"><span class="work__media work__media--logo"><img class="work__logo work__logo--cellebrite" src="clients/logos/cellebrite.svg" alt="Cellebrite"></span><span class="work__cap"><span class="work__name">Cellebrite</span><span class="work__what">Digital investigations</span></span></button></li>
+      <li><button class="work__card" type="button" data-case="claroty"><span class="work__media work__media--logo"><img class="work__logo work__logo--claroty" src="clients/logos/claroty-crop.png" alt="Claroty"></span><span class="work__cap"><span class="work__name">Claroty</span><span class="work__what">Cyber-physical security</span></span></button></li>
+      <li><button class="work__card" type="button" data-case="silverfort"><span class="work__media work__media--logo"><img class="work__logo work__logo--silverfort" src="clients/logos/silverfort.svg" alt="Silverfort"></span><span class="work__cap"><span class="work__name">Silverfort</span><span class="work__what">Identity security</span></span></button></li>
+    </ul>
+  </section>
+
+  <!-- 04 We are TeamMe: words light up on scroll -->
+  <section class="state" id="about" aria-label="About TeamMe">
+    <div class="state__stick"><img class="deco deco--state" src="brand/hero-pixels.svg?v=6" alt="" aria-hidden="true"><div class="state__in"><p class="state__text" id="state-text">We are TeamMe.<br>We believe a company is its people. Our studio turns them into stories worth watching, and our technology keeps them in front of your buyers, investors and talent.</p><a class="btn btn--line state__more" href="#studio">More about TeamMe <svg viewBox="0 0 30 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M0 6h28M23 1l5 5-5 5"/></svg></a></div></div>
+  </section>
+
+  <!-- 05 Trusted by -->
   <section class="trusted" id="studio" aria-label="Trusted by">
     <div class="marq" id="logos-marq"><ul class="marq__track logos" id="logos"></ul></div>
   </section>
 
-  <!-- 03 When people call us: pinned, two messages swap on scroll -->
+  <!-- 06 When people call us: pinned, two messages swap on scroll -->
   <section class="when" id="when" aria-labelledby="when-title">
     <div class="when__stick">
       <div class="when__in">
@@ -69,44 +92,24 @@
     </div>
   </section>
 
-  <!-- 05 Video -->
-  <section class="video" aria-label="Video">
-    <video src="media/video.mp4" autoplay muted loop playsinline preload="metadata"></video>
-  </section>
-
   <!-- Figures strip -->
   <div class="strip" aria-hidden="true"><div class="marq__track marq__track--rev" id="strip-track"></div></div>
-
-  <!-- 06 Stories -->
-  <section class="stories" id="stories" aria-labelledby="stories-title">
-    <div class="stories__px" id="stories-px" aria-hidden="true"></div>
-    <div class="stories__px stories__px--l" id="stories-px-l" aria-hidden="true"></div>
-    <h2 class="sr-only" id="stories-title">Stories</h2>
-    <p class="stories__intro">Lately at TeamMe</p>
-    <ul class="cards">
-      <li><button class="card card--media" type="button" data-case="act"><video class="card__video" src="media/stories/act-preview.mp4" poster="media/stories/act-poster.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span class="card__client card__client--logo card__client--act"><svg class="card__logo" role="img" aria-label="ACT Security" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 26" fill="none"><path d="M38.759 4.09267C39.5678 4.09267 40.7377 4.20319 42.0384 4.8655C43.3398 5.5282 44.6906 6.70156 45.9351 8.69861L44.0237 9.88984C42.9625 8.18689 41.9001 7.32244 41.0164 6.87243C40.1319 6.42207 39.3445 6.3449 38.759 6.3449H32.1633C29.2313 6.3449 26.8545 8.7217 26.8545 11.6536V14.7639H26.8543V17.8731C26.8543 20.805 29.2311 23.1818 32.1631 23.1818H38.7588C39.3442 23.1818 40.1317 23.1047 41.0162 22.6543C41.8999 22.2043 42.9622 21.3399 44.0235 19.6369L45.9349 20.8281C44.6904 22.8252 43.3396 23.9985 42.0382 24.6612C40.7375 25.3236 39.5676 25.4341 38.7588 25.4341H32.1631C27.9872 25.4341 24.6021 22.0489 24.6021 17.8731V14.7629H24.6023V11.6536C24.6023 7.47784 27.9875 4.09267 32.1633 4.09267H38.759Z" fill="currentColor"></path><path d="M14.7836 4.09119C18.9594 4.09121 22.3446 7.47636 22.3446 11.6522V22.2697C22.3446 24.017 20.9281 25.4335 19.1808 25.4335H18.4656C17.4297 25.4335 16.4592 24.9263 15.8678 24.0758L10.1445 15.844C9.33243 14.6759 7.99999 13.9795 6.57738 13.9794C4.1779 13.9794 2.23272 15.9246 2.2327 18.3241V18.5804C2.23272 21.1214 4.29262 23.1813 6.83364 23.1813H12.8769V25.4335H6.83364C3.04876 25.4335 -0.0195161 22.3653 -0.0195312 18.5804V18.3241C-0.0195103 14.6807 2.93404 11.7273 6.57738 11.7273C8.73743 11.7273 10.7607 12.7847 11.9937 14.5582L17.717 22.7901C17.8874 23.0352 18.1671 23.1813 18.4656 23.1813H19.1808C19.6843 23.1813 20.0924 22.7732 20.0924 22.2697V11.6522C20.0924 8.72023 17.7156 6.34339 14.7836 6.34337H0.197912V4.09119H14.7836Z" fill="currentColor"></path><path d="M50.4975 4.02182H58.3266V6.27399H50.4975V19.0902C50.4975 21.341 52.3221 23.1656 54.5729 23.1656H56.8251C57.4106 23.1656 58.198 23.0884 59.0825 22.6381C59.9662 22.1881 61.0286 21.3236 62.0898 19.6207L64.0012 20.8119C62.7567 22.8089 61.4059 23.9823 60.1045 24.645C58.8038 25.3073 57.6339 25.4178 56.8251 25.4178H54.5729C51.0783 25.4178 48.2453 22.5848 48.2453 19.0902V0H50.4975V4.02182Z" fill="currentColor"></path></svg></span></button></li>
-      <li><button class="card card--media" type="button" data-case="bay"><video class="card__video" src="media/stories/bay-preview.mp4" poster="media/stories/bay-poster.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span class="card__client card__client--logo card__client--bay"><svg class="card__logo" role="img" aria-label="Bay Security" viewBox="0 0 64 43.1373" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path d="M13.0732 13.3992C15.1449 13.3992 16.9677 14.4821 18.0087 16.1111C18.5853 13.5313 19.8572 11.2136 21.6173 9.36611C19.3243 7.38184 16.337 6.18027 13.0732 6.18027C11.4594 6.18027 9.91305 6.47472 8.48445 7.01235V15.6248C9.5578 14.2703 11.2153 13.3983 13.0732 13.3983V13.3992Z" fill="currentColor"/><path d="M64 19.2547V6.18172H56.781V19.2547C56.781 22.4833 54.1547 25.1087 50.927 25.1087C47.6994 25.1087 45.073 22.4824 45.073 19.2547V6.18172H37.854V7.56852C36.092 6.6823 34.103 6.18172 32 6.18172C24.7915 6.18172 18.927 12.0462 18.927 19.2547C18.927 22.4824 16.3006 25.1087 13.073 25.1087C9.84535 25.1087 7.21897 22.4824 7.21897 19.2547V0H0V19.2547C0 26.4632 5.86447 32.3277 13.073 32.3277C20.2815 32.3277 26.146 26.4632 26.146 19.2547C26.146 16.0271 28.7724 13.4007 32 13.4007C35.2276 13.4007 37.854 16.0271 37.854 19.2547C37.854 26.4632 43.7185 32.3277 50.927 32.3277C53.0015 32.3277 54.9649 31.8414 56.7098 30.977C56.27 33.7724 53.845 35.9182 50.927 35.9182H45.073V43.1372H50.927C58.1355 43.1372 64 37.2727 64 30.0642V19.2557V19.2547Z" fill="currentColor"/><path d="M36.9352 22.3981C35.8942 24.0271 34.0724 25.1099 31.9997 25.1099C29.9271 25.1099 28.1053 24.0271 27.0642 22.3981C26.4877 24.9779 25.2158 27.2956 23.4557 29.1431C25.7487 31.1273 28.736 32.3289 31.9988 32.3289C34.1018 32.3289 36.0908 31.8293 37.8528 30.9421V32.3289H45.029C40.975 30.4976 37.9269 26.8358 36.9343 22.3981H36.9352Z" fill="currentColor"/></g></svg></span></button></li>
-      <li><button class="card" type="button" data-case="rival"><span class="card__client">Rival</span></button></li>
-      <li><button class="card" type="button" data-case="tenable"><span class="card__client">Tenable</span></button></li>
-      <li><button class="card" type="button" data-case="monday"><span class="card__client">monday.com</span></button></li>
-      <li><button class="card" type="button" data-case="playtika"><span class="card__client">Playtika</span></button></li>
-    </ul>
-  </section>
 
   <!-- 07 Contact: one card that opens the contact page -->
   <section class="cta" id="contact" aria-label="Start a project">
     <a class="cta__card" href="contact.html">
-      <span class="cta__title">Let the world<br>meet your people.</span>
+      <span class="cta__title">Let’s put your people<br>in front of the world.</span>
       <span class="cta__go">Start a project</span>
     </a>
   </section>
+
 
   <!-- 08 Footer -->
   <footer class="foot">
     <div class="foot__cols">
       <nav class="foot__col foot__col--main" aria-label="Footer">
-        <a href="#studio">Studio</a>
-        <a href="#stories">Stories</a>
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
         <a href="contact.html">Start a project</a>
       </nav>
       <div class="foot__col">
@@ -141,7 +144,7 @@
 </dialog>
 
 <script src="config.js"></script>
-<script src="main.js?v=30"></script>
+<script src="main.js?v=31"></script>
 <script src="nav.js"></script>
 <script src="people.js"></script>
 </body>
