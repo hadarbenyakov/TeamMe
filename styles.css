@@ -607,3 +607,5 @@ main{position:relative}
 .work__what{opacity:1;text-align:center;padding:4px 12px;border:1.2px solid currentColor;border-radius:999px;font-size:clamp(11px,.85vw,13px);line-height:1.2;white-space:nowrap}
 
 .work__what{border:0;background:#ECECF0;color:var(--ink)}
+
+.work__what{background:var(--lilac);padding:7px 18px;font-size:clamp(13px,1.1vw,16px)}
