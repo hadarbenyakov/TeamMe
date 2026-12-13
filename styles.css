@@ -375,7 +375,7 @@ main{position:relative}
 .hero__logos .logos img{filter:brightness(0);height:30px}
 .hero__logos .logos .word{color:var(--ink);font-size:24px}
 .hero__logos .logos li{height:40px;padding:0 28px}
-.hero>.hero__px{--s:clamp(200px,27vw,400px);position:absolute;right:0;bottom:84px;width:var(--s);aspect-ratio:14/16;display:grid;grid-template-columns:repeat(14,1fr);grid-template-rows:repeat(16,1fr);pointer-events:none;z-index:1}
+.hero>.hero__px{--s:clamp(240px,40vw,600px);position:absolute;right:0;bottom:84px;width:var(--s);aspect-ratio:14/16;display:grid;grid-template-columns:repeat(14,1fr);grid-template-rows:repeat(16,1fr);pointer-events:none;z-index:1}
 .hero>.hero__px.stories__px--l{right:auto;left:0}
 @media (max-width:760px){.hero__px{display:none}.hero__logos .logos img{height:20px}}
 /* about: words go grey to black while scrolling (as before) */
@@ -406,11 +406,13 @@ main{position:relative}
 
 .hero__title{max-width:none}
 
-/* hero pixels: a field covering the whole hero around the title */
-.hero>.hero__px{left:0;right:0;top:0;bottom:84px;width:auto;aspect-ratio:auto;display:grid;overflow:hidden}
-@media (max-width:760px){.hero__px{display:grid!important}}
 /* work: two per row again */
 .cards.work{grid-template-columns:repeat(2,1fr);gap:clamp(30px,3.6vw,54px) clamp(18px,2.2vw,32px)}
 .cards.work>li:nth-child(n){width:100%;justify-self:stretch}
 .cards.work>li .work__media{aspect-ratio:4/3}
 @media (max-width:760px){.cards.work{grid-template-columns:1fr}}
+
+.hero__px i::before{transform:scale(0);opacity:0}
+.hero__px i.on::before{opacity:1;transform:none;animation:pxpop .5s cubic-bezier(.2,.9,.3,1.25) backwards;transition:transform .35s ease-out,opacity .2s ease-out}
+.hero__px i.on.gone::before{opacity:0;transform:scale(0);transition:transform .16s cubic-bezier(.5,0,.9,.4),opacity .16s ease-in}
+@media (max-width:760px){.hero__px{display:grid}}
