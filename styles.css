@@ -680,3 +680,11 @@ main{position:relative}
 .page-contact .field input::placeholder,.page-contact .field textarea::placeholder{color:rgba(0,0,0,.38)}
 .page-contact .btn--line,.page-contact .btn--line:hover{background:var(--ink);border:0;color:var(--white);transition:none;padding:12px 26px;font-size:clamp(15px,2svh,18px)}
 .page-contact .btn--line:hover svg{transform:none}
+
+/* contact form v4: white outline, fills red when you write; no hover animation */
+.page-contact .field input,.page-contact .field textarea,.page-contact .field input:hover,.page-contact .field textarea:hover{background:transparent;border:1.5px solid var(--white);box-shadow:none;outline:0;color:var(--ink);padding:12px 20px;transition:background .3s ease,border-color .3s ease,color .3s ease}
+.page-contact .field--box textarea,.page-contact .field--box textarea:hover{border-radius:24px;padding:15px 20px}
+.page-contact .field input:focus,.page-contact .field textarea:focus,.page-contact .field input:not(:placeholder-shown),.page-contact .field--box textarea:not(:placeholder-shown){background:var(--red);border:1.5px solid var(--red);box-shadow:none;color:var(--white)}
+.page-contact .field input::placeholder,.page-contact .field textarea::placeholder{color:rgba(0,0,0,.4)}
+.page-contact .field input:focus::placeholder,.page-contact .field textarea:focus::placeholder{color:rgba(255,255,255,.6)}
+.page-contact .btn--line,.page-contact .btn--line:hover{background:transparent;border:1.5px solid var(--white);color:var(--ink);transition:none}
