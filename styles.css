@@ -548,3 +548,7 @@ main{position:relative}
 .state__text{color:var(--white)}
 .state .btn{color:var(--white)}
 .state .btn:hover{background:var(--white);border-color:var(--white);color:var(--ink)}
+
+/* gradient: white from the middle of the work section into pink, then pink runs into red by the end of the About scroll */
+.fade{background:linear-gradient(180deg,var(--white) 0,var(--white) var(--gs,60%),var(--lilac) 100%)}
+.state{background:linear-gradient(180deg,var(--lilac) 0,var(--red) calc(100% - 100svh),var(--red) 100%)}
