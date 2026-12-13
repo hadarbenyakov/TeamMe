@@ -476,3 +476,6 @@ main{position:relative}
 .stories .stories__px i::before{background:var(--lilac);box-shadow:0 0 0 .6px var(--lilac)}
 
 .stories .stories__px i::before{background:var(--red);box-shadow:0 0 0 .6px var(--red)}
+
+/* pink holds until the middle of the video, then runs into red */
+.fade{background:linear-gradient(180deg,var(--white) 0,var(--lilac) var(--hh),var(--lilac) calc(var(--hh) + 150svh),var(--red) 100%)}
