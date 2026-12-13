@@ -567,3 +567,8 @@ main{position:relative}
 .page-home .foot__col a:hover{color:var(--ink)}
 .page-home .foot__ext svg{color:rgba(255,255,255,.7)}
 .page-home .foot__word{color:var(--white)}
+
+/* the card sits right under the About text */
+.state__in .cta__card{width:min(100%,var(--wrap));margin:clamp(8px,2svh,28px) auto 0;text-align:left;min-height:0;gap:20px;padding:clamp(22px,2.6vw,36px)}
+.state__in .cta__title{font-size:clamp(22px,2.6vw,38px)}
+.state__stick{overflow:visible}
