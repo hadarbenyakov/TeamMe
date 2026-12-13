@@ -734,3 +734,9 @@ main{position:relative}
 .page-contact .contact__grid{position:relative;top:-30px}
 
 @media (min-width:761px){.page-contact .contact{min-height:calc(100svh - 30px)}}
+
+/* logo star: still by default, turns once when the logo is clicked */
+.logo-star{animation:none}
+.logo-star.spin{animation:starturn .9s cubic-bezier(.3,1.25,.5,1)}
+@keyframes starturn{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.logo-star.spin{animation:none}}
