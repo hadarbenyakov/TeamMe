@@ -723,3 +723,6 @@ main{position:relative}
   .page-contact .field--box textarea{min-height:0;height:100%;resize:none}
   .page-contact .form__end{grid-column:1/-1}
 }
+
+.page-contact .btn--line{background:var(--white);border-color:var(--white);color:var(--ink)}
+.page-contact .btn--line:hover{background:var(--ink);border-color:var(--ink);color:var(--white)}
