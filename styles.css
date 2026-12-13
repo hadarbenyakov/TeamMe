@@ -587,3 +587,9 @@ main{position:relative}
 /* full-width card: text on the left, button on the right */
 .state__in .cta__card{width:min(100%,var(--wrap));margin:clamp(8px,2svh,28px) auto 0;flex-direction:row;justify-content:space-between;align-items:center;gap:24px}
 .state__in .cta__go{align-self:center}
+
+/* CTA is only the line of text, centered, white */
+.state__in .cta__card{width:auto;max-width:none;margin:clamp(20px,4svh,48px) auto 0;padding:0;border:0;border-radius:0;background:none;display:block;text-align:center;min-height:0}
+.state__in .cta__card:hover,.state__in .cta__card:focus-visible{background:none}
+.state__in .cta__title{font-size:clamp(26px,min(4.7vw,7svh),170px);line-height:1;color:var(--white);display:block}
+.state__in .cta__card:hover .cta__title,.state__in .cta__card:focus-visible .cta__title{color:var(--white);text-decoration:underline;text-underline-offset:.12em;text-decoration-thickness:2px}
