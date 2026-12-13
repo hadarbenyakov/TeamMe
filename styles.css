@@ -540,3 +540,5 @@ main{position:relative}
 .state__text{color:var(--ink)}
 .state .btn{color:var(--ink)}
 .state .btn:hover{background:var(--white);border-color:var(--white);color:var(--ink)}
+
+.hero .btn:hover,.page-home .nav.is-top .nav__cta:hover{color:var(--ink)}
