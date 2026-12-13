@@ -122,3 +122,6 @@
 .more__item:not(.is-on){pointer-events:auto}
 @media (max-width:700px){.more__item{width:78%}.more__track{height:clamp(260px,72vw,400px)}}
 @media (prefers-reduced-motion:reduce){.more__item,.more__arrow{transition:none}}
+
+/* no play icon on the films, on hover or otherwise */
+.film__play{display:none}
