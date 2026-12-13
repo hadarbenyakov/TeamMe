@@ -435,3 +435,10 @@ main{position:relative}
 
 .fade{background:linear-gradient(180deg,var(--white) 0%,var(--lilac) 62%,var(--violet) 100%)}
 .state{background:var(--violet)}
+
+/* about on violet: white text */
+.state__text{color:var(--white)}
+.state .btn{color:var(--white)}
+.state .btn:hover{background:var(--white);border-color:var(--white);color:var(--violet)}
+/* work pixels at the bottom: white */
+.stories .stories__px i::before{background:var(--white);box-shadow:0 0 0 .6px var(--white)}
