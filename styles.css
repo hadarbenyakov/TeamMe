@@ -600,3 +600,8 @@ main{position:relative}
 .state__in .cta__card:hover,.state__in .cta__card:focus-visible{background:var(--white)}
 .state__in .cta__card:hover .cta__title,.state__in .cta__card:focus-visible .cta__title{color:var(--ink);text-decoration:none}
 @media (max-width:600px){.state__in .cta__title{white-space:normal}}
+
+/* work: no scroll-up reveal; the right-hand caption is a small chip */
+.js .cards.work li,.js .cards.work li.in{opacity:1;transform:none;transition:none}
+.work__cap{align-items:center}
+.work__what{opacity:1;text-align:center;padding:4px 12px;border:1.2px solid currentColor;border-radius:999px;font-size:clamp(11px,.85vw,13px);line-height:1.2;white-space:nowrap}
