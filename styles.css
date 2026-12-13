@@ -593,3 +593,10 @@ main{position:relative}
 .state__in .cta__card:hover,.state__in .cta__card:focus-visible{background:none}
 .state__in .cta__title{font-size:clamp(26px,min(4.7vw,7svh),170px);line-height:1;color:var(--white);display:block}
 .state__in .cta__card:hover .cta__title,.state__in .cta__card:focus-visible .cta__title{color:var(--white);text-decoration:underline;text-underline-offset:.12em;text-decoration-thickness:2px}
+
+/* CTA: one line in a white-outline pill, like the buttons */
+.state__in .cta__card{display:block;width:fit-content;max-width:100%;margin:clamp(20px,4svh,48px) auto 0;padding:14px 32px;border:1.5px solid var(--white);border-radius:999px;transition:background .3s}
+.state__in .cta__title{font-size:clamp(16px,1.9vw,26px);line-height:1.1;white-space:nowrap}
+.state__in .cta__card:hover,.state__in .cta__card:focus-visible{background:var(--white)}
+.state__in .cta__card:hover .cta__title,.state__in .cta__card:focus-visible .cta__title{color:var(--ink);text-decoration:none}
+@media (max-width:600px){.state__in .cta__title{white-space:normal}}
