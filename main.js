@@ -173,32 +173,27 @@ document.querySelectorAll(".card__video").forEach(v => {
   addEventListener("scroll", kick, { passive: true }); addEventListener("resize", kick); kick();
 })();
 
-/* hero: red pixel squares scattered around the title (hover makes them vanish; a few pulse by themselves) */
+/* hero: the same pixel steps as in the work section, but they keep building upwards by themselves, hover or not */
 {
-  const box = document.getElementById("hero-px"), hero = document.querySelector(".hero");
-  if (box) {
-    let cells = [];
-    const build = () => {
-      const W = hero.clientWidth, H = box.clientHeight, C = W < 760 ? 7 : 16, cell = W / C, R = Math.ceil(H / cell);
-      const hr = hero.getBoundingClientRect(), tb = document.querySelector(".hero__block").getBoundingClientRect();
-      const title = document.getElementById("hero-title").getBoundingClientRect();
-      const x0 = title.left - hr.left - cell * .5, x1 = title.right - hr.left + cell * .5, y0 = tb.top - hr.top - cell * .5, y1 = tb.bottom - hr.top + cell * .5;
-      const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
-      let out = "";
-      for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) {
-        const px = (c + .5) * cell, py = (r + .5) * cell;
-        if (px > x0 && px < x1 && py > y0 && py < y1) continue;                       // keep the words clear
-        const d = Math.hypot((px - cx) / W, (py - cy) / H);                           // more pixels the farther from the words
-        if (rnd() < Math.min(.55, .05 + d * .9)) out += `<i class="on still" style="grid-column:${c + 1};grid-row:${r + 1}"></i>`;
-      }
-      box.style.gridTemplateColumns = `repeat(${C},1fr)`; box.style.gridTemplateRows = `repeat(${R},${cell}px)`;
-      box.innerHTML = out; cells = [...box.children];
-    };
-    build();
-    let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(build, 300); });
-    if (!reduce) setInterval(() => {
-      for (let k = 0; k < 3 && cells.length; k++) { const c = cells[Math.floor(rnd() * cells.length)]; c.classList.add("gone"); setTimeout(() => c.classList.remove("gone"), 900 + rnd() * 900); }
-    }, 1500);
+  const boxes = [["hero-px-r", "r"], ["hero-px-l", "l"]].map(([id, s]) => document.getElementById(id) && [document.getElementById(id), s]).filter(Boolean);
+  if (boxes.length && window.pxField) {
+    boxes.forEach(([b, s]) => {
+      window.pxField(b, s);
+      const have = new Set([...b.querySelectorAll("i")].map(el => parseInt(el.style.gridRow) + "," + parseInt(el.style.gridColumn)));
+      for (let x = 1; x <= 14; x++) if (!have.has("16," + x)) b.insertAdjacentHTML("beforeend", `<i style="grid-column:${x};grid-row:16"></i>`);   // bottom row is always full
+    });
+    const cells = boxes.flatMap(([b]) => [...b.querySelectorAll("i")]).map(el => ({ el, row: parseInt(el.style.gridRow) }));
+    const rows = Math.max(...cells.map(c => c.row));
+    cells.forEach(c => { const t = Math.max(0, Math.min(1, (c.row - 2) / (rows - 2))); c.el.style.setProperty("--c", `color-mix(in srgb, var(--lilac) ${Math.round((1 - t) * 100)}%, var(--violet))`); });   // pink at the top of the steps, violet at the bottom
+    cells.forEach(c => c.el.classList.add("on", "still"));          // there from the start, no build-up
+    if (!reduce) {
+      let level = rows;
+      // once built, keep it alive: a few pixels shrink away and pop back in all the time
+      setInterval(() => {
+        if (level < rows) return;
+        for (let k = 0; k < 3; k++) { const c = cells[Math.floor(rnd() * cells.length)].el; c.classList.add("gone"); setTimeout(() => c.classList.remove("gone"), 900 + rnd() * 900); }
+      }, 1500);
+    }
   }
 }
 
