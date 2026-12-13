@@ -460,3 +460,7 @@ main{position:relative}
 /* hero pixels and roller band: violet */
 .hero__px i::before{background:var(--violet);box-shadow:0 0 0 .6px var(--violet)}
 .hero__logos{background:var(--violet)}
+
+/* background: pink to red, then red to violet under the About text */
+.fade{background:linear-gradient(180deg,var(--lilac) 0%,var(--red) 100%)}
+.state{background:linear-gradient(180deg,var(--red),var(--violet))}
