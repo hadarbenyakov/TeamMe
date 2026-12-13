@@ -452,3 +452,11 @@ main{position:relative}
 .hero__logos{background:var(--red)}
 .hero__logos .logos img{filter:brightness(0) invert(1)}
 .hero__logos .logos .word{color:var(--white)}
+
+/* background: white to lilac in the hero, then red (continuing the roller band) down to dark violet */
+:root{--deep:#2B1670}
+.fade{--hh:max(100svh,560px);background:linear-gradient(180deg,var(--white) 0,var(--lilac) var(--hh),var(--red) var(--hh),var(--deep) 100%)}
+.state{background:var(--deep)}
+.stories,.work__card{color:var(--white)}
+.work__what{opacity:.75}
+.work__card:focus-visible{outline-color:var(--white)}
