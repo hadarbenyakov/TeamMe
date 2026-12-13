@@ -523,3 +523,9 @@ main{position:relative}
 .hero__logos .logos .word{color:var(--white)}
 .hero__logos .logos li{height:40px;padding:0 26px}
 .hero>.hero__px{bottom:83px}
+
+/* roller: dark violet pill running to the edges of the screen; the pixel steps carry on below it */
+.hero{overflow:visible}
+.hero__logos{left:0;right:0;bottom:0;height:72px;border-radius:36px 36px 0 0}
+.hero>.hero__px{aspect-ratio:14/24;grid-template-rows:repeat(24,1fr);bottom:calc(71px - var(--s) / 14 * 8);z-index:0}
+.video{position:relative;z-index:1}
