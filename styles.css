@@ -580,3 +580,6 @@ main{position:relative}
 .state__in .cta__card:hover .cta__title,.state__in .cta__card:focus-visible .cta__title{color:var(--ink)}
 .state__in .cta__go{color:var(--white);border-color:var(--white)}
 .state__in .cta__card:hover .cta__go,.state__in .cta__card:focus-visible .cta__go{color:var(--ink);border-color:var(--ink)}
+
+/* the card sits on the right side under the text */
+.state__in .cta__card{width:min(100%,clamp(300px,34vw,460px));margin-left:auto;margin-right:0}
