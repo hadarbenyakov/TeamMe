@@ -241,3 +241,17 @@ document.querySelectorAll(".card__video").forEach(v => {
     }
   }
 }
+
+/* work grid: every tile spans as many 2px rows as it is tall, plus a fixed gap, so the space between tiles is always the same */
+{
+  const list = document.querySelector(".cards.work");
+  if (list) {
+    const lay = () => {
+      const gap = Math.max(28, Math.min(64, innerWidth * .045));
+      [...list.children].forEach(li => { li.style.gridRowEnd = "auto"; });
+      [...list.children].forEach(li => { li.style.gridRowEnd = "span " + Math.ceil((li.offsetHeight + gap) / 2); });
+    };
+    lay(); addEventListener("load", lay); addEventListener("resize", lay);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(lay);
+  }
+}
