@@ -456,3 +456,7 @@ main{position:relative}
 .fade{background:linear-gradient(180deg,var(--white) 0%,var(--lilac) 62%,var(--violet) 100%)}
 
 .hero__logos{-webkit-mask-image:none;mask-image:none;margin:0}
+
+/* hero pixels and roller band: violet */
+.hero__px i::before{background:var(--violet);box-shadow:0 0 0 .6px var(--violet)}
+.hero__logos{background:var(--violet)}
