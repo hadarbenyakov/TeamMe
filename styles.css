@@ -482,3 +482,6 @@ main{position:relative}
 
 /* white until the middle of the video; from there it runs white to pink to red */
 .fade{--gs:calc(var(--hh) + 150svh);background:linear-gradient(180deg,var(--white) 0,var(--white) var(--gs),var(--lilac) calc(var(--gs) + 130svh),var(--red) 100%)}
+
+/* white until the middle of the video, then straight to red */
+.fade{background:linear-gradient(180deg,var(--white) 0,var(--white) var(--gs),var(--red) 100%)}
