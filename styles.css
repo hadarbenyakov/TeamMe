@@ -704,3 +704,6 @@ main{position:relative}
 .page-contact .form__row,.page-contact .form>.field:not(.field--box),.page-contact .field--box,.page-contact .form__end{grid-column:auto;grid-row:auto}
 .page-contact .field--box textarea{min-height:120px;resize:none}
 .page-contact .contact__grid{align-items:flex-start}
+
+.page-contact .form{width:min(100%,460px)}
+.page-contact .form__row{width:100%}
