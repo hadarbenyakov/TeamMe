@@ -502,3 +502,6 @@ main{position:relative}
 .hero__px i::before{background:var(--violet);box-shadow:0 0 0 .6px var(--violet)}
 .hero__logos{background:var(--violet)}
 .hero .btn:hover{color:var(--violet)}
+
+/* hero gradient: violet to white */
+.hero{background:linear-gradient(180deg,var(--violet),var(--white))}
