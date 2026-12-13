@@ -516,3 +516,11 @@ main{position:relative}
 .page-home .nav:not(.is-top) .nav__cta{color:var(--ink)}
 
 .stories .stories__px i::before{background:#B02A2A;box-shadow:0 0 0 .6px #B02A2A}
+
+/* roller: no band, plain dark logos; the pixel steps run on past it, down behind the top of the video */
+.hero{overflow:visible}
+.hero__logos{background:none}
+.hero__logos .logos img{filter:brightness(0)}
+.hero__logos .logos .word{color:var(--ink)}
+.hero>.hero__px{bottom:calc(var(--s) / -14 * 3);z-index:0}
+.video{position:relative;z-index:1}
