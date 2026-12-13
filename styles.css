@@ -474,3 +474,5 @@ main{position:relative}
 .state{background:var(--red)}
 
 .stories .stories__px i::before{background:var(--lilac);box-shadow:0 0 0 .6px var(--lilac)}
+
+.stories .stories__px i::before{background:var(--red);box-shadow:0 0 0 .6px var(--red)}
