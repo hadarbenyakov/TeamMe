@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="styles.css?v=86">
+<link rel="stylesheet" href="styles.css?v=87">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -27,12 +27,15 @@
   <div class="fade">
   <!-- 01 Hero -->
   <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="stories__px hero__px" id="hero-px-r" aria-hidden="true"></div>
+    <div class="stories__px stories__px--l hero__px" id="hero-px-l" aria-hidden="true"></div>
     <div class="hero__block">
       <h1 class="hero__title" id="hero-title">Your people are your superpower.</h1>
       <div class="hero__sub">
         <a class="btn btn--white" href="contact.html">Let’s Work Together</a>
       </div>
     </div>
+    <div class="marq hero__logos" id="logos-marq" aria-label="Trusted by"><ul class="marq__track logos" id="logos"></ul></div>
   </section>
 
   <!-- 02 Video -->
@@ -62,13 +65,9 @@
 
   <!-- 04 We are TeamMe: words light up on scroll -->
   <section class="state" id="about" aria-label="About TeamMe">
-    <div class="state__stick"><div class="state__in"><p class="state__text" id="state-text">We are TeamMe.<br>We believe a company is its people. Our studio turns them into stories worth watching, and our technology keeps them in front of your buyers, investors and talent.</p><a class="btn btn--line state__more" href="#studio">More about TeamMe <svg viewBox="0 0 30 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M0 6h28M23 1l5 5-5 5"/></svg></a></div></div>
+    <div class="state__stick"><div class="state__in"><p class="state__text" id="state-text">We believe a company is its people. Our studio turns them into stories worth watching, and our technology keeps them in front of your buyers, investors and talent.</p><a class="btn btn--line state__more" href="contact.html">Start a project <svg viewBox="0 0 30 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M0 6h28M23 1l5 5-5 5"/></svg></a></div></div>
   </section>
 
-  <!-- 05 Trusted by -->
-  <section class="trusted" id="studio" aria-label="Trusted by">
-    <div class="marq" id="logos-marq"><ul class="marq__track logos" id="logos"></ul></div>
-  </section>
 
   <!-- 06 When people call us: pinned, two messages swap on scroll -->
   <section class="when" id="when" aria-labelledby="when-title">
@@ -145,7 +144,7 @@
 </dialog>
 
 <script src="config.js"></script>
-<script src="main.js?v=34"></script>
+<script src="main.js?v=35"></script>
 <script src="nav.js"></script>
 </body>
 </html>

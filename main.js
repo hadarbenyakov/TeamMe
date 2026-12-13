@@ -116,7 +116,7 @@ document.querySelectorAll(".cards li").forEach(li => io ? io.observe(li) : li.cl
       return `<i style="grid-column:${col};grid-row:${y + 1};--d:${Math.round((N - y) * 45 + x * 40 + rnd() * 120)}ms"></i>`;
     }).join("");
   };
-  const boxes = [["stories-px", "r"], ["stories-px-l", "l"]].map(([id, s]) => { const b = document.getElementById(id); field(b, s); return b; });
+  const boxes = [["stories-px", "r"], ["stories-px-l", "l"], ["hero-px-r", "r"], ["hero-px-l", "l"]].map(([id, s]) => { const b = document.getElementById(id); field(b, s); return b; });
   const timers = new WeakMap();
   const hit = el => {
     if (!el || el.tagName !== "I" || !el.parentNode.classList.contains("stories__px")) return;
@@ -132,6 +132,7 @@ document.querySelectorAll(".cards li").forEach(li => io ? io.observe(li) : li.cl
   const show = () => boxes.forEach(b => b.classList.add("in"));
   if (reduce || !("IntersectionObserver" in window)) show();
   else new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { show(); o.disconnect(); } }), { threshold: 0.2 }).observe(boxes[0]);
+  boxes.slice(2).forEach(b => setTimeout(() => b.classList.add("in"), 400));  // the hero ones play at once
 }
 
 /* ---------- in-page links ---------- */
