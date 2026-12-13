@@ -384,3 +384,22 @@ main{position:relative}
 /* work: one after another */
 .cards.work{grid-template-columns:1fr}
 @media (max-width:767px),(prefers-reduced-motion:reduce){.state__text .w{opacity:1}}
+
+/* work: big rounded tiles, one after another, in different sizes */
+.cards.work{grid-template-columns:1fr;gap:clamp(36px,5vw,72px);max-width:none}
+.work__media{border-radius:clamp(18px,2.2vw,32px)}
+.cards.work>li:nth-child(4n+1){width:100%}
+.cards.work>li:nth-child(4n+2){width:70%;justify-self:start}
+.cards.work>li:nth-child(4n+3){width:86%;justify-self:end}
+.cards.work>li:nth-child(4n){width:60%;justify-self:center}
+.cards.work>li:nth-child(4n+1) .work__media{aspect-ratio:16/9}
+.cards.work>li:nth-child(4n+3) .work__media{aspect-ratio:16/10}
+.work__logo{height:clamp(36px,4.4vw,68px)}
+.work__cap{font-size:clamp(17px,1.5vw,24px)}
+@media (max-width:760px){.cards.work>li{width:100%!important}}
+/* every button: the same round pill */
+.btn,.nav__cta,.cta__go{display:inline-flex;align-items:center;gap:12px;padding:13px 26px;border:1.5px solid currentColor;border-radius:999px;background:transparent;color:var(--ink);font-family:var(--ham);font-weight:400;font-size:20px;line-height:1.1;transition:background .3s,color .3s,border-color .3s}
+.btn:hover,.nav__cta:hover{background:var(--violet);border-color:var(--violet);color:var(--white)}
+.nav__cta{padding:0 20px;line-height:35px;font-weight:300;font-size:inherit;gap:0}
+.cta__go{font-size:clamp(18px,1.6vw,24px);padding:14px 30px}
+.case .btn{color:#fff}
