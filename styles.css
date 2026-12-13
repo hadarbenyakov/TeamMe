@@ -309,7 +309,8 @@ main{position:relative}
 .card__client--bay .card__logo{width:clamp(62px,6.4vw,88px)}
 
 /* nav: the last link is the call to action */
-.nav__cta{font-weight:500}
+.nav__cta{font-weight:300;padding:0 20px;line-height:35px;border:1.5px solid currentColor;border-radius:999px;transition:background .3s,color .3s,border-color .3s}
+.nav__cta:hover{background:var(--ink);color:var(--white);border-color:var(--ink)}
 /* work grid: tile, then a plain caption row (name left, what we made right), no outlines */
 .cards.work{grid-template-columns:repeat(2,1fr);gap:clamp(30px,3.2vw,48px) clamp(18px,2vw,28px)}
 .work__card{display:flex;flex-direction:column;gap:12px;width:100%;text-align:left;color:var(--white);cursor:pointer}
