@@ -634,3 +634,20 @@ main{position:relative}
 .page-contact .btn--line{background:var(--ink);border-color:var(--ink);color:var(--white)}
 .page-contact .btn--line:hover{background:var(--white);border-color:var(--white);color:var(--ink)}
 .page-contact .form__status{color:var(--ink)}
+
+/* contact v2: red page, title as a white-outline pill, outlined fields, footer blends in */
+.page-contact,.page-contact .contact,.page-contact .foot{background:var(--red)}
+.page-contact .contact__title{font-size:clamp(18px,min(2.2vw,4svh),30px);line-height:1}
+.page-contact .contact__pill{display:inline-block;padding:clamp(12px,2svh,20px) clamp(24px,3vw,44px);border:1.5px solid var(--white);border-radius:999px;color:var(--white);white-space:nowrap}
+.page-contact .field label{color:var(--white);opacity:.85}
+.page-contact .field input,.page-contact .field textarea{background:transparent;border:1.5px solid var(--white);border-radius:999px;color:var(--white);box-shadow:none}
+.page-contact .field input:hover,.page-contact .field textarea:hover{background:rgba(255,255,255,.08)}
+.page-contact .field input:focus,.page-contact .field input:not(:placeholder-shown),.page-contact .field--box textarea:focus,.page-contact .field--box textarea:not(:placeholder-shown){background:transparent;border:1.5px solid var(--white);box-shadow:0 0 0 1.5px var(--white);padding:13px 22px;color:var(--white)}
+.page-contact .field--box textarea,.page-contact .field--box textarea:focus,.page-contact .field--box textarea:not(:placeholder-shown){border-radius:28px;padding:16px 22px}
+.page-contact .field input::placeholder,.page-contact .field textarea::placeholder{color:rgba(255,255,255,.6)}
+.page-contact .btn--line{background:transparent;border-color:var(--white);color:var(--white)}
+.page-contact .btn--line:hover{background:var(--white);border-color:var(--white);color:var(--ink)}
+.page-contact .form__status{color:var(--white)}
+.page-contact .foot{color:var(--white)}
+.page-contact .foot__word{font-size:clamp(22px,4svh,40px)}
+@media (max-width:767px){.page-contact .contact__pill{white-space:normal;border-radius:28px}}
