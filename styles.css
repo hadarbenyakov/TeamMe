@@ -308,16 +308,6 @@ main{position:relative}
 .card__client--act .card__logo{width:clamp(78px,8vw,112px)}
 .card__client--bay .card__logo{width:clamp(62px,6.4vw,88px)}
 
-/* footer: the word turns into little people (people.js) */
-.foot{position:relative}
-.foot__people{position:absolute;pointer-events:none;opacity:0;transition:opacity .2s}
-.foot__people.is-on{opacity:1}
-.foot__word.is-people .foot__mark{color:transparent}
-.foot__word.is-people .foot__star{color:transparent}
-.foot__mark,.foot__star{transition:color .45s ease}
-.foot__people{transition:opacity .45s ease}
-.foot__mark,.foot__star{transition:color 1.2s ease .1s}
-.foot__people{transition:opacity .3s ease}
 /* nav: the last link is the call to action */
 .nav__cta{font-weight:500}
 /* work grid: tile, then a plain caption row (name left, what we made right), no outlines */
