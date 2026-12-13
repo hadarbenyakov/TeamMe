@@ -517,13 +517,9 @@ main{position:relative}
 
 .stories .stories__px i::before{background:#B02A2A;box-shadow:0 0 0 .6px #B02A2A}
 
-/* roller: no band, plain dark logos; the pixel steps run on past it, down behind the top of the video */
-.hero{overflow:visible}
-.hero__logos{background:none}
-.hero__logos .logos img{filter:brightness(0)}
-.hero__logos .logos .word{color:var(--ink)}
-.hero>.hero__px{bottom:calc(var(--s) / -14 * 3);z-index:0}
-.video{position:relative;z-index:1}
-
-/* taller hero pixel field: 24 rows, the lower eight run down behind the video */
-.hero>.hero__px{aspect-ratio:14/24;grid-template-rows:repeat(24,1fr);bottom:calc(var(--s) / -14 * 11)}
+/* roller: a dark violet pill with white logos, pixels sit right above it */
+.hero__logos{left:clamp(18px,2.2vw,36px);right:clamp(18px,2.2vw,36px);bottom:18px;height:64px;border-radius:999px;overflow:hidden;background:var(--violet)}
+.hero__logos .logos img{filter:brightness(0) invert(1);height:26px}
+.hero__logos .logos .word{color:var(--white)}
+.hero__logos .logos li{height:40px;padding:0 26px}
+.hero>.hero__px{bottom:83px}
