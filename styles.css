@@ -728,3 +728,5 @@ main{position:relative}
 .page-contact .btn--line:hover{background:var(--ink);border-color:var(--ink);color:var(--white)}
 
 .page-contact .field label{font-size:clamp(16px,2.3svh,19px);opacity:.85;padding-left:4px}
+
+.page-contact .field input::placeholder,.page-contact .field textarea::placeholder,.page-contact .field input:focus::placeholder,.page-contact .field textarea:focus::placeholder{color:rgba(0,0,0,.26)}
