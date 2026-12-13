@@ -8,8 +8,9 @@ const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 /* ---------- hero headline, letter by letter ---------- */
 let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 const heroT = document.getElementById("hero-title");
-heroT.setAttribute("aria-label", heroT.textContent);
-{ let i = 0; heroT.innerHTML = heroT.textContent.split(" ").map(w => `<span class="wd" aria-hidden="true">${[...w].map(ch => `<span class="ch" style="--i:${i++};--r:${Math.round(rnd() * 30 - 15)}deg">${ch}</span>`).join("")}</span>`).join(" "); }
+heroT.setAttribute("aria-label", [...heroT.childNodes].map(n => n.nodeType === 3 ? n.textContent : " ").join("").replace(/\s+/g, " ").trim());
+{ let i = 0; const word = w => `<span class="wd" aria-hidden="true">${[...w].map(ch => `<span class="ch" style="--i:${i++};--r:${Math.round(rnd() * 30 - 15)}deg">${ch}</span>`).join("")}</span>`;
+  heroT.innerHTML = [...heroT.childNodes].map(n => n.nodeType === 3 ? n.textContent.trim().split(" ").map(word).join(" ") : "<br>").join(""); }
 
 const heroEl = document.querySelector(".hero");
 const setHeroH = () => document.documentElement.style.setProperty("--heroH", heroEl.offsetHeight + "px");

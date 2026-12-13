@@ -403,3 +403,5 @@ main{position:relative}
 .nav__cta{padding:0 20px;line-height:35px;font-weight:300;font-size:inherit;gap:0}
 .cta__go{font-size:clamp(18px,1.6vw,24px);padding:14px 30px}
 .case .btn{color:#fff}
+
+.hero__title{max-width:none}
