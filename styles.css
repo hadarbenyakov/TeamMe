@@ -533,3 +533,10 @@ main{position:relative}
 .video{margin-top:20px}
 
 .state .btn:hover{color:var(--ink)}
+
+/* gradient: only the About part, white to red while the words appear */
+.fade{background:var(--white)}
+.state{background:linear-gradient(180deg,var(--white),var(--red))}
+.state__text{color:var(--ink)}
+.state .btn{color:var(--ink)}
+.state .btn:hover{background:var(--white);border-color:var(--white);color:var(--ink)}
