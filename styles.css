@@ -554,3 +554,5 @@ main{position:relative}
 .state{background:linear-gradient(180deg,var(--lilac) 0,var(--red) calc(100% - 100svh),var(--red) 100%)}
 
 .stories .stories__px i::before{background:var(--red);box-shadow:0 0 0 .6px var(--red)}
+
+.hero__title{font-weight:400;font-size:clamp(28px,min(3.9vw,6.8svh),110px)}
