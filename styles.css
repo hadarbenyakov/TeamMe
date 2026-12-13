@@ -740,3 +740,6 @@ main{position:relative}
 .logo-star.spin{animation:starturn .9s cubic-bezier(.3,1.25,.5,1)}
 @keyframes starturn{from{transform:rotate(0)}to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.logo-star.spin{animation:none}}
+
+.page-contact .field input,.page-contact .field textarea,.page-contact .field input:hover,.page-contact .field textarea:hover{border-color:rgba(0,0,0,.18)}
+.page-contact .field input:focus,.page-contact .field textarea:focus,.page-contact .field input:not(:placeholder-shown),.page-contact .field--box textarea:not(:placeholder-shown){border-color:var(--red)}
