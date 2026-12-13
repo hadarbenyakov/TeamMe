@@ -767,3 +767,7 @@ main{position:relative}
 .page-case .foot__col a:hover{color:var(--ink)}
 .page-case .foot__ext svg{color:rgba(255,255,255,.7)}
 .page-case .foot__word{--stroke:var(--white);--bg:var(--red);color:var(--white)}
+
+.page-case .foot__word:hover{color:var(--bg);-webkit-text-stroke-width:4px}
+.page-case .foot__word .foot__star path{stroke:var(--stroke)}
+.page-case .foot__word:hover .foot__star path{fill:var(--bg);stroke-width:6}
