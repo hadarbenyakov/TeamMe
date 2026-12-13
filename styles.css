@@ -656,3 +656,18 @@ main{position:relative}
   .page-contact .contact{min-height:100svh;box-sizing:border-box}
   .page-contact .contact__grid{height:auto;max-height:none}
 }
+
+/* contact v3: white to red gradient background, dark text */
+.page-contact .contact{background:linear-gradient(180deg,var(--white) 0,var(--red) 100%)}
+.page-contact .contact__title,.page-contact .contact__pill,.page-contact .contact__title span{color:var(--ink)}
+.page-contact .field label{color:var(--ink);opacity:.75}
+.page-contact .field input,.page-contact .field textarea{border-color:var(--ink);color:var(--ink)}
+.page-contact .field input:hover,.page-contact .field textarea:hover{background:rgba(255,255,255,.25)}
+.page-contact .field input:focus,.page-contact .field input:not(:placeholder-shown),.page-contact .field--box textarea:focus,.page-contact .field--box textarea:not(:placeholder-shown){border-color:var(--ink);box-shadow:0 0 0 1.5px var(--ink);color:var(--ink)}
+.page-contact .field input::placeholder,.page-contact .field textarea::placeholder{color:rgba(0,0,0,.45)}
+.page-contact .btn--line{border-color:var(--ink);color:var(--ink)}
+.page-contact .btn--line:hover{background:var(--ink);border-color:var(--ink);color:var(--white)}
+.page-contact .form__status{color:var(--ink)}
+.page-contact.page-home .nav.is-top{color:var(--ink)}
+.page-contact.page-home .nav.is-top .nav__logo svg{fill:#000}
+.page-contact.page-home .nav.is-top .nav__cta{color:var(--ink)}
