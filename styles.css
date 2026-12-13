@@ -572,3 +572,11 @@ main{position:relative}
 .state__in .cta__card{width:min(100%,var(--wrap));margin:clamp(8px,2svh,28px) auto 0;text-align:left;min-height:0;gap:20px;padding:clamp(22px,2.6vw,36px)}
 .state__in .cta__title{font-size:clamp(22px,2.6vw,38px)}
 .state__stick{overflow:visible}
+
+/* the card looks like the old button: white outline only, no fill */
+.state__in .cta__card{background:transparent;color:var(--white);border:1.5px solid var(--white);border-radius:28px;transition:background .3s,color .3s}
+.state__in .cta__title{color:var(--white)}
+.state__in .cta__card:hover,.state__in .cta__card:focus-visible{background:var(--white)}
+.state__in .cta__card:hover .cta__title,.state__in .cta__card:focus-visible .cta__title{color:var(--ink)}
+.state__in .cta__go{color:var(--white);border-color:var(--white)}
+.state__in .cta__card:hover .cta__go,.state__in .cta__card:focus-visible .cta__go{color:var(--ink);border-color:var(--ink)}
