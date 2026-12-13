@@ -446,3 +446,9 @@ main{position:relative}
 .hero__logos{height:84px;box-sizing:border-box;padding:0;display:flex;align-items:center}
 .hero__logos .logos{width:max-content}
 .hero>.hero__px{bottom:83px}
+
+/* hero pixels and roller band: brand red, white logos */
+.hero__px i::before{background:var(--red);box-shadow:0 0 0 .6px var(--red)}
+.hero__logos{background:var(--red)}
+.hero__logos .logos img{filter:brightness(0) invert(1)}
+.hero__logos .logos .word{color:var(--white)}
