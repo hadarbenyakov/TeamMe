@@ -353,3 +353,19 @@ main{position:relative}
 .work__card{color:var(--ink)}
 .work__what{opacity:.65}
 .work__card:focus-visible{outline-color:var(--violet)}
+
+/* work: two big tiles per row */
+.cards.work{grid-template-columns:repeat(2,1fr);gap:clamp(40px,5vw,72px) clamp(20px,2.4vw,36px)}
+.work__cap{font-size:clamp(16px,1.35vw,21px)}
+.work__logo{height:clamp(30px,3.4vw,52px);max-width:52%}
+.work__logo--claroty{height:clamp(26px,2.9vw,42px)}
+.work__logo--cellebrite{height:clamp(34px,4vw,60px);max-width:56%}
+.work__mark--act .card__logo{width:clamp(90px,9vw,130px)}
+.work__mark--bay .card__logo{width:clamp(70px,7.2vw,100px)}
+@media (max-width:760px){.cards.work{grid-template-columns:1fr}}
+/* about: centred, words appear on scroll */
+.state__in{align-items:center;text-align:center}
+.state__in .state__text{margin:0 auto;max-width:min(22em,88vw)}
+.state__text .w{opacity:0;transform:translateY(.35em);display:inline-block;transition:opacity .5s ease,transform .5s ease}
+.state__text .w.is-lit{opacity:1;transform:none}
+@media (max-width:767px),(prefers-reduced-motion:reduce){.state__text .w{opacity:1;transform:none}}
