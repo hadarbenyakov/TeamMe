@@ -755,3 +755,15 @@ main{position:relative}
 .state .cta__card{opacity:0;transform:translateY(48px);pointer-events:none;transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1),background .3s}
 .state .cta__card.show{opacity:1;transform:none;pointer-events:auto}
 @media (prefers-reduced-motion:reduce){.state .cta__card{opacity:1;transform:none;pointer-events:auto;transition:none}}
+
+/* case pages: closing CTA and footer match the home page (red, white outline pill, white wordmark) */
+.page-case .cta{background:var(--red);padding:clamp(56px,8vw,110px) var(--pad) clamp(40px,6vw,80px);text-align:center}
+.page-case .cta__card--pill{display:block;width:fit-content;max-width:100%;margin:0 auto;padding:14px 32px;min-height:0;border:1.5px solid var(--white);border-radius:999px;background:none;color:var(--white);transition:background .3s}
+.page-case .cta__card--pill .cta__title{display:block;font-size:clamp(16px,1.9vw,26px);line-height:1.1;font-weight:400;letter-spacing:0;white-space:nowrap;color:var(--white)}
+.page-case .cta__card--pill:hover,.page-case .cta__card--pill:focus-visible{background:var(--white)}
+.page-case .cta__card--pill:hover .cta__title,.page-case .cta__card--pill:focus-visible .cta__title{color:var(--ink)}
+@media (max-width:600px){.page-case .cta__card--pill .cta__title{white-space:normal}}
+.page-case .foot{background:var(--red);color:var(--white)}
+.page-case .foot__col a:hover{color:var(--ink)}
+.page-case .foot__ext svg{color:rgba(255,255,255,.7)}
+.page-case .foot__word{--stroke:var(--white);--bg:var(--red);color:var(--white)}
