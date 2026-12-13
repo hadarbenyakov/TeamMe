@@ -453,5 +453,4 @@ main{position:relative}
 .hero__logos .logos img{filter:brightness(0) invert(1)}
 .hero__logos .logos .word{color:var(--white)}
 
-/* background: red to pink in the hero, the pink carries on into violet */
-.fade{--hh:max(100svh,560px);background:linear-gradient(180deg,var(--red) 0,var(--lilac) var(--hh),var(--violet) 100%)}
+.fade{background:linear-gradient(180deg,var(--white) 0%,var(--lilac) 62%,var(--violet) 100%)}
