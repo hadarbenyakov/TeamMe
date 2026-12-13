@@ -619,3 +619,18 @@ main{position:relative}
 
 /* nav button hover: black fill, white text */
 .nav__cta:hover,.nav__cta:focus-visible,.page-home .nav.is-top .nav__cta:hover,.page-home .nav:not(.is-top) .nav__cta:hover{background:var(--ink);border-color:var(--ink);color:var(--white)}
+
+/* contact: same language as home (violet to white, white Hamburg title, soft pill fields, red footer) */
+.page-contact .contact{background:linear-gradient(180deg,var(--violet) 0,#B7A8FA 55%,var(--white) 100%)}
+.page-contact .contact__title{font-weight:400;color:var(--white);letter-spacing:0;font-size:clamp(28px,min(4.2vw,6.6svh),64px);line-height:1.1}
+.page-contact .contact__title span{color:var(--white)}
+.page-contact .field label{color:var(--ink);opacity:.7;font-size:15px;padding-left:20px}
+.page-contact .field input,.page-contact .field textarea{background:rgba(255,255,255,.78);border:0;border-radius:999px;padding:13px 22px;color:var(--ink);transition:background .25s,box-shadow .25s}
+.page-contact .field input:hover,.page-contact .field textarea:hover{background:rgba(255,255,255,.92)}
+.page-contact .field input:focus,.page-contact .field input:not(:placeholder-shown){background:var(--white);box-shadow:0 0 0 1.5px var(--violet)}
+.page-contact .field--box textarea{border:0;border-radius:28px;padding:16px 22px;margin-top:6px}
+.page-contact .field--box textarea:focus,.page-contact .field--box textarea:not(:placeholder-shown){border:0;padding:16px 22px;background:var(--white);box-shadow:0 0 0 1.5px var(--violet)}
+.page-contact .field input::placeholder,.page-contact .field textarea::placeholder{color:rgba(0,0,0,.45)}
+.page-contact .btn--line{background:var(--ink);border-color:var(--ink);color:var(--white)}
+.page-contact .btn--line:hover{background:var(--white);border-color:var(--white);color:var(--ink)}
+.page-contact .form__status{color:var(--ink)}
