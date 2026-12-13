@@ -496,3 +496,9 @@ main{position:relative}
 .hero .btn{color:var(--white)}
 .hero .btn:hover{background:var(--white);border-color:var(--white);color:var(--red)}
 @media (max-width:760px){.hero__px{display:grid}}
+
+/* hero in dark violet: pixels, band and the top of the gradient */
+.hero{background:linear-gradient(180deg,color-mix(in srgb,var(--violet) 82%,var(--lilac)),color-mix(in srgb,var(--lilac) 78%,var(--violet)))}
+.hero__px i::before{background:var(--violet);box-shadow:0 0 0 .6px var(--violet)}
+.hero__logos{background:var(--violet)}
+.hero .btn:hover{color:var(--violet)}
