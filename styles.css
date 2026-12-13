@@ -531,3 +531,5 @@ main{position:relative}
 .video{position:relative;z-index:1}
 
 .video{margin-top:20px}
+
+.state .btn:hover{color:var(--ink)}
