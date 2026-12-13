@@ -198,9 +198,14 @@ document.querySelectorAll(".card__video").forEach(v => {
   const sec = document.getElementById("video-scene");
   if (!sec || matchMedia("(max-width:767px)").matches || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   let cur = 0, run = false;
-  const target = () => { const r = sec.getBoundingClientRect(), vh = innerHeight; return Math.min(1, Math.max(0, (-r.top + vh * .05) / (vh * .6))); };
+  const target = () => {
+    const r = sec.getBoundingClientRect(), vh = innerHeight;
+    const open = Math.min(1, Math.max(0, (-r.top + vh * .05) / (vh * .6)));       // opens while pinned
+    const close = Math.min(1, Math.max(0, (r.bottom - vh) / (vh * .6)));           // closes again before it lets go
+    return Math.min(open, close);
+  };
   const tick = () => {
-    const t = target(); cur += (t - cur) * .1; if (t === 1 && cur > .9) cur = 1;
+    const t = target(); cur += (t - cur) * .1; 
     if (Math.abs(t - cur) < .001) cur = t;
     const e = cur * cur * (3 - 2 * cur);
     sec.style.setProperty("--i", e.toFixed(4));
