@@ -318,6 +318,8 @@ main{position:relative}
 .work__mark .card__logo{display:block;height:auto;filter:drop-shadow(0 1px 12px rgba(0,0,0,.25))}
 .work__mark--act .card__logo{width:clamp(78px,8vw,112px)}
 .work__mark--bay .card__logo{width:clamp(62px,6.4vw,88px)}
+.work__mark--gong .card__logo{width:clamp(96px,10vw,140px)}
+.work__mark--gong .card__logo{filter:brightness(0) invert(1) drop-shadow(0 1px 12px rgba(0,0,0,.25))}
 .work__logo{display:block;width:auto;height:clamp(26px,2.9vw,42px);max-width:48%;object-fit:contain;filter:brightness(0) invert(1);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .work__logo--claroty{height:clamp(22px,2.4vw,34px)}
 .work__logo--cellebrite{height:clamp(30px,3.4vw,50px);max-width:52%}
@@ -339,6 +341,7 @@ main{position:relative}
 .work__logo--cellebrite{height:clamp(24px,2.4vw,36px);max-width:56%}
 .work__mark--act .card__logo{width:clamp(60px,5.6vw,82px)}
 .work__mark--bay .card__logo{width:clamp(48px,4.5vw,64px)}
+.work__mark--gong .card__logo{width:clamp(76px,7vw,104px)}
 @media (max-width:1000px){.cards.work{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:520px){.cards.work{grid-template-columns:1fr;gap:28px}}
 /* work section in the opening's colours: white to lilac gradient, violet pixels, black text */
@@ -357,6 +360,7 @@ main{position:relative}
 .work__logo--cellebrite{height:clamp(34px,4vw,60px);max-width:56%}
 .work__mark--act .card__logo{width:clamp(90px,9vw,130px)}
 .work__mark--bay .card__logo{width:clamp(70px,7.2vw,100px)}
+.work__mark--gong .card__logo{width:clamp(110px,11vw,160px)}
 @media (max-width:760px){.cards.work{grid-template-columns:1fr}}
 /* about: centred, words appear on scroll */
 .state__in{align-items:center;text-align:center}
