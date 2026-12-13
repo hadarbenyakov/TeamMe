@@ -468,3 +468,7 @@ main{position:relative}
 /* background: white to pink in the hero; below the logo roller pink runs into violet, and the About part ends in red */
 .fade{--hh:max(100svh,560px);background:linear-gradient(180deg,var(--white) 0,var(--lilac) var(--hh),var(--violet) 100%)}
 .state{background:linear-gradient(180deg,var(--violet),var(--red))}
+
+/* background: pink runs into red, no violet */
+.fade{background:linear-gradient(180deg,var(--white) 0,var(--lilac) var(--hh),var(--red) 100%)}
+.state{background:var(--red)}
