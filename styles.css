@@ -524,3 +524,6 @@ main{position:relative}
 .hero__logos .logos .word{color:var(--ink)}
 .hero>.hero__px{bottom:calc(var(--s) / -14 * 3);z-index:0}
 .video{position:relative;z-index:1}
+
+/* taller hero pixel field: 24 rows, the lower eight run down behind the video */
+.hero>.hero__px{aspect-ratio:14/24;grid-template-rows:repeat(24,1fr);bottom:calc(var(--s) / -14 * 11)}
