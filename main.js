@@ -231,7 +231,7 @@ document.querySelectorAll(".card__video").forEach(v => {
       setInterval(() => {
         if (level < rows) return;
         for (let k = 0; k < 3; k++) { const c = cells[Math.floor(rnd() * cells.length)].el; c.classList.add("gone"); setTimeout(() => c.classList.remove("gone"), 900 + rnd() * 900); }
-      }, 1000);
+      }, 1500);
     }
   }
 }
