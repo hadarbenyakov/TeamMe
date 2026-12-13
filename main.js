@@ -221,7 +221,11 @@ document.querySelectorAll(".card__video").forEach(v => {
 {
   const boxes = [["hero-px-r", "r"], ["hero-px-l", "l"]].map(([id, s]) => document.getElementById(id) && [document.getElementById(id), s]).filter(Boolean);
   if (boxes.length && window.pxField) {
-    boxes.forEach(([b, s]) => window.pxField(b, s));
+    boxes.forEach(([b, s]) => {
+      window.pxField(b, s);
+      const have = new Set([...b.querySelectorAll("i")].map(el => parseInt(el.style.gridRow) + "," + parseInt(el.style.gridColumn)));
+      for (let x = 1; x <= 14; x++) if (!have.has("16," + x)) b.insertAdjacentHTML("beforeend", `<i style="grid-column:${x};grid-row:16"></i>`);   // bottom row is always full
+    });
     const cells = boxes.flatMap(([b]) => [...b.querySelectorAll("i")]).map(el => ({ el, row: parseInt(el.style.gridRow) }));
     const rows = Math.max(...cells.map(c => c.row));
     cells.forEach(c => c.el.classList.add("on", "still"));          // there from the start, no build-up

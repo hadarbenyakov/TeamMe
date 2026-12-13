@@ -430,3 +430,5 @@ main{position:relative}
 .cards.work>li:nth-child(8n+8) .work__media{aspect-ratio:1/1}
 @media (max-width:760px){.cards.work{grid-template-columns:1fr}}
 .hero__px i.still::before{animation:none}
+
+.hero__logos{background:#E496F7}
