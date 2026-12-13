@@ -616,3 +616,6 @@ main{position:relative}
 .foot__word .foot__star path{stroke:var(--stroke);stroke-width:0;transition:fill .35s ease,stroke-width .35s ease}
 .foot__word:hover{color:transparent;-webkit-text-stroke-width:2px}
 .foot__word:hover .foot__star path{fill:transparent;stroke-width:3}
+
+/* nav button hover: black fill, white text */
+.nav__cta:hover,.nav__cta:focus-visible,.page-home .nav.is-top .nav__cta:hover,.page-home .nav:not(.is-top) .nav__cta:hover{background:var(--ink);border-color:var(--ink);color:var(--white)}
