@@ -86,7 +86,7 @@ document.querySelectorAll(".cards li").forEach(li => io ? io.observe(li) : li.cl
   let lx = null, ly = null;
   addEventListener("pointermove", e => {
     const x = e.clientX, y = e.clientY, n = lx === null ? 1 : Math.max(1, Math.ceil(Math.hypot(x - lx, y - ly) / 12));
-    for (let k = 1; k <= n; k++) hit(document.elementFromPoint(lx === null ? x : lx + (x - lx) * k / n, ly === null ? y : ly + (y - ly) * k / n));
+    for (let k = 1; k <= n; k++) for (const el of document.elementsFromPoint(lx === null ? x : lx + (x - lx) * k / n, ly === null ? y : ly + (y - ly) * k / n)) hit(el);   // every element under the pointer, so cells that sit under the next section still react
     lx = x; ly = y;
   }, { passive: true });
   const show = () => boxes.forEach(b => b.classList.add("in"));
