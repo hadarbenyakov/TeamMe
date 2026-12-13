@@ -265,11 +265,6 @@ main{position:relative}
   .page-contact .form__end{grid-column:1/-1}
   .page-contact .field input,.page-contact .field textarea{font-size:clamp(17px,2.4svh,22px)}
   .page-contact .btn--line{padding:clamp(10px,1.8svh,16px) 26px;font-size:clamp(18px,2.4svh,22px)}
-  .page-contact .foot{display:flex;align-items:center;justify-content:space-between;gap:32px;padding:clamp(12px,2.2svh,22px) max(var(--pad),calc((100% - var(--wrap)) / 2))}
-  .page-contact .foot__word{order:-1;margin:0;font-size:clamp(30px,6svh,64px);line-height:1;padding:0}
-  .page-contact .foot__cols{display:flex;align-items:center;gap:clamp(28px,4vw,64px);margin:0}
-  .page-contact .foot__col{font-size:clamp(14px,2svh,18px);gap:4px}
-  .page-contact .foot__col--end{align-items:flex-start;text-align:left}
 }
 @media (prefers-reduced-motion:reduce){
   .nav,.nav::before,.nav__links{transition:none}
@@ -649,8 +644,15 @@ main{position:relative}
 .page-contact .btn--line:hover{background:var(--white);border-color:var(--white);color:var(--ink)}
 .page-contact .form__status{color:var(--white)}
 .page-contact .foot{color:var(--white)}
-.page-contact .foot__word{font-size:clamp(22px,4svh,40px)}
 @media (max-width:767px){.page-contact .contact__pill{white-space:normal;border-radius:28px}}
 
 .page-contact .contact__pill{padding:0;border:0;border-radius:0}
 .page-contact .contact__title{font-size:clamp(26px,min(3.4vw,6svh),52px)}
+
+/* contact: footer exactly like the home page, so the page scrolls down to it */
+@media (min-width:761px){
+  .page-contact{height:auto;display:block;overflow:visible}
+  .page-contact main{display:block}
+  .page-contact .contact{min-height:100svh;box-sizing:border-box}
+  .page-contact .contact__grid{height:auto;max-height:none}
+}
