@@ -487,3 +487,13 @@ main{position:relative}
 .fade{background:linear-gradient(180deg,var(--white) 0,var(--white) var(--gs),var(--red) 100%)}
 
 .hero__px i::before{background:var(--c,var(--violet));box-shadow:0 0 0 .6px var(--c,var(--violet))}
+
+/* hero like the reference: red-to-pink background, scattered red squares, white title */
+.hero{background:linear-gradient(180deg,color-mix(in srgb,var(--red) 80%,var(--lilac)),color-mix(in srgb,var(--lilac) 75%,var(--red)))}
+.hero>.hero__px{left:0;right:0;top:0;bottom:84px;width:auto;aspect-ratio:auto;display:grid;overflow:hidden}
+.hero__px i::before{background:var(--red);box-shadow:0 0 0 .6px var(--red)}
+.hero__logos{background:var(--red)}
+.hero__title{color:var(--white)}
+.hero .btn{color:var(--white)}
+.hero .btn:hover{background:var(--white);border-color:var(--white);color:var(--red)}
+@media (max-width:760px){.hero__px{display:grid}}
