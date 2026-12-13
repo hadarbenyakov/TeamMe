@@ -224,20 +224,14 @@ document.querySelectorAll(".card__video").forEach(v => {
     boxes.forEach(([b, s]) => window.pxField(b, s));
     const cells = boxes.flatMap(([b]) => [...b.querySelectorAll("i")]).map(el => ({ el, row: parseInt(el.style.gridRow) }));
     const rows = Math.max(...cells.map(c => c.row));
-    if (reduce) cells.forEach(c => c.el.classList.add("on"));
-    else {
-      let level = 0;
-      const climb = () => {
-        level++;
-        cells.forEach(c => { if (c.row > rows - level) c.el.classList.add("on"); });
-        if (level < rows) setTimeout(climb, 420);
-      };
-      setTimeout(climb, 500);
+    cells.forEach(c => c.el.classList.add("on", "still"));          // there from the start, no build-up
+    if (!reduce) {
+      let level = rows;
       // once built, keep it alive: a few pixels shrink away and pop back in all the time
       setInterval(() => {
         if (level < rows) return;
         for (let k = 0; k < 3; k++) { const c = cells[Math.floor(rnd() * cells.length)].el; c.classList.add("gone"); setTimeout(() => c.classList.remove("gone"), 900 + rnd() * 900); }
-      }, 500);
+      }, 1000);
     }
   }
 }
