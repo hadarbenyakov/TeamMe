@@ -750,3 +750,8 @@ main{position:relative}
 .foot__word:hover{color:var(--bg);-webkit-text-stroke-width:4px;paint-order:stroke fill}
 .foot__word:hover .foot__star path{fill:var(--bg);stroke-width:6;paint-order:stroke fill;stroke-linejoin:round}
 .foot__word{-webkit-text-stroke-color:var(--stroke);stroke-linejoin:round}
+
+/* the CTA button is hidden until the end of the text, then rises in from below */
+.state .cta__card{opacity:0;transform:translateY(48px);pointer-events:none;transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1),background .3s}
+.state .cta__card.show{opacity:1;transform:none;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){.state .cta__card{opacity:1;transform:none;pointer-events:auto;transition:none}}

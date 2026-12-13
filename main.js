@@ -22,10 +22,12 @@ stateText.innerHTML = [...stateText.childNodes].map(n => n.nodeType === 3 ? n.te
 const words = [...stateText.querySelectorAll(".w")];
 function stateFrame() {
   const sticky = getComputedStyle(stateScene.firstElementChild).position === "sticky";
-  if (reduce || !sticky) { words.forEach(w => w.classList.add("is-lit")); return; }
+  const cta = stateScene.querySelector(".cta__card");
+  if (reduce || !sticky) { words.forEach(w => w.classList.add("is-lit")); if (cta) cta.classList.add("show"); return; }
   const r = stateScene.getBoundingClientRect(), p = clamp(-r.top / (r.height - innerHeight));
   const n = Math.round(clamp((p - 0.04) / 0.8) * words.length);
   words.forEach((w, i) => w.classList.toggle("is-lit", i < n));
+  if (cta) cta.classList.toggle("show", n >= words.length - 2);   // the button arrives as the last words light up
 }
 addEventListener("scroll", stateFrame, { passive: true }); addEventListener("resize", stateFrame); stateFrame();
 
