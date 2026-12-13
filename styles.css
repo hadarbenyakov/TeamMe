@@ -726,3 +726,12 @@ main{position:relative}
 
 .page-contact .btn--line{background:var(--white);border-color:var(--white);color:var(--ink)}
 .page-contact .btn--line:hover{background:var(--ink);border-color:var(--ink);color:var(--white)}
+
+/* contact: left fields stretch so their bottom lines up with the big text box */
+@media (min-width:761px){
+  .page-contact .form{grid-template-rows:1fr 1fr auto;align-items:stretch}
+  .page-contact .form__row{align-items:stretch;min-height:0}
+  .page-contact .form__row .field,.page-contact .form>.field:not(.field--box){min-height:0}
+  .page-contact .form__row .field input,.page-contact .form>.field:not(.field--box) input{flex:1;min-height:0}
+  .page-contact .form__end{grid-row:3}
+}
