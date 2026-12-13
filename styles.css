@@ -1,10 +1,10 @@
 /* TeamMe — landing, built from the Figma frame "TEAMME — Landing 1440" */
-@font-face{font-family:"BN Magnique";src:url(fonts/BNMagnique.otf) format("opentype");font-display:swap}
-@font-face{font-family:"BN Hamburg Hand";src:url(fonts/BNHamburgHand-Light.otf) format("opentype");font-weight:300;font-display:swap}
-@font-face{font-family:"BN Hamburg Hand";src:url(fonts/BNHamburgHand-Regular.otf) format("opentype");font-weight:400;font-display:swap}
-@font-face{font-family:"BN Hamburg Hand";src:url(fonts/BNHamburgHand-Medium.otf) format("opentype");font-weight:500;font-display:swap}
-@font-face{font-family:"BN Hamburg Hand";src:url(fonts/BNHamburgHand-Bold.otf) format("opentype");font-weight:700;font-display:swap}
-@font-face{font-family:"BN Hamburg Hand";src:url(fonts/BNHamburgHand-Black.otf) format("opentype");font-weight:900;font-display:swap}
+@font-face{font-family:"BN Magnique";src:url(fonts/BNMagnique.otf) format("opentype");font-display:block}
+@font-face{font-family:"BN Hamburg Hand";src:url(fonts/BNHamburgHand-Light.otf) format("opentype");font-weight:300;font-display:block}
+@font-face{font-family:"BN Hamburg Hand";src:url(fonts/BNHamburgHand-Regular.otf) format("opentype");font-weight:400;font-display:block}
+@font-face{font-family:"BN Hamburg Hand";src:url(fonts/BNHamburgHand-Medium.otf) format("opentype");font-weight:500;font-display:block}
+@font-face{font-family:"BN Hamburg Hand";src:url(fonts/BNHamburgHand-Bold.otf) format("opentype");font-weight:700;font-display:block}
+@font-face{font-family:"BN Hamburg Hand";src:url(fonts/BNHamburgHand-Black.otf) format("opentype");font-weight:900;font-display:block}
 
 :root{
   --ink:#000; --white:#fff; --black:#000;
