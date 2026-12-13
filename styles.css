@@ -454,3 +454,5 @@ main{position:relative}
 .hero__logos .logos .word{color:var(--white)}
 
 .fade{background:linear-gradient(180deg,var(--white) 0%,var(--lilac) 62%,var(--violet) 100%)}
+
+.hero__logos{-webkit-mask-image:none;mask-image:none;margin:0}
