@@ -771,3 +771,11 @@ main{position:relative}
 .page-case .foot__word:hover{color:var(--bg);-webkit-text-stroke-width:4px}
 .page-case .foot__word .foot__star path{stroke:var(--stroke)}
 .page-case .foot__word:hover .foot__star path{fill:var(--bg);stroke-width:6}
+
+/* nav on scroll: slower, softer. pill fades in, bar and links glide, colours ease over */
+.nav{transition:padding 1.1s cubic-bezier(.22,.7,.2,1),width 1.1s cubic-bezier(.22,.7,.2,1),color .9s ease}
+.nav::before{transition:opacity 1s ease}
+.nav__links{transition:gap 1.1s cubic-bezier(.22,.7,.2,1)}
+.nav__logo svg{transition:fill .9s ease}
+.nav__cta{transition:color .9s ease,border-color .9s ease,background .3s}
+@media (prefers-reduced-motion:reduce){.nav,.nav::before,.nav__links,.nav__logo svg,.nav__cta{transition:none}}
