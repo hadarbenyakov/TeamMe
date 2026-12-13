@@ -671,3 +671,12 @@ main{position:relative}
 .page-contact.page-home .nav.is-top{color:var(--ink)}
 .page-contact.page-home .nav.is-top .nav__logo svg{fill:#000}
 .page-contact.page-home .nav.is-top .nav__cta{color:var(--ink)}
+
+/* contact form: quiet. soft fills, no outlines, no hover animation */
+.page-contact .field label{font-size:14px;opacity:.6;padding-left:18px}
+.page-contact .field input,.page-contact .field textarea,.page-contact .field input:hover,.page-contact .field textarea:hover,.page-contact .field input:focus,.page-contact .field textarea:focus,.page-contact .field input:not(:placeholder-shown),.page-contact .field--box textarea:not(:placeholder-shown){background:rgba(255,255,255,.55);border:0;box-shadow:none;outline:0;transition:none;font-size:clamp(15px,2svh,18px);padding:13px 20px}
+.page-contact .field input:focus,.page-contact .field textarea:focus{background:rgba(255,255,255,.75)}
+.page-contact .field--box textarea,.page-contact .field--box textarea:focus,.page-contact .field--box textarea:not(:placeholder-shown){border-radius:22px;padding:15px 20px}
+.page-contact .field input::placeholder,.page-contact .field textarea::placeholder{color:rgba(0,0,0,.38)}
+.page-contact .btn--line,.page-contact .btn--line:hover{background:var(--ink);border:0;color:var(--white);transition:none;padding:12px 26px;font-size:clamp(15px,2svh,18px)}
+.page-contact .btn--line:hover svg{transform:none}
