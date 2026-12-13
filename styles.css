@@ -442,3 +442,7 @@ main{position:relative}
 .state .btn:hover{background:var(--white);border-color:var(--white);color:var(--violet)}
 /* work pixels at the bottom: white */
 .stories .stories__px i::before{background:var(--white);box-shadow:0 0 0 .6px var(--white)}
+
+.hero__logos{height:84px;box-sizing:border-box;padding:0;display:flex;align-items:center}
+.hero__logos .logos{width:max-content}
+.hero>.hero__px{bottom:83px}
