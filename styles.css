@@ -432,3 +432,6 @@ main{position:relative}
 .hero__px i.still::before{animation:none}
 
 .hero__logos{background:#E496F7}
+
+.fade{background:linear-gradient(180deg,var(--white) 0%,var(--lilac) 62%,var(--violet) 100%)}
+.state{background:var(--violet)}
