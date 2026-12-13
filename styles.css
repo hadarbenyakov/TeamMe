@@ -514,3 +514,5 @@ main{position:relative}
 .page-home .nav.is-top .nav__cta:hover{background:var(--white);border-color:var(--white);color:var(--violet)}
 .page-home .nav.is-top .nav__cta{color:var(--white)}
 .page-home .nav:not(.is-top) .nav__cta{color:var(--ink)}
+
+.stories .stories__px i::before{background:#B02A2A;box-shadow:0 0 0 .6px #B02A2A}
