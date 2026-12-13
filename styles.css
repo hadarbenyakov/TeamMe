@@ -743,3 +743,10 @@ main{position:relative}
 
 .page-contact .field input,.page-contact .field textarea,.page-contact .field input:hover,.page-contact .field textarea:hover{border-color:rgba(0,0,0,.18)}
 .page-contact .field input:focus,.page-contact .field textarea:focus,.page-contact .field input:not(:placeholder-shown),.page-contact .field--box textarea:not(:placeholder-shown){border-color:var(--red)}
+
+/* footer outline: stroke under the fill (fill = page colour) so overlapping contours of the hand-drawn font do not show through */
+.foot__word{--bg:var(--white)}
+.page-home .foot__word{--bg:var(--red)}
+.foot__word:hover{color:var(--bg);-webkit-text-stroke-width:4px;paint-order:stroke fill}
+.foot__word:hover .foot__star path{fill:var(--bg);stroke-width:6;paint-order:stroke fill;stroke-linejoin:round}
+.foot__word{-webkit-text-stroke-color:var(--stroke);stroke-linejoin:round}
