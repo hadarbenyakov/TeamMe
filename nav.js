@@ -19,10 +19,10 @@
     w = r.width; h = r.height;
     x = r.left + scrollX; y = r.top + scrollY;
     const color = getComputedStyle(star).color;
-    star.style.visibility = "hidden";
     const el = star.cloneNode(true);
+    star.style.visibility = "hidden";
     el.removeAttribute("class");
-    Object.assign(el.style, { position: "absolute", left: "0", top: "0", width: w + "px", height: h + "px", margin: "0", color, zIndex: "40", pointerEvents: "none", willChange: "transform" });
+    Object.assign(el.style, { position: "absolute", left: "0", top: "0", width: w + "px", height: h + "px", margin: "0", color, zIndex: "40", visibility: "visible", pointerEvents: "none", willChange: "transform" });
     document.body.appendChild(el);
     star._fly = el;
     // flicked away from where the pointer came from; always with a little lift so it keeps travelling
