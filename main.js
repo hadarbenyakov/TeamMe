@@ -192,3 +192,20 @@ document.querySelectorAll(".card__video").forEach(v => {
   if (!("IntersectionObserver" in window)) { play(); return; }
   new IntersectionObserver(([e]) => e.isIntersecting ? play() : v.pause(), { threshold: 0.25 }).observe(v);
 });
+
+/* video: starts inset with the gradient around it, opens to full screen as you scroll (eased) */
+(() => {
+  const sec = document.getElementById("video-scene");
+  if (!sec || matchMedia("(max-width:767px)").matches || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let cur = 0, run = false;
+  const target = () => { const r = sec.getBoundingClientRect(), vh = innerHeight; return Math.min(1, Math.max(0, (-r.top + vh * .05) / (vh * .8))); };
+  const tick = () => {
+    const t = target(); cur += (t - cur) * .07;
+    if (Math.abs(t - cur) < .001) cur = t;
+    const e = cur * cur * (3 - 2 * cur);
+    sec.style.setProperty("--i", e.toFixed(4));
+    if (cur !== t) requestAnimationFrame(tick); else run = false;
+  };
+  const kick = () => { if (!run) { run = true; requestAnimationFrame(tick); } };
+  addEventListener("scroll", kick, { passive: true }); addEventListener("resize", kick); kick();
+})();
