@@ -56,7 +56,7 @@ main{position:relative}
 .deco--state{top:calc(var(--dtop) - var(--heroH,900px) - var(--dw) * .18334)}
 
 /* 01 hero */
-.hero{position:relative;overflow:hidden;height:100svh;min-height:560px;background:linear-gradient(180deg,var(--white),var(--lilac));color:var(--ink);display:flex;align-items:center;justify-content:flex-start;padding:0 var(--gutter)}
+.hero{position:relative;overflow:hidden;height:100svh;min-height:560px;background:none;color:var(--ink);display:flex;align-items:center;justify-content:flex-start;padding:0 var(--gutter)}
 .hero__block{position:relative;z-index:6;width:100%;display:flex;flex-direction:column;gap:37px}
 .hero__title{font-family:var(--ham);font-weight:700;font-size:clamp(40px,min(7.64vw,12.4svh),230px);line-height:.9;letter-spacing:-.01em;max-width:69vw}
 .hero__sub{display:flex;flex-direction:column;align-items:flex-start;gap:22px;animation:rise .9s 1.1s both}
@@ -115,7 +115,7 @@ main{position:relative}
 @keyframes blink{50%{opacity:0}}
 
 /* 05 video placeholder */
-.video{background:linear-gradient(180deg,var(--lilac),color-mix(in srgb,var(--lilac) 28%,var(--white)));line-height:0;height:300svh;--i:0}
+.video{background:none;line-height:0;height:300svh;--i:0}
 .video__stick{position:sticky;top:0;height:100svh;padding:calc((1 - var(--i)) * clamp(18px,7vw,110px));box-sizing:border-box}
 .video video{display:block;width:100%;height:100%;object-fit:cover;border-radius:calc((1 - var(--i)) * 28px)}
 @media (max-width:767px),(prefers-reduced-motion:reduce){.video{height:auto;--i:0}.video__stick{position:static;height:auto;padding:18px}.video video{height:auto;aspect-ratio:16/9}}
@@ -347,7 +347,8 @@ main{position:relative}
 @media (max-width:1000px){.cards.work{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:520px){.cards.work{grid-template-columns:1fr;gap:28px}}
 /* work section in the opening's colours: white to lilac gradient, violet pixels, black text */
-.stories{background:linear-gradient(180deg,var(--white),var(--lilac));color:var(--ink)}
+.stories{background:none;color:var(--ink)}
+.fade{background:linear-gradient(180deg,var(--white),var(--lilac))}
 .stories__px i::before{background:#E496F7;box-shadow:0 0 0 .6px #E496F7}
 .work__card{color:var(--ink)}
 .work__what{opacity:.65}
