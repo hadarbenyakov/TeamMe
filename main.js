@@ -47,50 +47,6 @@ function endless(track, oneSet, copySet) {
 }
 endless(document.getElementById("logos"), logoSet(false), logoSet(true));
 
-/* ---------- figures strip ---------- */
-{
-  const one = Array.from({ length: 8 }, () => `<img src="brand/figure-strip.svg" alt="">`).join("");
-  endless(document.getElementById("strip-track"), one, one);
-}
-
-/* ---------- when people call us: scroll swaps the two messages ---------- */
-const sceneWhen = document.querySelector(".when");
-const mailEl = sceneWhen.querySelector(".mail"), chatEl = sceneWhen.querySelector(".chat");
-const [tTo, tSub, tBody] = mailEl.querySelectorAll(".type"), [tQ] = chatEl.querySelectorAll(".type");
-const chip = mailEl.querySelector(".mail__chip"), reply = chatEl.querySelector(".chat__reply");
-const ease = t => 1 - Math.pow(1 - t, 3);
-const seg = (p, a, b) => clamp((p - a) / (b - a));
-function typeTo(el, t) {
-  const full = el.dataset.text, n = Math.round(clamp(t) * full.length);
-  if (el.textContent.length !== n) el.textContent = full.slice(0, n);
-  el.classList.toggle("is-typing", t > 0 && t < 1);
-}
-/* reserve the chip's final width so the marker never moves the text */
-const sizeChip = () => { const t = tTo.textContent; chip.style.width = ""; tTo.textContent = tTo.dataset.text; chip.style.width = chip.offsetWidth + "px"; tTo.textContent = t; };
-sizeChip(); addEventListener("resize", sizeChip); if (document.fonts) document.fonts.ready.then(sizeChip);
-const stackLive = () => !reduce && getComputedStyle(sceneWhen.querySelector(".when__stick")).position === "sticky";
-function whenFrame() {
-  if (!stackLive()) {
-    [tTo, tSub, tBody, tQ].forEach(e => e.textContent = e.dataset.text);
-    chip.style.setProperty("--m", "100%"); mailEl.removeAttribute("style"); chatEl.removeAttribute("style"); return;
-  }
-  const r = sceneWhen.getBoundingClientRect(), p = clamp(-r.top / (r.height - innerHeight));
-  /* 0.00-0.38 the email writes itself, 0.38-0.52 it flips away and the chat swings in, 0.52-0.92 chat writes, reply pops */
-  chip.style.setProperty("--m", ease(seg(p, 0.02, 0.07)) * 100 + "%"); typeTo(tTo, seg(p, 0.06, 0.11)); typeTo(tSub, seg(p, 0.12, 0.2)); typeTo(tBody, seg(p, 0.21, 0.36));
-  const s = ease(seg(p, 0.4, 0.54));
-  mailEl.style.transform = `translate3d(${s * 120}%,${-s * 8}%,0) rotate(${s * 24}deg) scale(${1 - s * 0.15})`;
-  mailEl.style.opacity = String(1 - clamp((s - 0.55) / 0.45));
-  mailEl.style.zIndex = s < 0.5 ? 2 : 1;
-  const c = ease(seg(p, 0.44, 0.6)), over = Math.sin(c * Math.PI) * 4;
-  chatEl.style.transform = `translate3d(${(1 - c) * 120}%,${(1 - c) * 8}%,0) rotate(${(1 - c) * 24 - over}deg) scale(${0.85 + c * 0.15})`;
-  chatEl.style.opacity = String(clamp(c * 2));
-  chatEl.style.zIndex = c > 0.5 ? 3 : 0;
-  typeTo(tQ, seg(p, 0.6, 0.8));
-  const k = ease(seg(p, 0.84, 0.92));
-  reply.style.opacity = String(k); reply.style.transform = `translateY(${(1 - k) * 14}px) scale(${0.9 + k * 0.1})`;
-}
-addEventListener("scroll", whenFrame, { passive: true }); addEventListener("resize", whenFrame); whenFrame();
-
 /* ---------- story cards arrive ---------- */
 document.querySelectorAll(".cards li").forEach((li, i) => li.style.setProperty("--k", i));
 const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.15 }) : null;
