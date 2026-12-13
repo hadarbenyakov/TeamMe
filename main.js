@@ -181,11 +181,15 @@ document.querySelectorAll(".card__video").forEach(v => {
       window.pxField(b, s);
       const have = new Set([...b.querySelectorAll("i")].map(el => parseInt(el.style.gridRow) + "," + parseInt(el.style.gridColumn)));
       for (let x = 1; x <= 14; x++) if (!have.has("16," + x)) b.insertAdjacentHTML("beforeend", `<i style="grid-column:${x};grid-row:16"></i>`);   // bottom row is always full
-      // below it the pixels carry on as drips and loose squares, different on each side
+      // below it the pixels carry on: the row right under the roller is dense, then drips and loose squares, different on each side
+      const used = new Set(), put = (col, r) => { if (used.has(r + "," + col)) return; used.add(r + "," + col); b.insertAdjacentHTML("beforeend", `<i style="grid-column:${col};grid-row:${r}"></i>`); };
       for (let x = 0; x < 14; x++) {
         const col = s === "r" ? 14 - x : x + 1, len = x < 2 ? 4 + Math.floor(rnd() * 5) : Math.floor(rnd() * (7 - x * .4));
-        for (let r = 17; r < 17 + Math.min(8, len); r++) b.insertAdjacentHTML("beforeend", `<i style="grid-column:${col};grid-row:${r}"></i>`);
-        if (x >= 2) for (let r = 17 + Math.max(0, len); r <= 24; r++) if (rnd() < .1) b.insertAdjacentHTML("beforeend", `<i style="grid-column:${col};grid-row:${r}"></i>`);
+        put(col, 17);                                                    // hidden behind the roller
+        if (x < 2 || rnd() < .9) put(col, 18);                           // the row right under the roller, almost full
+        if (x < 3 || rnd() < .62) put(col, 19);
+        for (let r = 17; r < 17 + Math.min(8, len); r++) put(col, r);
+        if (x >= 2) for (let r = 17 + Math.max(0, len); r <= 24; r++) if (rnd() < .1) put(col, r);
       }
     });
     const cells = boxes.flatMap(([b]) => [...b.querySelectorAll("i")]).map(el => ({ el, row: parseInt(el.style.gridRow) }));
