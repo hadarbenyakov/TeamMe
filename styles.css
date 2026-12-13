@@ -472,3 +472,5 @@ main{position:relative}
 /* background: pink runs into red, no violet */
 .fade{background:linear-gradient(180deg,var(--white) 0,var(--lilac) var(--hh),var(--red) 100%)}
 .state{background:var(--red)}
+
+.stories .stories__px i::before{background:var(--lilac);box-shadow:0 0 0 .6px var(--lilac)}
