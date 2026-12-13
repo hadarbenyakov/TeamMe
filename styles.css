@@ -485,3 +485,5 @@ main{position:relative}
 
 /* white until the middle of the video, then straight to red */
 .fade{background:linear-gradient(180deg,var(--white) 0,var(--white) var(--gs),var(--red) 100%)}
+
+.hero__px i::before{background:var(--c,var(--violet));box-shadow:0 0 0 .6px var(--c,var(--violet))}

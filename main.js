@@ -184,6 +184,7 @@ document.querySelectorAll(".card__video").forEach(v => {
     });
     const cells = boxes.flatMap(([b]) => [...b.querySelectorAll("i")]).map(el => ({ el, row: parseInt(el.style.gridRow) }));
     const rows = Math.max(...cells.map(c => c.row));
+    cells.forEach(c => { const t = Math.max(0, Math.min(1, (c.row - 2) / (rows - 2))); c.el.style.setProperty("--c", `color-mix(in srgb, var(--lilac) ${Math.round((1 - t) * 100)}%, var(--violet))`); });   // pink at the top of the steps, violet at the bottom
     cells.forEach(c => c.el.classList.add("on", "still"));          // there from the start, no build-up
     if (!reduce) {
       let level = rows;
