@@ -560,3 +560,10 @@ main{position:relative}
 /* closing card: smaller, lighter, quieter */
 .cta__card{min-height:clamp(220px,20vw,300px);gap:32px;padding:clamp(24px,3vw,44px);border-radius:24px}
 .cta__title{font-weight:400;font-size:clamp(24px,3vw,44px);line-height:1.12;letter-spacing:0}
+
+/* home: red carries on under the About text through the CTA card and the footer */
+.page-home .cta{background:var(--red);padding-top:0}
+.page-home .foot{background:var(--red);color:var(--white)}
+.page-home .foot__col a:hover{color:var(--ink)}
+.page-home .foot__ext svg{color:rgba(255,255,255,.7)}
+.page-home .foot__word{color:var(--white)}
