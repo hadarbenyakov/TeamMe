@@ -583,3 +583,7 @@ main{position:relative}
 
 /* the card sits on the right side under the text */
 .state__in .cta__card{width:min(100%,clamp(300px,34vw,460px));margin-left:auto;margin-right:0}
+
+/* full-width card: text on the left, button on the right */
+.state__in .cta__card{width:min(100%,var(--wrap));margin:clamp(8px,2svh,28px) auto 0;flex-direction:row;justify-content:space-between;align-items:center;gap:24px}
+.state__in .cta__go{align-self:center}
