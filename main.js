@@ -117,7 +117,7 @@ document.querySelectorAll(".cards li").forEach(li => io ? io.observe(li) : li.cl
       return `<i style="grid-column:${col};grid-row:${y + 1};--d:${Math.round((N - y) * 45 + x * 40 + rnd() * 120)}ms"></i>`;
     }).join("");
   };
-  const boxes = [["stories-px", "r"], ["stories-px-l", "l"], ["hero-px-r", "r"], ["hero-px-l", "l"]].map(([id, s]) => { const b = document.getElementById(id); field(b, s); return b; });
+  const boxes = [["stories-px", "r"], ["stories-px-l", "l"]].map(([id, s]) => { const b = document.getElementById(id); field(b, s); return b; });
   const timers = new WeakMap();
   const hit = el => {
     if (!el || el.tagName !== "I" || !el.parentNode.classList.contains("stories__px")) return;
@@ -133,7 +133,6 @@ document.querySelectorAll(".cards li").forEach(li => io ? io.observe(li) : li.cl
   const show = () => boxes.forEach(b => b.classList.add("in"));
   if (reduce || !("IntersectionObserver" in window)) show();
   else new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { show(); o.disconnect(); } }), { threshold: 0.2 }).observe(boxes[0]);
-  boxes.slice(2).forEach(b => setTimeout(() => b.classList.add("in"), 400));  // the hero ones play at once
 }
 
 /* ---------- in-page links ---------- */
@@ -216,3 +215,30 @@ document.querySelectorAll(".card__video").forEach(v => {
   const kick = () => { if (!run) { run = true; requestAnimationFrame(tick); } };
   addEventListener("scroll", kick, { passive: true }); addEventListener("resize", kick); kick();
 })();
+
+/* hero: lots of pixels all around the title and button (hover makes them vanish, like in the work section) */
+{
+  const box = document.getElementById("hero-px"), hero = document.querySelector(".hero");
+  if (box) {
+    const build = () => {
+      const W = hero.clientWidth, H = box.clientHeight, C = W < 760 ? 12 : 30, cell = W / C, R = Math.ceil(H / cell);
+      const blk = document.querySelector(".hero__block"), br = blk.getBoundingClientRect(), hr = hero.getBoundingClientRect();
+      const tx0 = br.left - hr.left, tx1 = tx0 + br.width, ty0 = br.top - hr.top, ty1 = ty0 + br.height;
+      const title = document.getElementById("hero-title").getBoundingClientRect();
+      const x0 = title.left - hr.left - cell * .6, x1 = title.right - hr.left + cell * .6, y0 = ty0 - cell * .6, y1 = ty1 + cell * .6;
+      const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+      let out = "";
+      for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) {
+        const px = (c + .5) * cell, py = (r + .5) * cell;
+        if (px > x0 && px < x1 && py > y0 && py < y1) continue;                       // keep the words clear
+        const d = Math.hypot((px - cx) / W, (py - cy) / H);                           // farther from the words = more pixels
+        if (rnd() < Math.min(.5, .04 + d * .75)) out += `<i style="grid-column:${c + 1};grid-row:${r + 1};--d:${Math.round(rnd() * 900)}ms"></i>`;
+      }
+      box.style.gridTemplateColumns = `repeat(${C},1fr)`; box.style.gridTemplateRows = `repeat(${R},${cell}px)`;
+      box.innerHTML = out;
+    };
+    build();
+    let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(build, 300); });
+    setTimeout(() => box.classList.add("in"), 300);
+  }
+}

@@ -405,3 +405,12 @@ main{position:relative}
 .case .btn{color:#fff}
 
 .hero__title{max-width:none}
+
+/* hero pixels: a field covering the whole hero around the title */
+.hero>.hero__px{left:0;right:0;top:0;bottom:84px;width:auto;aspect-ratio:auto;display:grid;overflow:hidden}
+@media (max-width:760px){.hero__px{display:grid!important}}
+/* work: two per row again */
+.cards.work{grid-template-columns:repeat(2,1fr);gap:clamp(30px,3.6vw,54px) clamp(18px,2.2vw,32px)}
+.cards.work>li:nth-child(n){width:100%;justify-self:stretch}
+.cards.work>li .work__media{aspect-ratio:4/3}
+@media (max-width:760px){.cards.work{grid-template-columns:1fr}}
