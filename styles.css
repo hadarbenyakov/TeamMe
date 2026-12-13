@@ -609,3 +609,10 @@ main{position:relative}
 .work__what{border:0;background:#ECECF0;color:var(--ink)}
 
 .work__what{background:var(--lilac);padding:7px 18px;font-size:clamp(13px,1.1vw,16px)}
+
+/* footer wordmark: hover turns it into an outline */
+.foot__word{--stroke:var(--red);cursor:default;-webkit-text-stroke:0 var(--stroke);transition:color .35s ease,-webkit-text-stroke-width .35s ease}
+.page-home .foot__word{--stroke:var(--white)}
+.foot__word .foot__star path{stroke:var(--stroke);stroke-width:0;transition:fill .35s ease,stroke-width .35s ease}
+.foot__word:hover{color:transparent;-webkit-text-stroke-width:2px}
+.foot__word:hover .foot__star path{fill:transparent;stroke-width:3}
