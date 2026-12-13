@@ -220,3 +220,14 @@ document.querySelectorAll(".card__video").forEach(v => {
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(lay);
   }
 }
+
+/* background gradient (white to red) starts in the middle of the work section */
+{
+  const fade = document.querySelector(".fade"), work = document.getElementById("work");
+  if (fade && work) {
+    const set = () => { const f = fade.getBoundingClientRect(), w = work.getBoundingClientRect(); fade.style.setProperty("--gs", Math.round(w.top - f.top + w.height / 2) + "px"); };
+    set(); addEventListener("load", set); addEventListener("resize", set);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(set);
+    setTimeout(set, 1500);
+  }
+}
