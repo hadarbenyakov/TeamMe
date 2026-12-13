@@ -707,3 +707,8 @@ main{position:relative}
 
 .page-contact .form{width:min(100%,460px)}
 .page-contact .form__row{width:100%}
+
+/* contact: softer corners, solid button that swaps on hover */
+.page-contact .field input,.page-contact .field textarea,.page-contact .field--box textarea,.page-contact .field--box textarea:hover,.page-contact .field--box textarea:focus,.page-contact .field--box textarea:not(:placeholder-shown){border-radius:10px}
+.page-contact .btn--line{background:var(--ink);border:1.5px solid var(--ink);color:var(--white);transition:background .25s,color .25s,border-color .25s}
+.page-contact .btn--line:hover{background:var(--white);border-color:var(--white);color:var(--ink)}
