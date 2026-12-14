@@ -77,6 +77,7 @@ document.querySelectorAll(".cards li").forEach(li => io ? io.observe(li) : li.cl
   };
   window.pxField = field;
   const boxes = [["stories-px", "r"], ["stories-px-l", "l"]].map(([id, s]) => { const b = document.getElementById(id); field(b, s); return b; });
+  boxes.forEach(b => b.querySelectorAll("i").forEach(el => { const t = Math.min(1, Math.max(0, (parseInt(el.style.gridRow) - 2) / (N + 1))); el.style.setProperty("--c", `color-mix(in srgb, #E496F7 ${Math.round((1 - t) * 100)}%, color-mix(in srgb, var(--red) 82%, var(--lilac)))`); }));   // pink at the top of the steps, soft red at the bottom
   const timers = new WeakMap();
   const hit = el => {
     if (!el || el.tagName !== "I" || !el.parentNode.classList.contains("stories__px")) return;

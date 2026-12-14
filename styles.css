@@ -790,3 +790,22 @@ main{position:relative}
 .nav__cta{transition:color .7s ease 1s,border-color .7s ease 1s,background .3s}
 .nav__cta:hover,.nav__cta:focus-visible{transition:color .3s,border-color .3s,background .3s}
 @media (prefers-reduced-motion:reduce){.nav,.nav__logo svg,.nav__cta{transition:none}}
+
+/* pixels a little smaller */
+.stories>.stories__px{--s:clamp(300px,45vw,680px)}
+.hero>.hero__px{--s:clamp(180px,30vw,450px)}
+
+/* work pixels: a soft gradient, pink at the top of the steps to a light red at the bottom */
+.stories .stories__px i::before{background:var(--c,#EE7C9A);box-shadow:0 0 0 .6px var(--c,#EE7C9A)}
+
+/* About: pink slowly warms up, brand red only at the very end */
+.state{background:linear-gradient(180deg,var(--lilac) 0,color-mix(in srgb,var(--lilac) 55%,var(--red)) 45%,color-mix(in srgb,var(--lilac) 20%,var(--red)) 80%,var(--red) 100%)}
+
+/* Tenable tile: white logo over the film; Payoneer tile: a still of the careers site, kept to the left where the headline is */
+.work__mark--tenable .card__logo{width:clamp(110px,11vw,160px);filter:brightness(0) invert(1) drop-shadow(0 1px 12px rgba(0,0,0,.25))}
+.work__media--shot .card__video{object-position:4% 50%}
+.work__media--shot::before{display:none}
+
+/* Payoneer tile takes the shape of its screenshot, so the whole site shows */
+.cards.work>li .work__media.work__media--shot{aspect-ratio:1280/634}
+.cards.work>li .work__media.work__media--shot .card__video{object-position:50% 50%}
