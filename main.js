@@ -32,7 +32,7 @@ function stateFrame() {
 addEventListener("scroll", stateFrame, { passive: true }); addEventListener("resize", stateFrame); stateFrame();
 
 /* ---------- client logos (Riskified: the supplied file is Gong's, so text until the right one arrives) ---------- */
-const LOGOS = [["Gong","gong.svg"],["DIG","dig-white.svg"],["Orca Security","orca-white.png"],["Tenable","tenable-white.png"],["monday.com","monday.svg"],["Playtika","playtika.png"],["SysAid","sysaid-white.svg"],["Cellebrite","cellebrite.svg"],["HiBob","hibob.png"],["Justt","justt.svg"],["Riskified",null],["Claroty","claroty-crop.png"],["CaPow","capow.svg"],["Mend","mend.svg"],["aiOla","aiola-white.png"],["Connecteam","connecteam.svg"],["Imperva & Thales","imperva-thales.png"],["Payoneer","payoneer-white.png"]];
+const LOGOS = [["Gong","gong.svg"],["DIG","dig-white.svg"],["Orca Security","orca-white.png"],["Tenable","tenable-white.png"],["monday.com","monday.svg"],["Playtika","playtika.png"],["SysAid","sysaid-white.svg"],["Cellebrite","cellebrite.svg"],["HiBob","hibob-white.png"],["Justt","justt.svg"],["Claroty","claroty-crop.png"],["CaPow","capow.svg"],["Mend","mend.svg"],["aiOla","aiola-white.png"],["Connecteam","connecteam.svg"],["Imperva & Thales","imperva-thales.png"],["Payoneer","payoneer-white.png"]];
 const esc0 = s => s.replace(/&/g, "&amp;");
 const logoSet = copy => LOGOS.map(([n, f]) =>
   `<li${copy ? ' aria-hidden="true"' : ""}>${f ? `<img src="clients/logos/${f}" alt="${copy ? "" : esc0(n)}">` : `<span class="word">${esc0(n)}</span>`}</li>`).join("");
@@ -184,15 +184,14 @@ document.querySelectorAll(".card__video").forEach(v => {
       window.pxField(b, s);
       const have = new Set([...b.querySelectorAll("i")].map(el => parseInt(el.style.gridRow) + "," + parseInt(el.style.gridColumn)));
       for (let x = 1; x <= 14; x++) if (!have.has("16," + x)) b.insertAdjacentHTML("beforeend", `<i style="grid-column:${x};grid-row:16"></i>`);   // bottom row is always full
-      // below it the pixels carry on: the row right under the roller is dense, then drips and loose squares, different on each side
-      const used = new Set(), put = (col, r) => { if (used.has(r + "," + col)) return; used.add(r + "," + col); b.insertAdjacentHTML("beforeend", `<i style="grid-column:${col};grid-row:${r}"></i>`); };
+      // below it the pixels step down: an even staircase from the outer edge (two columns per step),
+      // with one loose square under every other step so it dissolves, and the colour fades from violet to pink
+      const used = new Set(), put = (col, r) => { if (used.has(r + "," + col)) return; used.add(r + "," + col); const t = (r - 18) / 6; b.insertAdjacentHTML("beforeend", `<i class="drip" style="grid-column:${col};grid-row:${r};--dc:color-mix(in srgb, var(--violet) ${Math.round(100 - Math.max(0, t) * 60)}%, var(--lilac))"></i>`); };
       for (let x = 0; x < 14; x++) {
-        const col = s === "r" ? 14 - x : x + 1, len = x < 2 ? 4 + Math.floor(rnd() * 5) : Math.floor(rnd() * (7 - x * .4));
+        const col = s === "r" ? 14 - x : x + 1, len = Math.max(0, 7 - Math.floor(x / 2));
         put(col, 17);                                                    // hidden behind the roller
-        if (x < 2 || rnd() < .9) put(col, 18);                           // the row right under the roller, almost full
-        if (x < 3 || rnd() < .62) put(col, 19);
-        for (let r = 17; r < 17 + Math.min(8, len); r++) put(col, r);
-        if (x >= 2) for (let r = 17 + Math.max(0, len); r <= 24; r++) if (rnd() < .1) put(col, r);
+        for (let r = 18; r <= 17 + len; r++) put(col, r);
+        if (x % 2 === 1 && 17 + len + 2 <= 24) put(col, 17 + len + 2);   // a loose square one row below the step's edge
       }
     });
     const cells = boxes.flatMap(([b]) => [...b.querySelectorAll("i")]).map(el => ({ el, row: parseInt(el.style.gridRow) }));
@@ -204,7 +203,8 @@ document.querySelectorAll(".card__video").forEach(v => {
       // once built, keep it alive: a few pixels shrink away and pop back in all the time
       setInterval(() => {
         if (level < rows) return;
-        for (let k = 0; k < 3; k++) { const c = cells[Math.floor(rnd() * cells.length)].el; c.classList.add("gone"); setTimeout(() => c.classList.remove("gone"), 900 + rnd() * 900); }
+        const live = cells.filter(c => !c.el.classList.contains("drip"));   // the steps under the roller stay still
+        for (let k = 0; k < 3; k++) { const c = live[Math.floor(rnd() * live.length)].el; c.classList.add("gone"); setTimeout(() => c.classList.remove("gone"), 900 + rnd() * 900); }
       }, 1500);
     }
   }

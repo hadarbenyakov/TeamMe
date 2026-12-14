@@ -809,3 +809,6 @@ main{position:relative}
 /* Payoneer tile takes the shape of its screenshot, so the whole site shows */
 .cards.work>li .work__media.work__media--shot{aspect-ratio:1280/634}
 .cards.work>li .work__media.work__media--shot .card__video{object-position:50% 50%}
+
+/* hero: the steps under the logo roller, same solid violet as the rest */
+.hero__px i.drip::before{background:var(--violet);box-shadow:0 0 0 .6px var(--violet)}
