@@ -224,11 +224,11 @@ document.querySelectorAll(".card__video").forEach(v => {
   }
 }
 
-/* background gradient (white to red) starts in the middle of the work section */
+/* background gradient (white to pink) starts as the video ends, so the work section already sits in colour */
 {
-  const fade = document.querySelector(".fade"), work = document.getElementById("work");
+  const fade = document.querySelector(".fade"), work = document.getElementById("work"), vid = document.getElementById("video-scene");
   if (fade && work) {
-    const set = () => { const f = fade.getBoundingClientRect(), w = work.getBoundingClientRect(); fade.style.setProperty("--gs", Math.round(w.top - f.top + w.height / 2) + "px"); };
+    const set = () => { const f = fade.getBoundingClientRect(), v = (vid || work).getBoundingClientRect(); fade.style.setProperty("--gs", Math.max(0, Math.round(v.bottom - f.top - innerHeight * .6)) + "px"); };
     set(); addEventListener("load", set); addEventListener("resize", set);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(set);
     setTimeout(set, 1500);
