@@ -812,3 +812,13 @@ main{position:relative}
 
 /* hero: the steps under the logo roller, same solid violet as the rest */
 .hero__px i.drip::before{background:var(--violet);box-shadow:0 0 0 .6px var(--violet)}
+
+/* Payoneer and Rival tiles: white logo over the film, like the others */
+.work__mark--payoneer .card__logo{width:clamp(120px,12vw,180px)}
+.work__mark--rival .card__logo{width:clamp(90px,9vw,130px)}
+.work__media--shot::before{display:block}
+.work__mark--payoneer .card__logo{filter:brightness(0) invert(1) drop-shadow(0 1px 12px rgba(0,0,0,.35))}
+.work__media--shot::before{background:rgba(0,0,0,.45)}
+
+/* work captions: what we made, one pill per deliverable */
+.work__tags{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}
