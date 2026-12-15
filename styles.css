@@ -822,3 +822,27 @@ main{position:relative}
 
 /* work captions: what we made, one pill per deliverable */
 .work__tags{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}
+
+/* work: small tiles, four in a row, in a narrower column */
+.cards.work{grid-template-columns:repeat(4,1fr);column-gap:clamp(12px,1.4vw,20px);width:min(1040px,100%);margin-inline:auto}
+.work__media{border-radius:clamp(12px,1.2vw,18px)}
+.work__cap{font-size:clamp(13px,1vw,15px);gap:8px;align-items:flex-start}
+.work__what{padding:4px 10px;font-size:clamp(10px,.75vw,12px)}
+.work__tags{gap:4px}
+.work__mark--act .card__logo{width:clamp(48px,4.6vw,66px)}
+.work__mark--bay .card__logo{width:clamp(38px,3.6vw,52px)}
+.work__mark--gong .card__logo,.work__mark--tenable .card__logo{width:clamp(58px,5.6vw,80px)}
+.work__mark--rival .card__logo{width:clamp(48px,4.6vw,66px)}
+.work__mark--payoneer .card__logo{width:clamp(62px,6vw,88px)}
+@media (max-width:1000px){.cards.work{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:640px){.cards.work{grid-template-columns:repeat(2,1fr)}}
+
+/* work: the "Lately at TeamMe" title sits in the middle */
+.stories__intro{text-align:center}
+
+/* home: the red end is softer. pink warms into a soft coral and stays a gradient through the footer, never a flat bright red */
+.page-home{--red-soft:color-mix(in srgb,var(--red) 62%,var(--lilac));--red-deep:color-mix(in srgb,var(--red) 82%,var(--lilac))}
+.page-home .state{background:linear-gradient(180deg,var(--lilac) 0,color-mix(in srgb,var(--lilac) 70%,var(--red)) 50%,var(--red-soft) 100%)}
+.page-home .cta{background:var(--red-soft)}
+.page-home .foot{background:linear-gradient(180deg,var(--red-soft) 0,var(--red-deep) 100%)}
+.page-home .foot__word{--bg:var(--red-deep)}

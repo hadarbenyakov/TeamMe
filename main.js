@@ -146,12 +146,14 @@ const CASE_PAGES = { act: "act.html", bay: "bay.html", rival: "rival.html", tena
 document.addEventListener("click", e => { const t = e.target.closest("[data-case]"); if (!t) return; e.preventDefault(); const page = CASE_PAGES[t.dataset.case]; if (page) location.href = page; else openCase(t.dataset.case, t); });
 
 
-/* ---------- story cards with film previews: loop silently while on screen ---------- */
+/* ---------- story cards: a still cover; the film plays only while you hover (or focus) the tile ---------- */
 document.querySelectorAll(".card__video").forEach(v => {
-  const play = () => { if (v.preload === "none") v.preload = "auto"; const p = v.play(); if (p) p.catch(() => {}); };
   if (reduce) return;                       // reduced motion: keep the still cover
-  if (!("IntersectionObserver" in window)) { play(); return; }
-  new IntersectionObserver(([e]) => e.isIntersecting ? play() : v.pause(), { threshold: 0.25 }).observe(v);
+  const card = v.closest(".work__card, .card") || v;
+  const play = () => { if (v.preload === "none") v.preload = "auto"; const p = v.play(); if (p) p.catch(() => {}); };
+  const stop = () => { v.pause(); try { v.currentTime = 0; } catch (e) {} };
+  card.addEventListener("pointerenter", play); card.addEventListener("pointerleave", stop);
+  card.addEventListener("focus", play); card.addEventListener("blur", stop);
 });
 
 /* video: starts inset with the gradient around it, opens to full screen as you scroll (eased) */
@@ -215,7 +217,7 @@ document.querySelectorAll(".card__video").forEach(v => {
   const list = document.querySelector(".cards.work");
   if (list) {
     const lay = () => {
-      const gap = Math.max(28, Math.min(64, innerWidth * .045));
+      const gap = Math.max(18, Math.min(34, innerWidth * .025));
       [...list.children].forEach(li => { li.style.gridRowEnd = "auto"; });
       [...list.children].forEach(li => { li.style.gridRowEnd = "span " + Math.ceil((li.offsetHeight + gap) / 2); });
     };
@@ -228,7 +230,7 @@ document.querySelectorAll(".card__video").forEach(v => {
 {
   const fade = document.querySelector(".fade"), work = document.getElementById("work"), vid = document.getElementById("video-scene");
   if (fade && work) {
-    const set = () => { const f = fade.getBoundingClientRect(), v = (vid || work).getBoundingClientRect(); fade.style.setProperty("--gs", Math.max(0, Math.round(v.bottom - f.top - innerHeight * .6)) + "px"); };
+    const set = () => { const f = fade.getBoundingClientRect(), edge = vid ? vid.getBoundingClientRect().bottom - innerHeight * .6 : work.getBoundingClientRect().top - innerHeight * .4; fade.style.setProperty("--gs", Math.max(0, Math.round(edge - f.top)) + "px"); };
     set(); addEventListener("load", set); addEventListener("resize", set);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(set);
     setTimeout(set, 1500);
