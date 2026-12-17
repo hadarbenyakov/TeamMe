@@ -236,3 +236,16 @@ document.querySelectorAll(".card__video").forEach(v => {
     setTimeout(set, 1500);
   }
 }
+
+/* quotes: the arrows move one quote at a time and fade out at either end */
+{
+  const view = document.querySelector(".quotes__view");
+  if (view) {
+    const prev = document.querySelector(".quotes__nav--prev"), next = document.querySelector(".quotes__nav--next");
+    const step = () => { const q = view.querySelector(".quote"); return q ? q.getBoundingClientRect().width + parseFloat(getComputedStyle(view).columnGap) : view.clientWidth; };
+    const ends = () => { prev.disabled = view.scrollLeft < 4; next.disabled = view.scrollLeft + view.clientWidth > view.scrollWidth - 4; };
+    prev.addEventListener("click", () => view.scrollBy({ left: -step() }));
+    next.addEventListener("click", () => view.scrollBy({ left: step() }));
+    view.addEventListener("scroll", ends, { passive: true }); addEventListener("resize", ends); ends();
+  }
+}
