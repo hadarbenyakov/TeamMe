@@ -1,8 +1,10 @@
-/* PRODUCTION: set CONTACT_EMAIL to the approved studio address before publishing. */
-const CONTACT_EMAIL = ""; // not connected yet
-if (CONTACT_EMAIL) addEventListener("DOMContentLoaded", () => {
+/* CONTACT_EMAIL: where quiz and contact-form answers are sent.
+   PUBLIC_EMAIL: the address shown on the site (footer, contact page). */
+const CONTACT_EMAIL = "Eshed@teamme.io";
+const PUBLIC_EMAIL = "team@teamme.io";
+if (PUBLIC_EMAIL) addEventListener("DOMContentLoaded", () => {
   const fm = document.getElementById("foot-mail");
   if (!fm) return;
-  fm.textContent = CONTACT_EMAIL; fm.href = "mailto:" + CONTACT_EMAIL; fm.hidden = false;
-  const d = document.getElementById("direct"); if (d) { document.getElementById("direct-mail").textContent = CONTACT_EMAIL; d.hidden = false; }
+  fm.textContent = PUBLIC_EMAIL; fm.href = "mailto:" + PUBLIC_EMAIL; fm.hidden = false;
+  const d = document.getElementById("direct"); if (d) { document.getElementById("direct-mail").textContent = PUBLIC_EMAIL; d.hidden = false; }
 });

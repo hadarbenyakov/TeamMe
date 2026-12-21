@@ -926,3 +926,25 @@ html.quiz-open{overflow:hidden}
 .page-home .stories{padding-bottom:clamp(150px,19vw,280px)}
 .page-home .stories>.stories__px{--s:clamp(240px,34vw,500px)}
 .page-home .quotes{padding-top:clamp(60px,6vw,96px)}
+
+/* quotes: two fonts, like the brand. the quote in BN Magnique, the people in BN Hamburg Hand, all caps */
+.quote__text{font-family:var(--mag);font-size:clamp(16px,1.15vw,19px);line-height:1.5;letter-spacing:.005em}
+.quote__name,.quote__role{text-transform:uppercase;letter-spacing:.06em}
+.quote__name{font-size:15px}
+.quote__role{font-size:12px}
+.quotes__title{text-transform:uppercase;letter-spacing:.03em;font-size:clamp(26px,2.9vw,42px)}
+
+/* work title: "Selected projects", Hamburg Hand at its boldest, all caps, white */
+.page-home .stories__intro{margin:0 auto;font-family:var(--ham);font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:#fff}
+
+/* white titles stand out: plain white type; the pink behind "Selected projects" arrives sooner and a shade deeper, then eases back to the lilac the quotes sit on */
+.page-home .fade{background:linear-gradient(180deg,var(--white) 0,var(--white) calc(var(--gs,60%) + 41svh),color-mix(in srgb,var(--lilac) 82%,var(--violet)) calc(var(--gs,60%) + 72svh),var(--lilac) 100%)}
+
+/* nav logo: the new TEAMME wordmark with the star over the T (the old figure mark is gone) */
+.nav__logo{display:inline-flex;align-items:flex-end;color:var(--ink);transition:color .7s ease}
+.nav__logo svg.nav__star{display:block;position:absolute;left:50%;bottom:100%;width:.42em;height:auto;margin-bottom:.04em;translate:-50% 0;overflow:visible}
+.nav__word{display:inline-block;padding-top:.46em;font-family:var(--ham);font-weight:700;text-transform:uppercase;font-size:28px;line-height:.9;letter-spacing:-.005em;white-space:nowrap}
+.nav__t{position:relative;display:inline-block}
+.page-home .nav.is-top .nav__logo{color:#fff}
+.page-contact.page-home .nav.is-top .nav__logo{color:#000}
+@media (max-width:760px){.nav__word{font-size:22px}}

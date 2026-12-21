@@ -11,5 +11,5 @@ form.addEventListener("submit", e => {
   const subject = `New project${d.company ? " · " + d.company : ""}`;
   const body = `${d.what}\n\nDate: ${d.date || "—"}\n\n${d.name}${d.company ? ", " + d.company : ""}`;
   location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  status.textContent = `Your email app should open with the message ready. If it doesn’t, write to ${CONTACT_EMAIL}.`;
+  status.textContent = `Your email app should open with the message ready. If it doesn’t, write to ${PUBLIC_EMAIL}.`;
 });
