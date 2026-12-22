@@ -1193,3 +1193,4 @@ body :not(.foot__word):not(.foot__word *):not(.nav__word):not(.nav__word *){text
 .page-home .endfade .quote__name,.page-home .endfade .quote__role,.page-home .endfade .quote__text,.page-home .endfade .quote__who *{color:var(--ink)!important}
 .tailfade{background:var(--red)}
 .page-home .endfade .quote__by,.page-home .endfade .quote__by *{color:var(--ink)!important}
+.page-home .hero__logos .logos img{filter:brightness(0) invert(1)}
