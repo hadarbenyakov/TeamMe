@@ -1203,3 +1203,4 @@ body :not(.foot__word):not(.foot__word *):not(.nav__word):not(.nav__word *){text
 .team__photo{aspect-ratio:4/5}
 .team__card:hover{z-index:3}
 .team__label{text-shadow:0 1px 10px rgba(0,0,0,.35)}
+.tailfade{background:linear-gradient(180deg,var(--lilac) 0,var(--red) 100%)}
