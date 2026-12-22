@@ -823,20 +823,6 @@ main{position:relative}
 /* work captions: what we made, one pill per deliverable */
 .work__tags{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}
 
-/* work: small tiles, four in a row, in a narrower column */
-.cards.work{grid-template-columns:repeat(4,1fr);column-gap:clamp(12px,1.4vw,20px);width:min(1040px,100%);margin-inline:auto}
-.work__media{border-radius:clamp(12px,1.2vw,18px)}
-.work__cap{font-size:clamp(13px,1vw,15px);gap:8px;align-items:flex-start}
-.work__what{padding:4px 10px;font-size:clamp(10px,.75vw,12px)}
-.work__tags{gap:4px}
-.work__mark--act .card__logo{width:clamp(48px,4.6vw,66px)}
-.work__mark--bay .card__logo{width:clamp(38px,3.6vw,52px)}
-.work__mark--gong .card__logo,.work__mark--tenable .card__logo{width:clamp(58px,5.6vw,80px)}
-.work__mark--rival .card__logo{width:clamp(48px,4.6vw,66px)}
-.work__mark--payoneer .card__logo{width:clamp(62px,6vw,88px)}
-@media (max-width:1000px){.cards.work{grid-template-columns:repeat(3,1fr)}}
-@media (max-width:640px){.cards.work{grid-template-columns:repeat(2,1fr)}}
-
 /* work: the "Lately at TeamMe" title sits in the middle */
 .stories__intro{text-align:center}
 
@@ -955,3 +941,23 @@ html.quiz-open{overflow:hidden}
 .work__pop p{margin:0}
 .work__pop .work__pop-title{margin-bottom:10px;font-weight:700;font-size:17px;line-height:1.2;letter-spacing:.03em;text-transform:uppercase;color:var(--violet)}
 @media (prefers-reduced-motion:reduce){.work__pop{transform:none;transition:none}}
+
+/* about text now follows the hero: violet, so the logo band flows into it */
+.page-home .state{background:var(--violet)}
+
+/* quotes: one at a time, arrows are bare chevrons, bars show where we are */
+.quotes__wrap{width:min(1180px,100%)}
+.quotes__view{display:grid;grid-auto-flow:row;grid-auto-columns:100%;overflow:visible;scroll-snap-type:none;gap:0}
+.quote{grid-area:1/1;opacity:0;visibility:hidden;align-items:center;text-align:center;gap:clamp(22px,2.4vw,34px);justify-content:center;transition:opacity .6s ease,visibility 0s .6s}
+.quote.is-on{opacity:1;visibility:visible;transition:opacity .6s ease}
+.quote__text{max-width:860px;font-size:clamp(20px,2.2vw,32px);line-height:1.35}
+.quote__by{justify-content:center}
+.quote__who{text-align:left}
+.quotes__nav{width:auto;height:auto;border:0;border-radius:0;padding:12px;background:none}
+.quotes__nav svg{width:16px;height:30px}
+.quotes__nav--prev svg{transform:none}
+.quotes__nav:hover{background:none;color:var(--qc);opacity:.6}
+.quotes__bars{display:flex;justify-content:center;gap:8px;margin:clamp(30px,3.4vw,50px) auto 0}
+.quotes__bar{width:clamp(26px,4vw,56px);height:14px;padding:0;background:none;position:relative}
+.quotes__bar::before{content:"";position:absolute;left:0;right:0;top:50%;height:3px;margin-top:-1.5px;border-radius:2px;background:currentColor;opacity:.35;transition:opacity .3s}
+.quotes__bar.is-on::before{opacity:1}

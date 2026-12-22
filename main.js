@@ -217,7 +217,7 @@ document.querySelectorAll(".card__video").forEach(v => {
   const list = document.querySelector(".cards.work");
   if (list) {
     const lay = () => {
-      const gap = Math.max(18, Math.min(34, innerWidth * .025));
+      const gap = Math.max(28, Math.min(64, innerWidth * .045));
       [...list.children].forEach(li => { li.style.gridRowEnd = "auto"; });
       [...list.children].forEach(li => { li.style.gridRowEnd = "span " + Math.ceil((li.offsetHeight + gap) / 2); });
     };
@@ -237,23 +237,25 @@ document.querySelectorAll(".card__video").forEach(v => {
   }
 }
 
-/* quotes: an endless loop. the quotes are copied before and after; when you drift into a copy, the row jumps back by one set without you seeing it */
+/* quotes: one at a time; the arrows and the bars below move between them */
 {
   const view = document.querySelector(".quotes__view");
   if (view) {
+    const items = [...view.children];
     const prev = document.querySelector(".quotes__nav--prev"), next = document.querySelector(".quotes__nav--next");
-    const orig = [...view.children];
-    const clone = () => orig.map(q => { const c = q.cloneNode(true); c.setAttribute("aria-hidden", "true"); c.inert = true; c.classList.add("quote--copy"); return c; });
-    view.prepend(...clone()); view.append(...clone());
-    const setW = () => orig[0].offsetLeft - view.children[0].offsetLeft;
-    const jump = x => { view.style.scrollBehavior = "auto"; view.style.scrollSnapType = "none"; view.scrollLeft = x; view.offsetWidth; view.style.scrollSnapType = ""; view.style.scrollBehavior = ""; };
-    const home = () => jump(setW());
-    const wrap = () => { const w = setW(), x = view.scrollLeft; if (x < w * .5) jump(x + w); else if (x > w * 1.5) jump(x - w); };
-    const step = () => orig[0].getBoundingClientRect().width + parseFloat(getComputedStyle(view).columnGap);
-    prev.addEventListener("click", () => view.scrollBy({ left: -step() }));
-    next.addEventListener("click", () => view.scrollBy({ left: step() }));
-    let t; view.addEventListener("scroll", () => { clearTimeout(t); t = setTimeout(wrap, 140); }, { passive: true });
-    addEventListener("resize", home); addEventListener("load", home); home();
+    const bars = document.createElement("div");
+    bars.className = "quotes__bars";
+    document.querySelector(".quotes__wrap").after(bars);
+    let i = 0;
+    const btns = items.map((q, k) => { const b = document.createElement("button"); b.type = "button"; b.className = "quotes__bar"; b.setAttribute("aria-label", "Quote " + (k + 1) + " of " + items.length); b.addEventListener("click", () => go(k)); bars.appendChild(b); return b; });
+    const go = k => { i = (k + items.length) % items.length; items.forEach((q, n) => { q.classList.toggle("is-on", n === i); q.setAttribute("aria-hidden", n === i ? "false" : "true"); }); btns.forEach((b, n) => { b.classList.toggle("is-on", n === i); b.setAttribute("aria-current", n === i ? "true" : "false"); }); };
+    prev.addEventListener("click", () => go(i - 1));
+    next.addEventListener("click", () => go(i + 1));
+    view.addEventListener("keydown", e => { if (e.key === "ArrowLeft") go(i - 1); if (e.key === "ArrowRight") go(i + 1); });
+    let x0 = null;
+    view.addEventListener("pointerdown", e => { x0 = e.clientX; });
+    view.addEventListener("pointerup", e => { if (x0 !== null && Math.abs(e.clientX - x0) > 40) go(i + (e.clientX < x0 ? 1 : -1)); x0 = null; });
+    go(0);
   }
 }
 
