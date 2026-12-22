@@ -246,13 +246,14 @@ document.querySelectorAll(".card__video").forEach(v => {
     bars.className = "quotes__bars";
     document.querySelector(".quotes__wrap").after(bars);
     let i = 0;
-    const btns = items.map((q, k) => { const b = document.createElement("button"); b.type = "button"; b.className = "quotes__bar"; b.innerHTML = "<i></i>"; b.setAttribute("aria-label", "Quote " + (k + 1) + " of " + items.length); b.addEventListener("click", () => go(k)); bars.appendChild(b); return b; });
-    const go = k => { i = (k + items.length) % items.length; items.forEach((q, n) => { q.classList.toggle("is-on", n === i); q.setAttribute("aria-hidden", n === i ? "false" : "true"); }); btns.forEach((b, n) => { const f = b.firstChild; f.style.animation = "none"; if (n === i) { void f.offsetWidth; f.style.animation = ""; } b.classList.toggle("is-on", n === i); b.setAttribute("aria-current", n === i ? "true" : "false"); }); };
+    const btns = items.map((q, k) => { const b = document.createElement("button"); b.type = "button"; b.className = "quotes__bar"; b.setAttribute("aria-label", "Quote " + (k + 1) + " of " + items.length); b.addEventListener("click", () => go(k)); bars.appendChild(b); return b; });
+    const go = k => { i = (k + items.length) % items.length; items.forEach((q, n) => { q.classList.toggle("is-on", n === i); q.setAttribute("aria-hidden", n === i ? "false" : "true"); }); btns.forEach((b, n) => { b.classList.toggle("is-on", n === i); b.setAttribute("aria-current", n === i ? "true" : "false"); }); arm(); };
+    let timer; const arm = () => { clearTimeout(timer); if (!matchMedia("(prefers-reduced-motion: reduce)").matches && !hold) timer = setTimeout(() => go(i + 1), 10000); }; let hold = false;
+    const card = document.querySelector(".quotes"); card.addEventListener("mouseenter", () => { hold = true; clearTimeout(timer); }); card.addEventListener("mouseleave", () => { hold = false; arm(); });
     view.addEventListener("keydown", e => { if (e.key === "ArrowLeft") go(i - 1); if (e.key === "ArrowRight") go(i + 1); });
     let x0 = null;
     view.addEventListener("pointerdown", e => { x0 = e.clientX; });
     view.addEventListener("pointerup", e => { if (x0 !== null && Math.abs(e.clientX - x0) > 40) go(i + (e.clientX < x0 ? 1 : -1)); x0 = null; });
-    bars.addEventListener("animationend", e => { if (e.target.parentNode.classList.contains("is-on")) go(i + 1); });
     go(0);
   }
 }

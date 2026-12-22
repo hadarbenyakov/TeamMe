@@ -1044,3 +1044,11 @@ html.quiz-open{overflow:hidden}
 .quotes:hover .quotes__bar.is-on i{animation-play-state:paused}
 @keyframes quotefill{to{width:100%}}
 @media (prefers-reduced-motion:reduce){.quotes__bar.is-on i{animation:none;width:100%}}
+
+/* quotes: current bar is long and solid, no fill animation. round photo, smaller name and role */
+.quotes__bar i{display:none}
+.quotes__bar.is-on::before{opacity:1}
+.quotes__bar:focus,.quotes__bar:active{outline:0}
+.page-home .quote__face{border-radius:50%}
+.page-home .quote__name{font-size:13px}
+.page-home .quote__role{font-size:11px}
