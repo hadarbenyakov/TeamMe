@@ -1213,13 +1213,3 @@ body :not(.foot__word):not(.foot__word *):not(.nav__word):not(.nav__word *){text
 .page-home .endfade .quotes__title{color:var(--white)}
 .page-home .endfade .quote__name,.page-home .endfade .quote__role,.page-home .endfade .quote__text,.page-home .endfade .quote__by,.page-home .endfade .quote__by *{color:var(--white)!important}
 .tailfade{background:linear-gradient(180deg,var(--lilac) 0,var(--red) 100%)}
-
-/* try: projects and quotes stay pink (continuing the gradient), everything from the team down is black */
-.page-home .stories{background:var(--lilac);color:var(--ink)}
-.page-home .stories__intro{color:var(--ink)}
-.page-home .stories .work__what{background:rgba(255,255,255,.6);color:var(--ink)}
-.page-home .endfade{background:var(--lilac)}
-.page-home .endfade .quotes{background:rgba(255,255,255,.28);--qc:var(--ink);color:var(--ink)}
-.page-home .endfade .quotes__title{color:var(--ink)}
-.page-home .endfade .quote__name,.page-home .endfade .quote__role,.page-home .endfade .quote__text,.page-home .endfade .quote__by,.page-home .endfade .quote__by *{color:var(--ink)!important}
-.tailfade{background:var(--ink)}
