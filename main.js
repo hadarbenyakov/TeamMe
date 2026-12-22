@@ -256,3 +256,26 @@ document.querySelectorAll(".card__video").forEach(v => {
     addEventListener("resize", home); addEventListener("load", home); home();
   }
 }
+
+/* projects: on hover (or keyboard focus) the "what we did" card pops up beside the tile, on whichever side has room */
+document.querySelectorAll(".work__card[data-about]").forEach(card => {
+  const pop = document.getElementById("about-" + card.dataset.about);
+  if (!pop) return;
+  let t;
+  const show = () => {
+    const m = card.querySelector(".work__media").getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight, gap = 14, edge = 16;
+    let x = m.right + gap;
+    if (x + w > innerWidth - edge) x = m.left - gap - w;
+    if (x < edge) x = Math.max(edge, Math.min(innerWidth - w - edge, m.left + (m.width - w) / 2));
+    const y = Math.max(96, Math.min(innerHeight - h - edge, m.top + (m.height - h) / 2));
+    pop.style.left = Math.round(x) + "px"; pop.style.top = Math.round(y) + "px";
+    document.querySelectorAll(".work__pop.on").forEach(p => { if (p !== pop) p.classList.remove("on"); });
+    pop.classList.add("on");
+  };
+  const hide = () => { clearTimeout(t); pop.classList.remove("on"); };
+  card.addEventListener("pointerenter", e => { if (e.pointerType === "touch") return; clearTimeout(t); t = setTimeout(show, 140); });
+  card.addEventListener("pointerleave", hide);
+  card.addEventListener("focus", () => { if (card.matches(":focus-visible")) show(); });
+  card.addEventListener("blur", hide); card.addEventListener("click", hide);
+  addEventListener("scroll", hide, { passive: true });
+});
