@@ -125,3 +125,7 @@
 
 /* no play icon on the films, on hover or otherwise */
 .film__play{display:none}
+
+.cs-did{max-width:44em;margin-top:clamp(36px,4vw,60px);padding-top:clamp(24px,2.6vw,36px);border-top:1.5px solid currentColor}
+.cs-did .cs-label{margin:0 0 14px}
+.cs-did p{margin:0;font-size:clamp(17px,1.4vw,21px);line-height:1.55}
