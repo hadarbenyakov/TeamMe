@@ -1170,3 +1170,7 @@ body :not(.foot__word):not(.foot__word *):not(.nav__word):not(.nav__word *){text
 .team__note--l .team__arrow{transform:none}
 .team__arrow{width:clamp(44px,4.6vw,66px)}
 .team__label b{font-size:clamp(15px,1.35vw,20px)}
+
+/* hovering one team card fades the other two to 70% */
+.team__card{transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .4s ease}
+.team__grid:hover .team__card:not(:hover){opacity:.7}
