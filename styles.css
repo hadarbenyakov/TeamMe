@@ -964,3 +964,15 @@ html.quiz-open{overflow:hidden}
 
 /* pixels removed */
 .stories__px,.hero__px{display:none!important}
+
+/* home: the hero gradient carries on into the about text — violet to white to pink. the logo row has no pill, logos in black */
+.hero__logos{background:none}
+.hero__logos .logos img{filter:brightness(0)}
+.hero__logos .logos .word{color:var(--ink)}
+.page-home .state{background:linear-gradient(180deg,var(--white) 0,var(--lilac) 100%)}
+.page-home .state__text{color:var(--ink)}
+.page-home .state__in .cta__card{border-color:var(--ink)}
+.page-home .state__in .cta__title{color:var(--ink)}
+.page-home .state__in .cta__card:hover,.page-home .state__in .cta__card:focus-visible{background:var(--ink)}
+.page-home .state__in .cta__card:hover .cta__title,.page-home .state__in .cta__card:focus-visible .cta__title{color:var(--white)}
+.page-home .fade{background:var(--lilac)}
