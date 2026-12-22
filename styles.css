@@ -1107,3 +1107,6 @@ html.quiz-open{overflow:hidden}
 
 /* no all-caps anywhere except the TEAMME wordmark (nav logo and footer) */
 body :not(.foot__word):not(.foot__word *):not(.nav__word):not(.nav__word *){text-transform:none}
+
+/* closing card back in Hamburg Hand */
+.closing__title,.closing__go{font-family:var(--ham);font-weight:400;letter-spacing:0}
