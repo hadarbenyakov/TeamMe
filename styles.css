@@ -1104,3 +1104,6 @@ html.quiz-open{overflow:hidden}
 .team__name{font-weight:500}
 .page-home .quote__name,.page-home .quote__role{font-family:var(--mag)}
 .page-home .quote__name{font-weight:500}
+
+/* no all-caps anywhere except the TEAMME wordmark (nav logo and footer) */
+body :not(.foot__word):not(.foot__word *):not(.nav__word):not(.nav__word *){text-transform:none}
