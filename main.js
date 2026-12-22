@@ -280,3 +280,11 @@ document.querySelectorAll(".work__card[data-about]").forEach(card => {
   card.addEventListener("blur", hide); card.addEventListener("click", hide);
   addEventListener("scroll", hide, { passive: true });
 });
+
+/* team: the photos drift sideways; the row is copied once so it never runs out */
+{
+  const track = document.getElementById("team-track");
+  if (track) {
+    [...track.children].forEach(li => { const c = li.cloneNode(true); c.setAttribute("aria-hidden", "true"); track.appendChild(c); });
+  }
+}

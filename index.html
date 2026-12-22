@@ -14,7 +14,7 @@
 <link rel="preload" href="fonts/BNHamburgHand-Bold.otf" as="font" type="font/otf" crossorigin>
 <style>html.fonts-wait body{opacity:0}html body{transition:opacity .35s ease}</style>
 <script>(function(d){d.documentElement.classList.add("fonts-wait");var done=function(){d.documentElement.classList.remove("fonts-wait")};setTimeout(done,3500);if(!d.fonts||!d.fonts.load){done();return}Promise.all(['400 1em "BN Magnique"','300 1em "BN Hamburg Hand"','400 1em "BN Hamburg Hand"','700 1em "BN Hamburg Hand"'].map(function(f){return d.fonts.load(f)})).then(done,done)})(document)</script>
-<link rel="stylesheet" href="styles.css?v=227">
+<link rel="stylesheet" href="styles.css?v=228">
 </head>
 <body class="page-home">
 <a class="skip" href="#main">Skip to content</a>
@@ -99,7 +99,22 @@
 
 
   <!-- 08 Footer -->
-  <!-- 05 Closing line with the button -->
+  <!-- 05 Our team: a row of photos that drifts sideways. replace each .team__photo comment with its <img>, and the name and role -->
+  <section class="team" id="team" aria-labelledby="team-title">
+    <h2 class="team__title" id="team-title">Our team</h2>
+    <div class="team__view"><ul class="team__track" id="team-track">
+      <li class="team__card"><figure><div class="team__photo"><!-- add the photo: <img src="media/team/01.jpg" alt="Name"> --></div><figcaption><span class="team__name">Name Surname</span><span class="team__role">Role</span></figcaption></figure></li>
+      <li class="team__card"><figure><div class="team__photo"><!-- add the photo: <img src="media/team/02.jpg" alt="Name"> --></div><figcaption><span class="team__name">Name Surname</span><span class="team__role">Role</span></figcaption></figure></li>
+      <li class="team__card"><figure><div class="team__photo"><!-- add the photo: <img src="media/team/03.jpg" alt="Name"> --></div><figcaption><span class="team__name">Name Surname</span><span class="team__role">Role</span></figcaption></figure></li>
+      <li class="team__card"><figure><div class="team__photo"><!-- add the photo: <img src="media/team/04.jpg" alt="Name"> --></div><figcaption><span class="team__name">Name Surname</span><span class="team__role">Role</span></figcaption></figure></li>
+      <li class="team__card"><figure><div class="team__photo"><!-- add the photo: <img src="media/team/05.jpg" alt="Name"> --></div><figcaption><span class="team__name">Name Surname</span><span class="team__role">Role</span></figcaption></figure></li>
+      <li class="team__card"><figure><div class="team__photo"><!-- add the photo: <img src="media/team/06.jpg" alt="Name"> --></div><figcaption><span class="team__name">Name Surname</span><span class="team__role">Role</span></figcaption></figure></li>
+      <li class="team__card"><figure><div class="team__photo"><!-- add the photo: <img src="media/team/07.jpg" alt="Name"> --></div><figcaption><span class="team__name">Name Surname</span><span class="team__role">Role</span></figcaption></figure></li>
+      <li class="team__card"><figure><div class="team__photo"><!-- add the photo: <img src="media/team/08.jpg" alt="Name"> --></div><figcaption><span class="team__name">Name Surname</span><span class="team__role">Role</span></figcaption></figure></li>
+    </ul></div>
+  </section>
+
+  <!-- 06 Closing line with the button -->
   <section class="closing" id="contact" aria-label="Start a project">
     <a class="closing__card" href="contact.html"><span class="closing__title">Let’s put your people<br>in front of the world.</span><span class="closing__go">Start a project</span></a>
   </section>
@@ -141,7 +156,7 @@
 </dialog>
 
 <script src="config.js?v=3"></script>
-<script src="main.js?v=68"></script>
+<script src="main.js?v=69"></script>
 <script src="nav.js?v=3"></script>
 <script src="quiz.js?v=1"></script>
 </body>
