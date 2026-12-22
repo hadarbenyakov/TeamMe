@@ -6,8 +6,6 @@
 @font-face{font-family:"BN Hamburg Hand";src:url(fonts/BNHamburgHand-Bold.otf) format("opentype");font-weight:700;font-display:block}
 @font-face{font-family:"BN Hamburg Hand";src:url(fonts/BNHamburgHand-Black.otf) format("opentype");font-weight:900;font-display:block}
 
-@font-face{font-family:"Fraunces";src:url(fonts/Fraunces-latin.woff2) format("woff2");font-weight:400 500;font-display:swap}
-@font-face{font-family:"DM Sans";src:url(fonts/DMSans-latin.woff2) format("woff2");font-weight:400 500;font-display:swap}
 :root{
   --ink:#000; --white:#fff; --black:#000;
   --violet:#5E41F6; --lilac:#F1B1FF; --red:#E84C4C;
@@ -1086,8 +1084,7 @@ html.quiz-open{overflow:hidden}
 .team{padding-bottom:clamp(60px,7vw,120px)}
 .page-home .closing{padding-top:clamp(180px,20vw,300px);padding-bottom:clamp(180px,20vw,300px)}
 
-/* trial: a readable serif for running text, on the quotes first */
-.page-home .quote__text{font-family:"Fraunces",Georgia,serif;font-weight:400;font-size:clamp(20px,2.1vw,30px);line-height:1.4;letter-spacing:0;font-optical-sizing:auto}
 
-/* trial: a readable sans for running text, on the quotes */
-.page-home .quote__text{font-family:"DM Sans",system-ui,sans-serif;font-weight:400;font-size:clamp(20px,2.1vw,30px);line-height:1.4;letter-spacing:0}
+
+/* section titles: heavier and in normal case */
+.page-home .quotes__title,.team__title{font-family:var(--ham);font-weight:700;text-transform:none;letter-spacing:0}
