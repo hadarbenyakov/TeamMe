@@ -1200,3 +1200,4 @@ body :not(.foot__word):not(.foot__word *):not(.nav__word):not(.nav__word *){text
 .team__card:hover .team__dot{opacity:1}
 .team__card:hover .team__head,.team__card:hover .team__label{opacity:1;transition-delay:.55s}
 .team__grid{gap:clamp(70px,12.5vw,200px)}
+.team__grid{padding-inline:clamp(140px,13vw,210px);gap:clamp(60px,10vw,160px)}
