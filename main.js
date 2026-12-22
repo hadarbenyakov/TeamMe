@@ -266,3 +266,40 @@ document.querySelectorAll(".card__video").forEach(v => {
     [...track.children].forEach(li => { const c = li.cloneNode(true); c.setAttribute("aria-hidden", "true"); track.appendChild(c); });
   }
 }
+
+/* roller-coaster star: follows the scroll with a soft trail, flips and spins gently, changes colour with the section */
+if (document.body.classList.contains("page-home") && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const NS = "http://www.w3.org/2000/svg", GHOSTS = 6, LAG = 5;
+  const wrap = document.createElement("div"); wrap.className = "star-follow"; wrap.setAttribute("aria-hidden", "true");
+  const pts = []; for (let i = 0; i < 16; i++) { const r = i % 2 ? 24 : 48, a = i * Math.PI / 8 - Math.PI / 2; pts.push((50 + r * Math.cos(a)).toFixed(1) + "," + (50 + r * Math.sin(a)).toFixed(1)); }
+  const stars = [];
+  for (let i = 0; i <= GHOSTS; i++) {
+    const s = document.createElementNS(NS, "svg"); s.setAttribute("viewBox", "0 0 100 100"); s.classList.add("star-follow__s");
+    const p = document.createElementNS(NS, "polygon"); p.setAttribute("points", pts.join(" ")); s.appendChild(p);
+    s.style.opacity = i === 0 ? 1 : (0.32 * (1 - (i - 1) / GHOSTS)).toFixed(3);
+    wrap.appendChild(s); stars.push(s);
+  }
+  document.body.appendChild(wrap);
+  const SECTIONS = [[".hero", "#E84C4C"], [".state", "#E84C4C"], [".stories", "#F1B1FF"], [".quotes", "#8f78ff"], [".team", "#FFFFFF"], [".closing", "#F1B1FF"], [".foot", "#F1B1FF"]]
+    .map(([sel, c]) => [document.querySelector(sel), c]).filter(([el]) => el);
+  let sy = scrollY, hist = [], cur = "";
+  const size = () => Math.max(56, Math.min(96, innerWidth * .07));
+  function colorFor(y) { let c = SECTIONS[0] ? SECTIONS[0][1] : "#E84C4C"; for (const [el, col] of SECTIONS) { const r = el.getBoundingClientRect(); if (r.top <= y) c = col; } return c; }
+  function frame() {
+    sy += (scrollY - sy) * .07;
+    const vw = innerWidth, vh = innerHeight, S = size();
+    const x = vw * (.5 + .4 * Math.sin(sy * .0019)) - S / 2;
+    const y = vh * (.52 + .2 * Math.sin(sy * .0012 + 1.2)) - S / 2;
+    const rot = sy * .14 + 25 * Math.sin(sy * .003);
+    const flipX = 70 * Math.sin(sy * .0017), flipY = 90 * Math.sin(sy * .0013 + .8);
+    hist.unshift([x, y, rot, flipX, flipY]); if (hist.length > GHOSTS * LAG + 2) hist.pop();
+    stars.forEach((s, i) => {
+      const h = hist[Math.min(i * LAG, hist.length - 1)];
+      s.style.width = s.style.height = S + "px";
+      s.style.transform = "translate(" + h[0].toFixed(1) + "px," + h[1].toFixed(1) + "px) perspective(600px) rotateX(" + h[3].toFixed(1) + "deg) rotateY(" + h[4].toFixed(1) + "deg) rotate(" + h[2].toFixed(1) + "deg)";
+    });
+    const col = colorFor(vh * .55); if (col !== cur) { cur = col; wrap.style.setProperty("--star", col); }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
