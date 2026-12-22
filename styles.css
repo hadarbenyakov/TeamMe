@@ -1123,3 +1123,16 @@ body :not(.foot__word):not(.foot__word *):not(.nav__word):not(.nav__word *){text
 .work__cap{flex-direction:row;justify-content:space-between;align-items:center;gap:12px}
 .work__tags{justify-content:flex-end;flex-wrap:nowrap;flex:none}
 .work__what{background:rgba(255,255,255,.1);color:inherit;border:0;border-radius:999px;padding:6px 14px;opacity:1;white-space:nowrap}
+
+/* our team: three photo cards, a little tilted */
+.team{overflow:visible}
+.team__grid{list-style:none;margin:0 auto;padding:0 var(--pad,clamp(20px,3vw,48px));max-width:1200px;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.team__card{width:auto}
+.team__card:nth-child(1){transform:rotate(-2deg)}
+.team__card:nth-child(2){transform:rotate(2.5deg) translateY(clamp(24px,3vw,48px))}
+.team__card:nth-child(3){transform:rotate(-1.5deg) translateY(clamp(8px,1vw,16px))}
+.team__photo{aspect-ratio:4/5;border-radius:clamp(18px,2vw,28px)}
+.team__card figcaption{margin-top:6px;gap:4px}
+.team__name{font-size:clamp(17px,1.5vw,22px)}
+.team__role{font-size:clamp(13px,1.1vw,16px);opacity:.85}
+@media (max-width:700px){.team__grid{grid-template-columns:1fr;max-width:340px}.team__card:nth-child(n){transform:none}}
