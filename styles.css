@@ -1320,3 +1320,15 @@ body :not(.foot__word):not(.foot__word *):not(.nav__word):not(.nav__word *){text
 /* black project pages: the TEAMME logo and the client logo in the hero are white */
 .page-case .nav.is-top .nav__logo{color:var(--white)}
 .page-case .cs-logo{filter:brightness(0) invert(1)}
+
+/* team: each figure and each name opens that person's LinkedIn. the name lingers a moment so the mouse can reach it */
+.team__who{position:absolute;z-index:1;border-radius:18px}
+.team__who:focus-visible{outline:3px solid var(--white);outline-offset:-3px}
+.team__tag{z-index:2;padding:8px;pointer-events:auto;visibility:hidden;text-decoration:none;transition:opacity .3s ease .25s,visibility 0s .55s}
+.team__tag:hover{text-decoration:underline;text-underline-offset:.2em}
+.team__card:hover .team__tag,.team__card:focus-within .team__tag{opacity:1;visibility:visible;transition:opacity .35s ease .05s,visibility 0s}
+.team__card:focus-within .team__lines{opacity:1}
+.team__card:focus-within .team__lines path{stroke-dashoffset:0}
+
+/* "Selected projects": BN Hamburg Hand, bold, in all caps */
+.page-home .stories>.stories__intro{font-family:var(--ham);font-weight:700;text-transform:uppercase!important;letter-spacing:0;font-size:clamp(32px,5.4vw,92px);line-height:1}

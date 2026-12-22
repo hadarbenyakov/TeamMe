@@ -155,6 +155,21 @@ document.querySelectorAll(".card__video").forEach(v => {
   card.addEventListener("pointerenter", play); card.addEventListener("pointerleave", stop);
   card.addEventListener("focus", play); card.addEventListener("blur", stop);
 });
+/* the previews are fetched ahead of the hover, so they start at once: after the page has loaded, one by one, and right away for tiles that come near the screen */
+(() => {
+  if (reduce || !matchMedia("(hover:hover)").matches || navigator.connection?.saveData) return;
+  const list = [...document.querySelectorAll(".card__video")];
+  const warm = v => { if (v.preload !== "auto") { v.preload = "auto"; if (v.readyState < 2 && v.paused) v.load(); } };
+  const next = () => {
+    const v = list.find(x => x.preload !== "auto"); if (!v) return;
+    let went = false; const go = () => { if (!went) { went = true; next(); } };
+    v.addEventListener("canplaythrough", go, { once: true }); v.addEventListener("error", go, { once: true }); setTimeout(go, 4000);
+    warm(v);
+  };
+  const near = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { near.unobserve(e.target); warm(e.target); } }), { rootMargin: "100% 0px" });
+  const start = () => { list.forEach(v => near.observe(v)); next(); };
+  if (document.readyState === "complete") start(); else addEventListener("load", start, { once: true });
+})();
 
 /* video: starts inset with the gradient around it, opens to full screen as you scroll (eased) */
 (() => {

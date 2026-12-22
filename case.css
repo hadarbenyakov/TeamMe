@@ -172,3 +172,11 @@
 .results__list div{background:rgba(255,255,255,.1)}
 .films__note{color:var(--ink)}
 .results__list dd{color:var(--white)}
+
+/* a vertical film beside the text (Gong). on phones it sits under the text */
+.cs-tall{display:block;width:min(100%,360px);aspect-ratio:9/16;object-fit:cover;border-radius:clamp(16px,2vw,28px);background:#000;margin:clamp(36px,8vw,60px) auto 0}
+@media (min-width:900px){
+  .cs-hero__in--tall{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:clamp(40px,6vw,96px);align-content:center}
+  .cs-hero__in--tall>*{grid-column:1}
+  .cs-hero__in--tall .cs-tall{grid-column:2;grid-row:1/span 5;align-self:center;margin:0;width:auto;height:min(78vh,720px)}
+}
