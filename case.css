@@ -171,3 +171,4 @@
 .cs-acts__list a:hover,.cs-acts__list a:focus-visible{background:var(--white);color:var(--ink)}
 .results__list div{background:rgba(255,255,255,.1)}
 .films__note{color:var(--ink)}
+.results__list dd{color:var(--white)}
