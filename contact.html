@@ -14,7 +14,7 @@
 <link rel="preload" href="fonts/BNHamburgHand-Bold.otf" as="font" type="font/otf" crossorigin>
 <style>html.fonts-wait body{opacity:0}html body{transition:opacity .35s ease}</style>
 <script>(function(d){d.documentElement.classList.add("fonts-wait");var done=function(){d.documentElement.classList.remove("fonts-wait")};setTimeout(done,3500);if(!d.fonts||!d.fonts.load){done();return}Promise.all(['400 1em "DM Sans"','300 1em "BN Hamburg Hand"','400 1em "BN Hamburg Hand"','700 1em "BN Hamburg Hand"'].map(function(f){return d.fonts.load(f)})).then(done,done)})(document)</script>
-<link rel="stylesheet" href="styles.css?v=299">
+<link rel="stylesheet" href="styles.css?v=301">
 </head>
 <body class="page-contact page-home">
 <nav class="nav is-top" aria-label="Main">
@@ -30,21 +30,35 @@
   <section class="contact" id="contact" aria-labelledby="contact-title">
     <div class="contact__grid">
       <div class="contact__intro">
-        <h1 class="contact__title" id="contact-title"><span class="contact__pill">Let’s put your people in front of the world</span></h1>
+        <h1 class="contact__title" id="contact-title">Let’s put your people in front of the world</h1>
+        <p class="contact__sub">Tell us what’s coming up, and we’ll tell you how to bring it to life through your people.</p>
+        <ul class="contact__points">
+          <li><svg viewBox="62 0 173 168.5" aria-hidden="true"><path fill="currentColor" d="M142.01 0H154.921L167.347 47.849L212.533 27.7572L220.602 37.8434L190.908 77.4621L234.884 100.217L231.979 112.804L182.517 114.337L192.119 162.832L180.499 168.48L148.465 130.717L116.432 168.48L104.812 162.832L114.414 114.337L64.9517 112.804L62.0469 100.217L106.023 77.4621L76.329 37.8434L84.3979 27.7572L129.584 47.849L142.01 0Z"/></svg><span>Launch with a story, not a feature list.</span></li>
+          <li><svg viewBox="62 0 173 168.5" aria-hidden="true"><path fill="currentColor" d="M142.01 0H154.921L167.347 47.849L212.533 27.7572L220.602 37.8434L190.908 77.4621L234.884 100.217L231.979 112.804L182.517 114.337L192.119 162.832L180.499 168.48L148.465 130.717L116.432 168.48L104.812 162.832L114.414 114.337L64.9517 112.804L62.0469 100.217L106.023 77.4621L76.329 37.8434L84.3979 27.7572L129.584 47.849L142.01 0Z"/></svg><span>Turn your team into the face of the brand.</span></li>
+          <li><svg viewBox="62 0 173 168.5" aria-hidden="true"><path fill="currentColor" d="M142.01 0H154.921L167.347 47.849L212.533 27.7572L220.602 37.8434L190.908 77.4621L234.884 100.217L231.979 112.804L182.517 114.337L192.119 162.832L180.499 168.48L148.465 130.717L116.432 168.48L104.812 162.832L114.414 114.337L64.9517 112.804L62.0469 100.217L106.023 77.4621L76.329 37.8434L84.3979 27.7572L129.584 47.849L142.01 0Z"/></svg><span>Film, content and careers, all in one studio.</span></li>
+        </ul>
         <p class="direct" id="direct" hidden><span id="direct-mail"></span></p>
       </div>
       <form class="form" id="contact-form" novalidate>
-        <div class="form__row">
-          <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" placeholder=" " required></div>
-          <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" placeholder=" " required></div>
-          <div class="field"><label for="f-company">Company</label><input id="f-company" name="company" autocomplete="organization" placeholder=" "></div>
-        </div>
-        <div class="field field--box"><label for="f-what">What’s coming up?</label><textarea id="f-what" name="what" rows="6" required placeholder="A launch in March, a brand film, a careers page that needs real people…"></textarea></div>
+        <p class="form__intro">We’d love to hear from you. Fill in the form and we’ll get back to you as soon as possible.</p>
+        <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" placeholder="Your name" required></div>
+        <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" placeholder="Email" required></div>
+        <div class="field"><label for="f-company">Company</label><input id="f-company" name="company" autocomplete="organization" placeholder="Company"></div>
+        <div class="field field--box"><label for="f-what">What’s coming up?</label><textarea id="f-what" name="what" rows="5" required placeholder="What’s coming up?"></textarea></div>
         <div class="form__end">
           <button class="btn btn--line" type="submit">Send to TeamMe <svg viewBox="0 0 48 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M0 10h44M35 1l9 9-9 9"/></svg></button>
           <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
         </div>
       </form>
+    </div>
+  </section>
+
+  <section class="contact-quotes" aria-labelledby="cq-title">
+    <h2 class="contact-quotes__title" id="cq-title">Hear from those we worked with</h2>
+    <div class="contact-quotes__row">
+      <figure class="quote"><blockquote class="quote__text">“TeamMe was our partner through the whole journey out of stealth. They helped shape our story and brought it to life. If you haven’t seen a TeamMe shoot day, you haven’t seen what professionalism looks like.”</blockquote><figcaption class="quote__by"><img class="quote__face" src="clients/people/maya-act.jpg" alt="" width="52" height="52" loading="lazy"><span class="quote__who"><span class="quote__name">Maya Folman Avneri</span><span class="quote__role">CMO, Act Security</span></span></figcaption></figure>
+      <figure class="quote"><blockquote class="quote__text">“A great pleasure to work with Team Me. Professionals and soulful players, who turned our launch into a 100-second film we’re proud of. The result speaks for itself!”</blockquote><figcaption class="quote__by"><img class="quote__face" src="clients/people/sivan-rival.jpg" alt="" width="52" height="52" loading="lazy"><span class="quote__who"><span class="quote__name">Sivan Oberman</span><span class="quote__role">Head of GTM, Rival Security</span></span></figcaption></figure>
+      <figure class="quote"><blockquote class="quote__text">“A plug-and-play career page with unique content that reflects DIG’s cultural DNA, with zero development. It helped us move fast and hire the talent we needed.”</blockquote><figcaption class="quote__by"><img class="quote__face" src="clients/people/chen-dig.jpg" alt="" width="52" height="52" loading="lazy"><span class="quote__who"><span class="quote__name">Chen Guter</span><span class="quote__role">CMO, DIG</span></span></figcaption></figure>
     </div>
   </section>
 
