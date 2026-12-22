@@ -15,7 +15,7 @@
 <style>html.fonts-wait body{opacity:0}html body{transition:opacity .35s ease}</style>
 <script>(function(d){d.documentElement.classList.add("fonts-wait");var done=function(){d.documentElement.classList.remove("fonts-wait")};setTimeout(done,3500);if(!d.fonts||!d.fonts.load){done();return}Promise.all(['400 1em "DM Sans"','300 1em "BN Hamburg Hand"','400 1em "BN Hamburg Hand"','700 1em "BN Hamburg Hand"'].map(function(f){return d.fonts.load(f)})).then(done,done)})(document)</script>
 <link rel="stylesheet" href="styles.css?v=296">
-<link rel="stylesheet" href="case.css?v=14">
+<link rel="stylesheet" href="case.css?v=15">
 </head>
 <body class="page-case">
 <a class="skip" href="#main">Skip to content</a>
@@ -38,6 +38,10 @@
     </div>
   </section>
 
+  <section class="cs-media" aria-label="Tenable">
+    <video src="media/stories/tenable-preview.mp4" poster="media/stories/tenable-poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+  </section>
+
   <section class="more" id="more" aria-labelledby="more-title">
     <h2 class="more__title" id="more-title">More projects</h2>
     <div class="more__stage" id="more-stage">
@@ -45,8 +49,10 @@
       <ul class="more__track" id="more-track">
         <li class="more__item" data-i="0"><a href="act.html"><span class="more__img"><img src="media/stories/act-poster.jpg" alt=""></span><span class="more__name">ACT Security</span></a></li>
         <li class="more__item" data-i="1"><a href="bay.html"><span class="more__img"><img src="media/stories/bay-poster.jpg" alt=""></span><span class="more__name">Bay</span></a></li>
-        <li class="more__item" data-i="2"><a href="rival.html"><span class="more__img more__img--blank"><b>Rival</b></span><span class="more__name">Rival</span></a></li>
-        <li class="more__item" data-i="3"><a href="monday.html"><span class="more__img"><img src="media/stories/monday-poster.jpg" alt=""></span><span class="more__name">monday.com</span></a></li>
+        <li class="more__item" data-i="2"><a href="rival.html"><span class="more__img"><img src="media/stories/rival-poster.jpg" alt=""></span><span class="more__name">Rival</span></a></li>
+        <li class="more__item" data-i="3"><a href="gong.html"><span class="more__img"><img src="media/stories/gong-poster.jpg" alt=""></span><span class="more__name">Gong</span></a></li>
+        <li class="more__item" data-i="4"><a href="payoneer.html"><span class="more__img"><img src="media/stories/payoneer-poster.jpg" alt=""></span><span class="more__name">Payoneer</span></a></li>
+        <li class="more__item" data-i="5"><a href="monday.html"><span class="more__img"><img src="media/stories/monday-poster.jpg" alt=""></span><span class="more__name">monday.com</span></a></li>
       </ul>
       <button class="more__arrow more__arrow--next" type="button" id="more-next" aria-label="Next project"><svg viewBox="0 0 86 62" aria-hidden="true"><path d="M1 31h83M56 2l28 29-28 29" fill="none" stroke="currentColor" stroke-width="5"/></svg></button>
     </div>

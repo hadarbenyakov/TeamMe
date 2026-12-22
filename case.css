@@ -153,3 +153,6 @@
 }
 @media (max-width:560px){.films--four .film__quote{display:none}.films--four .film__role{font-size:11px;letter-spacing:.04em}}
 .film--main:hover .film__cap,.film--main:focus-visible .film__cap,.film--main:hover::after,.film--main:focus-visible::after{opacity:1}
+
+.cs-media{padding:0 var(--cs-pad) clamp(70px,9vw,130px);background:var(--white)}
+.cs-media video{display:block;width:100%;max-width:var(--cs-wrap);margin:0 auto;aspect-ratio:16/9;object-fit:cover;border-radius:clamp(16px,2vw,28px);background:#000}
