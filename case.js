@@ -18,7 +18,7 @@ dlg.addEventListener("click", e => { if (e.target === dlg) close(); });
 document.getElementById("player-close").addEventListener("click", close);
 }
 
-if (reduce) document.querySelectorAll(".bts video").forEach(v => { v.removeAttribute("autoplay"); v.pause(); });
+if (reduce) document.querySelectorAll(".bts video, .film--main video").forEach(v => { v.removeAttribute("autoplay"); v.pause(); });
 
 /* more projects carousel: arrows, click on a side card, or swipe/keys */
 {

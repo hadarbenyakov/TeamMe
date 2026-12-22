@@ -129,3 +129,27 @@
 .cs-did{max-width:44em;margin-top:clamp(36px,4vw,60px);padding-top:clamp(24px,2.6vw,36px);border-top:1.5px solid currentColor}
 .cs-did .cs-label{margin:0 0 14px}
 .cs-did p{margin:0;font-size:clamp(17px,1.4vw,21px);line-height:1.55}
+
+/* monday.com: the main film sits in the hero with its muted preview running; the people films go four in a row; the reel stands beside its stills */
+.cs-logo--monday{height:clamp(24px,2.6vw,36px)}
+.film--main{margin-top:clamp(36px,4.4vw,68px);scroll-margin-top:110px}
+.film--main video{opacity:1}
+.film--main .film__name{font-size:clamp(24px,3vw,46px)}
+.cs-acts__list--films .cs-num{font-size:clamp(56px,6.4vw,100px)}
+.films--four{grid-template-columns:repeat(4,1fr)}
+.films--four .film--tall{aspect-ratio:4/5}
+.films__note{display:flex;flex-direction:column;justify-content:space-between;gap:20px;aspect-ratio:4/5;padding:clamp(18px,1.8vw,28px);border-radius:18px;background:var(--lilac)}
+.films__note p{margin:0;font-family:var(--ham);font-weight:700;font-size:clamp(22px,2.2vw,34px);line-height:1.08}
+.reel{display:grid;grid-template-columns:5fr 8fr;gap:clamp(14px,1.8vw,24px);align-items:stretch}
+.film--reel{aspect-ratio:9/16}
+.reel__stills{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:clamp(8px,1vw,14px);margin:0;padding:0;min-height:0}
+.reel__stills li{position:relative;overflow:hidden;border-radius:14px;min-height:0}
+.reel__stills img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media (max-width:1000px){.films--four{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:700px){
+  .reel{grid-template-columns:1fr}
+  .reel__stills{grid-template-columns:repeat(2,1fr);grid-template-rows:none}
+  .reel__stills li{aspect-ratio:3/4}
+}
+@media (max-width:560px){.films--four .film__quote{display:none}.films--four .film__role{font-size:11px;letter-spacing:.04em}}
+.film--main:hover .film__cap,.film--main:focus-visible .film__cap,.film--main:hover::after,.film--main:focus-visible::after{opacity:1}
