@@ -1073,3 +1073,9 @@ html.quiz-open{overflow:hidden}
 .page-home .stories{padding-bottom:clamp(30px,3vw,48px)}
 .page-home .endfade .quotes{margin-top:clamp(20px,2vw,32px)}
 .team{padding-top:clamp(120px,13vw,200px)}
+
+/* ending: much more air between team, closing card and footer; email white */
+.team{padding-bottom:clamp(40px,5vw,80px)}
+.page-home .closing{padding-top:clamp(120px,14vw,220px);padding-bottom:clamp(120px,14vw,220px)}
+.page-home .endfade .foot{padding-top:clamp(40px,5vw,80px)}
+.page-home .foot__mail,.page-home .foot__col--end a{color:var(--white)}
