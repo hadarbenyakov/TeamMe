@@ -1030,3 +1030,17 @@ html.quiz-open{overflow:hidden}
 .page-home .quote__role{opacity:.92}
 .endfade{display:flow-root}
 .page-home .endfade .quotes{background:rgba(255,255,255,.1)}
+
+/* quotes: no arrows. the quotes change by themselves every 10s. the current bar is the long one and fills up; the others are half as long and empty */
+.quotes__nav{display:none}
+.quotes__wrap{display:block}
+.quotes__bars{align-items:center}
+.quotes__bar{width:clamp(13px,2vw,28px);transition:width .5s cubic-bezier(.22,.7,.2,1)}
+.quotes__bar.is-on{width:clamp(26px,4vw,56px)}
+.quotes__bar::before{opacity:.3}
+.quotes__bar.is-on::before{opacity:.3}
+.quotes__bar i{position:absolute;left:0;top:50%;height:3px;margin-top:-1.5px;width:0;border-radius:2px;background:currentColor}
+.quotes__bar.is-on i{animation:quotefill 10s linear forwards}
+.quotes:hover .quotes__bar.is-on i{animation-play-state:paused}
+@keyframes quotefill{to{width:100%}}
+@media (prefers-reduced-motion:reduce){.quotes__bar.is-on i{animation:none;width:100%}}
