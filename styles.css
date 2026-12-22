@@ -1204,3 +1204,12 @@ body :not(.foot__word):not(.foot__word *):not(.nav__word):not(.nav__word *){text
 .team__card:hover{z-index:3}
 .team__label{text-shadow:0 1px 10px rgba(0,0,0,.35)}
 .tailfade{background:linear-gradient(180deg,var(--lilac) 0,var(--red) 100%)}
+
+/* try: black instead of white behind the projects and the quotes, text flipped to white */
+.page-home .stories{background:var(--ink);color:var(--white)}
+.page-home .stories__intro{color:var(--white)}
+.page-home .endfade{background:var(--ink)}
+.page-home .endfade .quotes{background:rgba(255,255,255,.1);--qc:var(--white);color:var(--white)}
+.page-home .endfade .quotes__title{color:var(--white)}
+.page-home .endfade .quote__name,.page-home .endfade .quote__role,.page-home .endfade .quote__text,.page-home .endfade .quote__by,.page-home .endfade .quote__by *{color:var(--white)!important}
+.tailfade{background:linear-gradient(180deg,var(--lilac) 0,var(--red) 100%)}
