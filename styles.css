@@ -985,3 +985,7 @@ html.quiz-open{overflow:hidden}
 .nav__cta{transition:color .7s ease,border-color .7s ease,background .3s}
 .nav__cta:hover,.nav__cta:focus-visible{transition:color .3s,border-color .3s,background .3s}
 @media (prefers-reduced-motion:reduce){.nav,.nav__logo svg,.nav__cta,.nav__rest{transition:none}}
+
+/* home: the opening gradient runs violet to pink, and the about text stays on that pink */
+.page-home .hero{background:linear-gradient(180deg,var(--violet),var(--lilac))}
+.page-home .state{background:var(--lilac)}
