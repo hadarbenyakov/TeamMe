@@ -961,3 +961,6 @@ html.quiz-open{overflow:hidden}
 .quotes__bar{width:clamp(26px,4vw,56px);height:14px;padding:0;background:none;position:relative}
 .quotes__bar::before{content:"";position:absolute;left:0;right:0;top:50%;height:3px;margin-top:-1.5px;border-radius:2px;background:currentColor;opacity:.35;transition:opacity .3s}
 .quotes__bar.is-on::before{opacity:1}
+
+/* pixels removed */
+.stories__px,.hero__px{display:none!important}
