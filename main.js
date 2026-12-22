@@ -299,11 +299,9 @@ if (document.body.classList.contains("page-home") && !matchMedia("(prefers-reduc
     k += (Math.min(1, Math.abs(v) / 14) - k) * .06;                                // trail strength: 0 at rest, grows while moving
     const S = size();
     stars.forEach((el, i) => {
-      const s = sy - dir * i * STEP * k, [n, f] = phase(s), hop = Math.sin(Math.PI * f);
-      const x = posX(s) - S / 2, y = (s + posY(s)) - sy - S / 2 - 70 * hop;
-      const rot = 360 * n + 360 * ease(f) - 14, sc = 1 + .22 * hop;
+      const d = i * STEP * k, x = innerWidth * .78 - S / 2 - dir * d * .4, y = innerHeight * .55 - S / 2 - dir * d;   // stuck on screen; the trail streams out behind it
       el.style.width = S + "px"; el.style.height = (S * .97) + "px";
-      el.style.transform = "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px) rotate(" + rot.toFixed(1) + "deg) scale(" + sc.toFixed(3) + ")";
+      el.style.transform = "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px) rotate(-14deg)";
       el.style.opacity = i === 0 ? 1 : Math.max(0, .95 * (1 - i / N) * Math.min(1, k * 2.2)).toFixed(3);
     });
     const c = colorsFor(innerHeight * .55);
