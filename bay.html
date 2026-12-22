@@ -14,8 +14,8 @@
 <link rel="preload" href="fonts/BNHamburgHand-Bold.otf" as="font" type="font/otf" crossorigin>
 <style>html.fonts-wait body{opacity:0}html body{transition:opacity .35s ease}</style>
 <script>(function(d){d.documentElement.classList.add("fonts-wait");var done=function(){d.documentElement.classList.remove("fonts-wait")};setTimeout(done,3500);if(!d.fonts||!d.fonts.load){done();return}Promise.all(['400 1em "DM Sans"','300 1em "BN Hamburg Hand"','400 1em "BN Hamburg Hand"','700 1em "BN Hamburg Hand"'].map(function(f){return d.fonts.load(f)})).then(done,done)})(document)</script>
-<link rel="stylesheet" href="styles.css?v=296">
-<link rel="stylesheet" href="case.css?v=17">
+<link rel="stylesheet" href="styles.css?v=297">
+<link rel="stylesheet" href="case.css?v=18">
 </head>
 <body class="page-case">
 <a class="skip" href="#main">Skip to content</a>
@@ -59,8 +59,9 @@
     </div>
   </section>
 
-  <section class="cta" aria-label="Start a project">
-    <a class="cta__card cta__card--pill" href="contact.html"><span class="cta__title">Let’s put your people in front of the world</span></a>
+  <div class="tailfade">
+  <section class="closing" id="contact" aria-label="Start a project">
+    <a class="closing__card" href="contact.html"><span class="closing__title">Let’s put your people<br>in front of the world.</span><span class="closing__go">Start a project</span></a>
   </section>
 
   <footer class="foot">
@@ -80,6 +81,7 @@
     </div>
     <p class="foot__word" role="img" aria-label="TeamMe"><span class="foot__mark" aria-hidden="true"><span class="foot__t">T<svg class="foot__star" viewBox="62 0 173 168.5"><path fill="currentColor" d="M142.01 0H154.921L167.347 47.849L212.533 27.7572L220.602 37.8434L190.908 77.4621L234.884 100.217L231.979 112.804L182.517 114.337L192.119 162.832L180.499 168.48L148.465 130.717L116.432 168.48L104.812 162.832L114.414 114.337L64.9517 112.804L62.0469 100.217L106.023 77.4621L76.329 37.8434L84.3979 27.7572L129.584 47.849L142.01 0Z"/></svg></span><span class="nav__rest">EAMME</span></span></p>
   </footer>
+  </div>
 </main>
 
 <script src="case.js?v=8"></script>

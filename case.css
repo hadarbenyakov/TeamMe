@@ -164,3 +164,10 @@
 .more__arrow--prev:hover,.more__arrow--next:hover{color:var(--lilac)}
 .more__name{color:var(--white)}
 .more__title{color:var(--white)}
+
+/* black project pages */
+.cs-hero,.cs-media{background:var(--ink)}
+.cs-acts__list a{background:rgba(255,255,255,.1);color:var(--white)}
+.cs-acts__list a:hover,.cs-acts__list a:focus-visible{background:var(--white);color:var(--ink)}
+.results__list div{background:rgba(255,255,255,.1)}
+.films__note{color:var(--ink)}

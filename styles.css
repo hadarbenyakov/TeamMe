@@ -1237,3 +1237,13 @@ body :not(.foot__word):not(.foot__word *):not(.nav__word):not(.nav__word *){text
 .team__card:hover .team__lines path{stroke-dashoffset:0}
 @media (max-width:700px){.team__lines,.team__tag{display:none}}
 @media (prefers-reduced-motion:reduce){.team__lines,.team__lines path,.team__tag{transition:none}}
+
+/* project pages: black, and the same closing card as the home page */
+.page-case{background:var(--ink);color:var(--white)}
+.page-case .nav.is-top{color:var(--white)}
+.page-case .nav.is-top .nav__logo svg{fill:#fff}
+.page-case .nav.is-top .nav__cta{color:var(--white)}
+.page-case .nav:not(.is-top) .nav__cta{color:var(--ink)}
+.page-case .closing{padding:clamp(80px,9vw,140px) var(--pad)}
+.page-case .foot{background:none}
+.page-case .foot__word{--bg:var(--red)}
