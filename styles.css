@@ -1174,3 +1174,16 @@ body :not(.foot__word):not(.foot__word *):not(.nav__word):not(.nav__word *){text
 /* hovering one team card fades the other two to 70% (only while a card itself is hovered) */
 .team__card{transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .4s ease}
 .team__grid:has(.team__card:hover) .team__card:not(:hover){opacity:.7}
+
+/* home backgrounds: gradient on hero + about, white projects, quotes on white, gradient again from the team to the footer */
+.page-home .fade{background:linear-gradient(180deg,var(--violet) 0,var(--lilac) 100%)}
+.page-home .hero,.page-home .state{background:none}
+@media (min-width:761px){.page-home .state{margin-bottom:0}}
+.page-home .stories{background:var(--white);color:var(--ink)}
+.page-home .stories__intro{color:var(--ink)}
+.page-home .stories .work__what{background:rgba(0,0,0,.1);color:var(--ink)}
+.endfade{background:none}
+.page-home .endfade .quotes{background:rgba(0,0,0,.1);--qc:var(--ink);color:var(--ink)}
+.page-home .endfade .quotes__title{color:var(--ink)}
+.tailfade{background:linear-gradient(180deg,var(--lilac) 0,var(--red) 100%)}
+.page-home .endfade .quote__name,.page-home .endfade .quote__role,.page-home .endfade .quote__text{color:var(--ink)}
