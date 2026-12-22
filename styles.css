@@ -1227,7 +1227,13 @@ body :not(.foot__word):not(.foot__word *):not(.nav__word):not(.nav__word *){text
 /* phones: the full wordmark and the three links stay on one line */
 @media (max-width:480px){.nav .nav__links,.page-home .nav .nav__links,.nav.is-top .nav__links{gap:12px;align-items:center;flex-wrap:nowrap}.nav .nav__links a,.nav.is-top .nav__links a{font-size:14px;line-height:1.2;white-space:nowrap}.nav .nav__links .nav__cta,.nav.is-top .nav__links .nav__cta{padding:8px 12px}.nav__word{font-size:20px}}
 
-/* team: a note that points down from above, for someone at the edge of the page. --x is the person, --t the top of the head */
-.team__note--up{left:var(--x);top:auto;bottom:calc(100% - var(--t));flex-direction:column;align-items:center;gap:4px;translate:-50% 0}
-.team__note--up .team__label{margin:0;text-align:center}
-.team__note--up .team__arrow{width:clamp(30px,3vw,42px);transform:none}
+
+/* team: names and hand-drawn arrows, placed by hand per photo. they show while the photo is hovered */
+.team__lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;fill:none;stroke:var(--white);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;opacity:0;transition:opacity .25s ease;filter:drop-shadow(0 1px 5px rgba(0,0,0,.3))}
+.team__lines path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .6s ease .1s}
+.team__lines .team__tip{transition:stroke-dashoffset .25s ease .6s}
+.team__tag{position:absolute;translate:-50% -50%;font-family:var(--ham);font-weight:700;font-size:clamp(15px,1.35vw,20px);line-height:1.1;color:var(--white);white-space:nowrap;text-shadow:0 1px 10px rgba(0,0,0,.45);pointer-events:none;opacity:0;transition:opacity .35s ease .05s}
+.team__card:hover .team__lines,.team__card:hover .team__tag{opacity:1}
+.team__card:hover .team__lines path{stroke-dashoffset:0}
+@media (max-width:700px){.team__lines,.team__tag{display:none}}
+@media (prefers-reduced-motion:reduce){.team__lines,.team__lines path,.team__tag{transition:none}}

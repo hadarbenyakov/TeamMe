@@ -14,7 +14,7 @@
 <link rel="preload" href="fonts/BNHamburgHand-Bold.otf" as="font" type="font/otf" crossorigin>
 <style>html.fonts-wait body{opacity:0}html body{transition:opacity .35s ease}</style>
 <script>(function(d){d.documentElement.classList.add("fonts-wait");var done=function(){d.documentElement.classList.remove("fonts-wait")};setTimeout(done,3500);if(!d.fonts||!d.fonts.load){done();return}Promise.all(['400 1em "DM Sans"','300 1em "BN Hamburg Hand"','400 1em "BN Hamburg Hand"','700 1em "BN Hamburg Hand"'].map(function(f){return d.fonts.load(f)})).then(done,done)})(document)</script>
-<link rel="stylesheet" href="styles.css?v=295">
+<link rel="stylesheet" href="styles.css?v=296">
 </head>
 <body class="page-home">
 <a class="skip" href="#main">Skip to content</a>
@@ -99,13 +99,14 @@
 
   <!-- 08 Footer -->
   <div class="tailfade">
+  <!-- arrows: each photo is 400 x 500 units, the paths and the name positions were placed by hand -->
   <!-- 05 Our team: a row of photos that drifts sideways. replace each .team__photo comment with its <img>, and the name and role -->
   <section class="team" id="team" aria-labelledby="team-title">
     <h2 class="team__title" id="team-title">Our TeamMe team</h2>
     <ul class="team__grid">
-      <li class="team__card"><figure><div class="team__frame"><div class="team__photo"><img src="media/team/01.jpg" alt="Ella Dagan and a colleague on a stairwell" loading="lazy"></div><span class="team__note team__note--r" style="--t:22%"><svg class="team__arrow" viewBox="0 0 90 40" aria-hidden="true"><path d="M3 8 C 30 2, 58 10, 80 30"/><path d="M66 31 L 81 31 L 78 17"/></svg><span class="team__label"><b>Ella Dagan</b></span></span></div></figure></li>
-      <li class="team__card"><figure><div class="team__frame"><div class="team__photo"><img src="media/team/02.jpg" alt="Eshed Arieli and Maayan Blech on a sofa" loading="lazy"></div><span class="team__note team__note--l" style="--t:34%"><svg class="team__arrow" viewBox="0 0 90 40" aria-hidden="true"><path d="M3 8 C 30 2, 58 10, 80 30"/><path d="M66 31 L 81 31 L 78 17"/></svg><span class="team__label"><b>Eshed Arieli</b></span></span><span class="team__note team__note--r" style="--t:52%"><svg class="team__arrow" viewBox="0 0 90 40" aria-hidden="true"><path d="M3 8 C 30 2, 58 10, 80 30"/><path d="M66 31 L 81 31 L 78 17"/></svg><span class="team__label"><b>Maayan Blech</b></span></span></div></figure></li>
-      <li class="team__card"><figure><div class="team__frame"><div class="team__photo"><img src="media/team/03.jpg" alt="Judith Charbit, Yotam Tzuker and a colleague in a selfie" loading="lazy"></div><span class="team__note team__note--l" style="--t:40%"><svg class="team__arrow" viewBox="0 0 90 40" aria-hidden="true"><path d="M3 8 C 30 2, 58 10, 80 30"/><path d="M66 31 L 81 31 L 78 17"/></svg><span class="team__label"><b>Judith Charbit</b></span></span><span class="team__note team__note--up" style="--x:82%;--t:11%"><span class="team__label"><b>Yotam Tzuker</b></span><svg class="team__arrow" viewBox="0 0 40 70" aria-hidden="true"><path d="M8 3 C 2 24, 12 44, 26 60"/><path d="M27 45 L 27 61 L 11 58"/></svg></span></div></figure></li>
+      <li class="team__card"><figure><div class="team__frame"><div class="team__photo"><img src="media/team/01.jpg" alt="Ella Dagan and a colleague on a stairwell" loading="lazy"></div><svg class="team__lines" viewBox="0 0 400 500" aria-hidden="true"><path pathLength="1" d="M413.3 14 Q 297.1 -47.8, 263.9 55.6"/><path class="team__tip" pathLength="1" d="M276.5 45.8 L 263.9 55.6 L 259.3 41.3"/></svg><span class="team__tag" style="left:110.4%;top:5%">Ella Dagan</span></div></figure></li>
+      <li class="team__card"><figure><div class="team__frame"><div class="team__photo"><img src="media/team/02.jpg" alt="Eshed Arieli and Maayan Blech on a sofa" loading="lazy"></div><svg class="team__lines" viewBox="0 0 400 500" aria-hidden="true"><path pathLength="1" d="M13.4 171 Q 81.8 164.2, 158.3 187.4"/><path class="team__tip" pathLength="1" d="M148.3 174.9 L 158.3 187.4 L 144.1 192.2"/><path pathLength="1" d="M403.8 283.9 Q 377 149.9, 280.5 210.9"/><path class="team__tip" pathLength="1" d="M296.5 211.5 L 280.5 210.9 L 286.2 197"/></svg><span class="team__tag" style="left:-11.93%;top:35.42%">Eshed Arieli</span><span class="team__tag" style="left:101.7%;top:59.78%">Maayan Blech</span></div></figure></li>
+      <li class="team__card"><figure><div class="team__frame"><div class="team__photo"><img src="media/team/03.jpg" alt="Judith Charbit, Yotam Tzuker and a colleague in a selfie" loading="lazy"></div><svg class="team__lines" viewBox="0 0 400 500" aria-hidden="true"><path pathLength="1" d="M-90 129.3 Q -26.2 23.4, 78.2 115.8"/><path class="team__tip" pathLength="1" d="M74.3 100.3 L 78.2 115.8 L 63.3 114.2"/><path pathLength="1" d="M318 -59.5 Q 288.5 -19.7, 304.8 54.1"/><path class="team__tip" pathLength="1" d="M310.8 39.3 L 304.8 54.1 L 293.7 44.1"/></svg><span class="team__tag" style="left:-25%;top:28.86%">Judith Charbit</span><span class="team__tag" style="left:82.28%;top:-14.9%">Yotam Tzuker</span></div></figure></li>
     </ul>
   </section>
 
