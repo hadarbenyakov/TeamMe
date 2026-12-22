@@ -1301,3 +1301,13 @@ body :not(.foot__word):not(.foot__word *):not(.nav__word):not(.nav__word *){text
 @media (max-width:900px){.page-contact .contact__grid{grid-template-columns:1fr}.contact-quotes__row{grid-template-columns:1fr}}
 .contact-quotes .quote{opacity:1;visibility:visible;grid-area:auto;align-items:flex-start;text-align:left;justify-content:space-between}
 .contact-quotes .quote__text{text-align:left}
+/* contact form card: translucent white fill like the chips, white text */
+.page-contact .form{background:rgba(255,255,255,.16);color:var(--white)}
+.page-contact .form .field input,.page-contact .form .field textarea{color:var(--white);border-bottom-color:var(--white)}
+.page-contact .form .field input::placeholder,.page-contact .form .field textarea::placeholder{color:rgba(255,255,255,.8)}
+.page-contact .form .field input:focus,.page-contact .form .field textarea:focus{border-bottom-color:var(--ink)}
+.page-contact .form .btn{background:var(--white);color:var(--ink);border-color:var(--white)}
+.page-contact .form .btn:hover{background:var(--ink);color:var(--white);border-color:var(--ink)}
+.page-contact .form__status{color:var(--white)}
+.page-contact .contact{background:linear-gradient(180deg,#D98BF0 0,#E27C9A 45%,var(--red) 100%)!important}
+.page-contact .form{background:rgba(255,255,255,.2)}
