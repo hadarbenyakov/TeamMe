@@ -1068,3 +1068,8 @@ html.quiz-open{overflow:hidden}
 .team__role{font-size:clamp(12px,.95vw,14px);opacity:.9}
 @keyframes teamdrift{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.team__view{overflow-x:auto}.team__track{animation:none}}
+
+/* spacing: tighter between projects and quotes, roomier between quotes and team */
+.page-home .stories{padding-bottom:clamp(30px,3vw,48px)}
+.page-home .endfade .quotes{margin-top:clamp(20px,2vw,32px)}
+.team{padding-top:clamp(120px,13vw,200px)}
