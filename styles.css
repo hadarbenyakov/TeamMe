@@ -1216,3 +1216,9 @@ body :not(.foot__word):not(.foot__word *):not(.nav__word):not(.nav__word *){text
 .page-home .stories .work__cap,.page-home .stories .work__name,.page-home .stories .work__card{color:var(--white)}
 .page-home .stories .work__what{color:var(--ink)}
 .page-home .stories .work__what{background:rgba(255,255,255,.1);color:var(--white)}
+
+/* closing card: taller, text top-left, button bottom-right */
+.closing__card{align-items:stretch;min-height:clamp(260px,25vw,400px);padding:clamp(28px,3.2vw,48px)}
+.closing__title{align-self:flex-start;font-size:clamp(28px,3.6vw,56px)}
+.closing__go{align-self:flex-end}
+@media (max-width:700px){.closing__card{min-height:260px}.closing__go{align-self:flex-end}}
