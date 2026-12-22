@@ -6,10 +6,11 @@
 @font-face{font-family:"BN Hamburg Hand";src:url(fonts/BNHamburgHand-Bold.otf) format("opentype");font-weight:700;font-display:block}
 @font-face{font-family:"BN Hamburg Hand";src:url(fonts/BNHamburgHand-Black.otf) format("opentype");font-weight:900;font-display:block}
 
+@font-face{font-family:"DM Sans";src:url(fonts/DMSans-latin.woff2) format("woff2");font-weight:400 500;font-display:block}
 :root{
   --ink:#000; --white:#fff; --black:#000;
   --violet:#5E41F6; --lilac:#F1B1FF; --red:#E84C4C;
-  --mag:"BN Magnique","Helvetica Neue",Arial,sans-serif;
+  --mag:"DM Sans","Helvetica Neue",Arial,sans-serif;
   --ham:"BN Hamburg Hand","BN Magnique",cursive;
   --pad:clamp(20px,5vw,72px);
   --wrap:1296px;
@@ -1088,3 +1089,6 @@ html.quiz-open{overflow:hidden}
 
 /* section titles: heavier and in normal case */
 .page-home .quotes__title,.team__title{font-family:var(--ham);font-weight:700;text-transform:none;letter-spacing:0}
+
+/* running text is DM Sans everywhere (quotes included) */
+.page-home .quote__text{font-family:var(--mag);font-weight:400;line-height:1.4;font-size:clamp(20px,2.2vw,32px)}
