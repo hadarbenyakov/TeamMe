@@ -1187,3 +1187,9 @@ body :not(.foot__word):not(.foot__word *):not(.nav__word):not(.nav__word *){text
 .page-home .endfade .quotes__title{color:var(--ink)}
 .tailfade{background:linear-gradient(180deg,var(--lilac) 0,var(--red) 100%)}
 .page-home .endfade .quote__name,.page-home .endfade .quote__role,.page-home .endfade .quote__text{color:var(--ink)}
+
+/* quotes: lighter grey card, black text, more air below; everything from the team down is red */
+.page-home .endfade .quotes{background:rgba(0,0,0,.05);margin-bottom:clamp(90px,10vw,160px)}
+.page-home .endfade .quote__name,.page-home .endfade .quote__role,.page-home .endfade .quote__text,.page-home .endfade .quote__who *{color:var(--ink)!important}
+.tailfade{background:var(--red)}
+.page-home .endfade .quote__by,.page-home .endfade .quote__by *{color:var(--ink)!important}
