@@ -267,38 +267,44 @@ document.querySelectorAll(".card__video").forEach(v => {
   }
 }
 
-/* roller-coaster star: the TeamMe logo star, always facing front. its path is a pure function of the scroll position,
-   so the trail it leaves is fixed along the page and the colour changes with the section */
+/* the star: the TeamMe logo star, always facing front, sitting in the background.
+   at rest it is a plain vector star; while you scroll it does somersaults and grows a trail that follows it.
+   its path is a pure function of the scroll position, so the trail lies along the page */
 if (document.body.classList.contains("page-home") && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  const NS = "http://www.w3.org/2000/svg", N = 30, STEP = 26;
+  const NS = "http://www.w3.org/2000/svg", N = 34, STEP = 24;
   const D = "M142.01 0H154.921L167.347 47.849L212.533 27.7572L220.602 37.8434L190.908 77.4621L234.884 100.217L231.979 112.804L182.517 114.337L192.119 162.832L180.499 168.48L148.465 130.717L116.432 168.48L104.812 162.832L114.414 114.337L64.9517 112.804L62.0469 100.217L106.023 77.4621L76.329 37.8434L84.3979 27.7572L129.584 47.849L142.01 0Z";
   const wrap = document.createElement("div"); wrap.className = "star-follow"; wrap.setAttribute("aria-hidden", "true");
   const stars = [];
   for (let i = N; i >= 0; i--) {                       // tail first, head last (on top)
     const s = document.createElementNS(NS, "svg"); s.setAttribute("viewBox", "56 -6 185 180"); s.classList.add("star-follow__s");
     const p = document.createElementNS(NS, "path"); p.setAttribute("d", D); s.appendChild(p);
-    const t = i / N;
-    s.style.opacity = i === 0 ? 1 : (.95 * (1 - t)).toFixed(3);
-    s.style.fill = s.style.stroke = i === 0 ? "var(--star)" : "color-mix(in srgb, var(--star) " + Math.round((1 - t) * 100) + "%, var(--trail))";
+    s.style.fill = s.style.stroke = i === 0 ? "var(--star)" : "color-mix(in srgb, var(--star) " + Math.round((1 - i / N) * 100) + "%, var(--trail))";
     wrap.appendChild(s); stars[i] = s;
   }
   document.body.appendChild(wrap);
   const SECTIONS = [[".hero", "#E84C4C", "#F1B1FF"], [".state", "#E84C4C", "#ffffff"], [".stories", "#F1B1FF", "#5E41F6"], [".quotes", "#8f78ff", "#F1B1FF"], [".team", "#ffffff", "#F1B1FF"], [".closing", "#F1B1FF", "#E84C4C"], [".foot", "#F1B1FF", "#ffffff"]]
     .map(([sel, a, b]) => [document.querySelector(sel), a, b]).filter(([el]) => el);
-  let sy = scrollY, dir = 1, cur = "";
-  const size = () => Math.max(60, Math.min(104, innerWidth * .075));
-  const posX = s => (.5 + .4 * Math.sin(s * .0019)) * innerWidth;
-  const posY = s => (.52 + .2 * Math.sin(s * .0012 + 1.2)) * innerHeight;
-  const tilt = s => -14 + 9 * Math.sin(s * .0026);
+  let sy = scrollY, dir = 1, k = 0, cur = "";
+  const size = () => Math.max(64, Math.min(116, innerWidth * .08));
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;     // in-out cubic
+  const SAL = 1000;                                                                // one somersault every 1000px of scroll
+  const phase = s => { const u = s / SAL, f = u - Math.floor(u); return [Math.floor(u), f]; };
+  const posX = s => (.5 + .38 * Math.sin(s * .0017)) * innerWidth;
+  const posY = s => (.5 + .18 * Math.sin(s * .0011 + 1.2)) * innerHeight;
   function colorsFor(y) { let c = SECTIONS[0]; for (const e of SECTIONS) if (e[0].getBoundingClientRect().top <= y) c = e; return c; }
   function frame() {
-    const prev = sy; sy += (scrollY - sy) * .07;
-    if (Math.abs(sy - prev) > .05) dir = sy > prev ? 1 : -1;
+    const prev = sy; sy += (scrollY - sy) * .075;
+    const v = sy - prev;
+    if (Math.abs(v) > .05) dir = v > 0 ? 1 : -1;
+    k += (Math.min(1, Math.abs(v) / 14) - k) * .06;                                // trail strength: 0 at rest, grows while moving
     const S = size();
     stars.forEach((el, i) => {
-      const s = sy - dir * i * STEP, x = posX(s) - S / 2, y = (s + posY(s)) - sy - S / 2;
+      const s = sy - dir * i * STEP * k, [n, f] = phase(s), hop = Math.sin(Math.PI * f);
+      const x = posX(s) - S / 2, y = (s + posY(s)) - sy - S / 2 - 70 * hop;
+      const rot = 360 * n + 360 * ease(f) - 14, sc = 1 + .22 * hop;
       el.style.width = S + "px"; el.style.height = (S * .97) + "px";
-      el.style.transform = "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px) rotate(" + tilt(s).toFixed(1) + "deg)";
+      el.style.transform = "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px) rotate(" + rot.toFixed(1) + "deg) scale(" + sc.toFixed(3) + ")";
+      el.style.opacity = i === 0 ? 1 : Math.max(0, .95 * (1 - i / N) * Math.min(1, k * 2.2)).toFixed(3);
     });
     const c = colorsFor(innerHeight * .55);
     if (c[1] !== cur) { cur = c[1]; wrap.style.setProperty("--star", c[1]); wrap.style.setProperty("--trail", c[2]); }

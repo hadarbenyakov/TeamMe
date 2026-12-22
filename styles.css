@@ -1223,7 +1223,15 @@ body :not(.foot__word):not(.foot__word *):not(.nav__word):not(.nav__word *){text
 .closing__go{align-self:flex-end}
 @media (max-width:700px){.closing__card{min-height:260px}.closing__go{align-self:flex-end}}
 
-/* roller-coaster star */
-.star-follow{position:fixed;inset:0;z-index:4;pointer-events:none;--star:#E84C4C;--trail:#F1B1FF}
+/* the star sits in the background: section backgrounds move to a layer below it, content stays above it */
+.star-follow{position:fixed;inset:0;z-index:-1;pointer-events:none;--star:#E84C4C;--trail:#F1B1FF}
 .star-follow__s{position:absolute;left:0;top:0;stroke-width:7;stroke-linejoin:round;overflow:visible;transition:fill .9s ease,stroke .9s ease;will-change:transform}
+.page-home .fade,.page-home .stories,.page-home .endfade,.page-home .tailfade{background:none!important;position:relative}
+.page-home .stories,.page-home .endfade{z-index:auto}
+.page-home .fade::before,.page-home .stories::before,.page-home .endfade::before,.page-home .tailfade::before{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none}
+.page-home .fade::before{background:linear-gradient(180deg,var(--violet) 0,var(--lilac) 100%)}
+.page-home .stories::before,.page-home .endfade::before{background:var(--ink)}
+.page-home .tailfade::before{background:linear-gradient(180deg,var(--lilac) 0,var(--red) 100%)}
 @media (max-width:700px){.star-follow{display:none}}
+.page-home{background:transparent!important}
+html:has(.page-home){background:var(--ink)}
