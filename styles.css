@@ -1171,37 +1171,6 @@ body :not(.foot__word):not(.foot__word *):not(.nav__word):not(.nav__word *){text
 .team__arrow{width:clamp(44px,4.6vw,66px)}
 .team__label b{font-size:clamp(15px,1.35vw,20px)}
 
-/* hovering one team card fades the other two to 70% */
+/* hovering one team card fades the other two to 70% (only while a card itself is hovered) */
 .team__card{transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .4s ease}
-.team__grid:hover .team__card:not(:hover){opacity:.7}
-
-/* team: arrows start ON the person and run out of the photo to the label */
-.team__grid{max-width:none;padding-inline:clamp(100px,10.5vw,170px);gap:clamp(60px,10vw,160px)}
-.team__note{display:flex;align-items:center;height:30px;margin-top:-15px;gap:0;opacity:1;clip-path:inset(0 100% 0 0);transition:clip-path .7s ease .1s,opacity .2s}
-.team__note--r{left:var(--x);right:auto;margin-left:0;width:calc(100% - var(--x) + clamp(40px,4vw,64px));flex-direction:row}
-.team__note--l{right:calc(100% - var(--x));left:auto;margin-right:0;width:calc(var(--x) + clamp(40px,4vw,64px));flex-direction:row-reverse;clip-path:inset(0 0 0 100%)}
-.team__card:hover .team__note{clip-path:inset(0 0 0 0)}
-.team__note{opacity:1}
-.team__line{flex:1;height:30px;fill:none;stroke:var(--white);stroke-width:2;stroke-linecap:round;overflow:visible}
-.team__head{width:10px;height:14px;flex:none;fill:none;stroke:var(--white);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.team__note--l .team__line,.team__note--l .team__head{transform:scaleX(-1)}
-.team__dot{width:8px;height:8px;border-radius:50%;background:var(--white);flex:none;margin:0 -2px}
-.team__arrow{display:none}
-.team__label{position:absolute;top:50%;transform:translateY(-50%);margin:0}
-.team__note--r .team__label{left:100%;margin-left:8px}
-.team__note--l .team__label{right:100%;margin-right:8px}
-
-/* animate the parts, not the whole note (the label sits outside the note box) */
-.team__note,.team__note--l,.team__card:hover .team__note{clip-path:none;transition:none}
-.team__line{clip-path:inset(0 100% 0 0);transition:clip-path .6s ease .1s}
-.team__note--l .team__line{clip-path:inset(0 0 0 100%)}
-.team__dot,.team__head,.team__label{opacity:0;transition:opacity .3s ease}
-.team__card:hover .team__line{clip-path:inset(0 0 0 0)}
-.team__card:hover .team__dot{opacity:1}
-.team__card:hover .team__head,.team__card:hover .team__label{opacity:1;transition-delay:.55s}
-.team__grid{gap:clamp(70px,12.5vw,200px)}
-.team__grid{padding-inline:clamp(140px,13vw,210px);gap:clamp(60px,10vw,160px)}
-
-/* fade the others only while a card itself is hovered (not the gaps around them) */
-.team__grid:hover .team__card:not(:hover){opacity:1}
 .team__grid:has(.team__card:hover) .team__card:not(:hover){opacity:.7}
