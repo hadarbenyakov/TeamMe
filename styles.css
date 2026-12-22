@@ -1315,3 +1315,4 @@ body :not(.foot__word):not(.foot__word *):not(.nav__word):not(.nav__word *){text
 .page-contact .contact{background:linear-gradient(180deg,#F0A0D8 0,var(--red) 100%)!important}
 .page-contact .foot,.page-contact .foot::before,.page-contact .foot::after{background:var(--red)!important}
 .page-contact .contact-quotes{background:var(--red)}
+.page-contact .contact{padding-top:max(190px,24svh)!important}
