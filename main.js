@@ -291,6 +291,8 @@ if (document.body.classList.contains("page-home") && !matchMedia("(prefers-reduc
   const phase = s => { const u = s / SAL, f = u - Math.floor(u); return [Math.floor(u), f]; };
   const posX = s => (.5 + .38 * Math.sin(s * .0017)) * innerWidth;
   const posY = s => (.5 + .18 * Math.sin(s * .0011 + 1.2)) * innerHeight;
+  const PATH = [680,680,680,680,680,680,680,680,680,680,680,680,680,680,680,680,680,680,680,680,680,680,680,680,679,679,679,679,679,678,678,678,678,678,678,679,680,682,683,686,689,694,700,708,719,732,747,764,782,802,823,846,871,898,925,952,978,1004,1029,1052,1075,1096,1117,1138,1158,1174,1189,1202,1213,1222,1230,1236,1240,1242,1243,1243,1241,1237,1233,1228,1221,1214,1207,1198,1188,1177,1165,1152,1138,1123,1106,1088,1067,1045,1021,979,934,885,832,776,718,658,597,537,476,418,360,306,268,235,205,181,162,145,131,119,110,102,96,91,87,85,84,85,88,92,97,103,111,121,133,147,163,185,216,259,315,373,435,500,569,638,708,779,849,918,981,1037,1079,1110,1139,1163,1184,1203,1220,1234,1246,1257,1266,1274,1281,1288,1293,1297,1300,1302,1303,1302,1300,1297,1293,1286,1278,1268,1254,1238,1219,1194,1166,1134,1098,1056,1004,942,875,807,739,672,608,546,488,433,381,334,292,263,243,230,221,213,207,202,198,195,193,191,191,190,191,191,193,194,197,200,204,209,214,221,229,238,248,259,272,286,301,319,338,360,384,413,447,484,527,577,635,696,760,825,890,953,1015,1072,1125,1172,1214,1248,1275,1292,1303,1310,1312,1309,1304,1295,1283,1268,1250,1229,1205,1177,1145,1108,1069,1029,988,947,904,859,814,769,725,683,642,605,572,540,509,480,453,429,409,392,377,364,352,343,335,328,323,320,320,326,334,346,362,382,407,473,541,611,682,752,823,892,956,1017,1073,1124,1169,1208,1203,1194,1181,1165,1145,1122,1096,1066,1028,986,941,893,844,794,742,691,641,592,544,498,455,419,389,364,342,324,309,297,287,278,272,270,271,276,285,300,323,353,388,425,462,501,540,579,616,651,684,713,737,754,763,769,772,775,777,778,779,780,780,779,779,779,779];                                                                 // x (of 1440) every 25px of a 9300px page, drawn by hand
+  const pathX = py => { const t = Math.max(0, Math.min(1, py / document.documentElement.scrollHeight)) * 9300 / 25, i = Math.floor(t), f = t - i, a = PATH[Math.min(i, PATH.length - 1)], b = PATH[Math.min(i + 1, PATH.length - 1)]; return (a + (b - a) * f) / 1440 * innerWidth; };
   function colorsFor(y) { let c = SECTIONS[0]; for (const e of SECTIONS) if (e[0].getBoundingClientRect().top <= y) c = e; return c; }
   function frame() {
     const prev = sy; sy += (scrollY - sy) * .075;
@@ -299,7 +301,7 @@ if (document.body.classList.contains("page-home") && !matchMedia("(prefers-reduc
     k += (Math.min(1, Math.abs(v) / 14) - k) * .06;                                // trail strength: 0 at rest, grows while moving
     const S = size();
     stars.forEach((el, i) => {
-      const d = i * STEP * k, x = innerWidth * .78 - S / 2 - dir * d * .4, y = innerHeight * .55 - S / 2 - dir * d;   // stuck on screen; the trail streams out behind it
+      const py = sy + innerHeight * .55 - dir * i * STEP * k, x = pathX(py) - S / 2, y = py - sy - S / 2;   // follows the drawn path; the trail is the path just behind it
       el.style.width = S + "px"; el.style.height = (S * .97) + "px";
       el.style.transform = "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px) rotate(-14deg)";
       el.style.opacity = i === 0 ? 1 : Math.max(0, .95 * (1 - i / N) * Math.min(1, k * 2.2)).toFixed(3);
