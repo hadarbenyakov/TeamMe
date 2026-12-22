@@ -1023,3 +1023,9 @@ html.quiz-open{overflow:hidden}
 .page-home .quotes__title,.page-home .quote__name,.page-home .quote__role{color:var(--ink)}
 .page-home .quotes__wrap{margin:0}
 .page-home .quotes__title{margin-bottom:clamp(44px,5vw,80px)}
+
+/* the quotes card is filled red to pink, text white */
+.page-home .endfade .quotes{background:linear-gradient(180deg,var(--red) 0,color-mix(in srgb,var(--lilac) 70%,var(--red)) 100%);--qc:var(--white);color:var(--white)}
+.page-home .quotes__title,.page-home .quote__name,.page-home .quote__role{color:var(--white)}
+.page-home .quote__role{opacity:.92}
+.endfade{display:flow-root}
