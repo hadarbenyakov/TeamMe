@@ -1092,3 +1092,15 @@ html.quiz-open{overflow:hidden}
 
 /* running text is DM Sans everywhere (quotes included) */
 .page-home .quote__text{font-family:var(--mag);font-weight:400;line-height:1.4;font-size:clamp(20px,2.2vw,32px)}
+
+/* small running text in DM Sans too: footer, closing card, chips, project captions, team and quote names */
+.foot__col,.foot__col a,.foot__mail{font-family:var(--mag);font-weight:400}
+.closing__title,.closing__go{font-family:var(--mag);font-weight:500}
+.closing__title{letter-spacing:-.01em}
+.work__cap,.work__name,.work__what,.work__tags{font-family:var(--mag)}
+.work__name{font-weight:500}
+.work__what{font-weight:500}
+.team__card figcaption,.team__name,.team__role{font-family:var(--mag)}
+.team__name{font-weight:500}
+.page-home .quote__name,.page-home .quote__role{font-family:var(--mag)}
+.page-home .quote__name{font-weight:500}
