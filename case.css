@@ -156,3 +156,11 @@
 
 .cs-media{padding:0 var(--cs-pad) clamp(70px,9vw,130px);background:var(--white)}
 .cs-media video{display:block;width:100%;max-width:var(--cs-wrap);margin:0 auto;aspect-ratio:16/9;object-fit:cover;border-radius:clamp(16px,2vw,28px);background:#000}
+
+/* More projects: black, and tall enough that the cards and their names are never cut off */
+.more{background:var(--ink);color:var(--white);padding-bottom:clamp(90px,10vw,150px)}
+.more__track{height:clamp(380px,47vw,720px)}
+.more__arrow{color:var(--white)}
+.more__arrow--prev:hover,.more__arrow--next:hover{color:var(--lilac)}
+.more__name{color:var(--white)}
+.more__title{color:var(--white)}
