@@ -1029,3 +1029,4 @@ html.quiz-open{overflow:hidden}
 .page-home .quotes__title,.page-home .quote__name,.page-home .quote__role{color:var(--white)}
 .page-home .quote__role{opacity:.92}
 .endfade{display:flow-root}
+.page-home .endfade .quotes{background:rgba(255,255,255,.1)}
