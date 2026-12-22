@@ -1136,3 +1136,37 @@ body :not(.foot__word):not(.foot__word *):not(.nav__word):not(.nav__word *){text
 .team__name{font-size:clamp(17px,1.5vw,22px)}
 .team__role{font-size:clamp(13px,1.1vw,16px);opacity:.85}
 @media (max-width:700px){.team__grid{grid-template-columns:1fr;max-width:340px}.team__card:nth-child(n){transform:none}}
+
+/* team: hover grows the photo and hand-drawn arrows write who is who */
+.team__grid{max-width:1300px;gap:clamp(70px,11vw,160px)}
+.team__card{--r:0deg;--y:0px;--s:1;transform:translateY(var(--y)) rotate(var(--r)) scale(var(--s));transition:transform .5s cubic-bezier(.2,.8,.2,1);position:relative}
+.team__card:nth-child(1){--r:-2deg}
+.team__card:nth-child(2){--r:2.5deg;--y:clamp(24px,3vw,48px)}
+.team__card:nth-child(3){--r:-1.5deg;--y:clamp(8px,1vw,16px)}
+.team__card:nth-child(n){transform:translateY(var(--y)) rotate(var(--r)) scale(var(--s))}
+.team__card:hover{--s:1.06;z-index:2}
+.team__frame{position:relative}
+.team__note{position:absolute;top:var(--t);display:flex;align-items:flex-start;gap:6px;pointer-events:none;opacity:0;transition:opacity .35s ease .05s}
+.team__note--r{left:100%;margin-left:-14px;flex-direction:row-reverse}
+.team__note--l{right:100%;margin-right:-14px}
+.team__card:hover .team__note{opacity:1}
+.team__arrow{width:clamp(56px,6vw,86px);height:auto;flex:none;fill:none;stroke:var(--white);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;overflow:visible;stroke-dasharray:140;stroke-dashoffset:140;transition:stroke-dashoffset .7s ease .1s}
+.team__note--l .team__arrow{transform:scaleX(-1)}
+.team__note--r .team__arrow{transform:scaleY(1)}
+.team__card:hover .team__arrow{stroke-dashoffset:0}
+.team__label{display:grid;gap:0;font-family:var(--ham);color:var(--white);white-space:nowrap;margin-top:-6px}
+.team__note--r .team__label{text-align:left}
+.team__note--l .team__label{text-align:right}
+.team__label b{font-weight:700;font-size:clamp(16px,1.5vw,22px);line-height:1.1}
+.team__label i{font-style:normal;font-weight:300;font-size:clamp(13px,1.1vw,16px);opacity:.9}
+@media (max-width:700px){.team__note{display:none}}
+@media (prefers-reduced-motion:reduce){.team__card,.team__arrow,.team__note{transition:none}}
+
+/* team: fix label sides and sizes */
+.team__grid{max-width:1360px;gap:clamp(60px,13vw,200px)}
+.team__note--r{flex-direction:row;left:100%;margin-left:-16px}
+.team__note--l{flex-direction:row-reverse;right:100%;margin-right:-16px}
+.team__note--r .team__arrow{transform:scaleX(-1)}
+.team__note--l .team__arrow{transform:none}
+.team__arrow{width:clamp(44px,4.6vw,66px)}
+.team__label b{font-size:clamp(15px,1.35vw,20px)}
