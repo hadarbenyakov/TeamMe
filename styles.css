@@ -1196,3 +1196,10 @@ body :not(.foot__word):not(.foot__word *):not(.nav__word):not(.nav__word *){text
 .page-home .hero__logos .logos img{filter:brightness(0) invert(1)}
 .page-home .state__text{color:var(--white)}
 .page-home .stories .work__what{background:rgba(241,177,255,.7);color:var(--ink)}
+
+/* team: big, straight, evenly spaced cards */
+.team__grid{max-width:1480px;padding-inline:clamp(24px,4vw,64px);gap:clamp(28px,3.5vw,56px);align-items:start}
+.team__card:nth-child(n){--r:0deg;--y:0px}
+.team__photo{aspect-ratio:4/5}
+.team__card:hover{z-index:3}
+.team__label{text-shadow:0 1px 10px rgba(0,0,0,.35)}
