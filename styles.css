@@ -1079,3 +1079,7 @@ html.quiz-open{overflow:hidden}
 .page-home .closing{padding-top:clamp(120px,14vw,220px);padding-bottom:clamp(120px,14vw,220px)}
 .page-home .endfade .foot{padding-top:clamp(40px,5vw,80px)}
 .page-home .foot__mail,.page-home .foot__col--end a{color:var(--white)}
+
+/* even more air at the end */
+.team{padding-bottom:clamp(60px,7vw,120px)}
+.page-home .closing{padding-top:clamp(180px,20vw,300px);padding-bottom:clamp(180px,20vw,300px)}
