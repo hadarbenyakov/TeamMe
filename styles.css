@@ -989,3 +989,21 @@ html.quiz-open{overflow:hidden}
 /* home: the opening gradient runs violet to pink, and the about text stays on that pink */
 .page-home .hero{background:linear-gradient(180deg,var(--violet),var(--lilac))}
 .page-home .state{background:var(--lilac)}
+
+/* home ending: one gradient from the pink after the projects down to our red at the end of the footer */
+.endfade{position:relative;z-index:1;background:linear-gradient(180deg,var(--lilac) 0,var(--red) 100%)}
+.page-home .endfade .quotes{background:none;--qc:var(--ink);color:var(--ink);padding:clamp(70px,8vw,120px) 0 clamp(60px,7vw,110px)}
+.page-home .endfade .foot{background:none;position:relative;z-index:1;padding-top:clamp(40px,5vw,72px)}
+.page-home .endfade .foot__word{--bg:var(--red)}
+.page-home .quotes__title{color:var(--ink);margin-bottom:clamp(56px,6vw,96px)}
+.page-home .quotes__wrap{width:auto;margin:0 var(--pad);padding:0}
+.page-home .quote{gap:clamp(44px,4.4vw,68px)}
+.page-home .quote__text{font-family:var(--ham);font-weight:400;font-size:clamp(22px,2.5vw,38px);line-height:1.3;letter-spacing:0;max-width:min(1100px,100%)}
+.page-home .quote__name{font-family:var(--ham);font-weight:700;font-size:16px;color:var(--ink)}
+.page-home .quote__role{font-family:var(--ham);font-size:13px;color:var(--ink);opacity:.75}
+.page-home .quote__face{width:60px;height:60px;border-radius:16px}
+.page-home .quotes__bars{margin-top:clamp(52px,5.4vw,84px)}
+.closing{position:relative;display:flex;flex-direction:column;align-items:center;gap:clamp(28px,3.4vw,48px);padding:clamp(80px,10vw,150px) var(--pad) clamp(70px,9vw,130px);text-align:center;color:var(--ink)}
+.closing__text{margin:0;max-width:min(22em,92vw);font-family:var(--ham);font-weight:400;font-size:clamp(30px,min(4.7vw,7svh),90px);line-height:1.05}
+.closing__btn{color:var(--ink)}
+.closing__btn:hover{background:var(--ink);border-color:var(--ink);color:var(--white)}
