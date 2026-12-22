@@ -1311,3 +1311,7 @@ body :not(.foot__word):not(.foot__word *):not(.nav__word):not(.nav__word *){text
 .page-contact .form__status{color:var(--white)}
 .page-contact .contact{background:linear-gradient(180deg,#D98BF0 0,#E27C9A 45%,var(--red) 100%)!important}
 .page-contact .form{background:rgba(255,255,255,.2)}
+/* contact page: one gradient, pink at the top to red, and it stays red down to the footer */
+.page-contact .contact{background:linear-gradient(180deg,#F0A0D8 0,var(--red) 100%)!important}
+.page-contact .foot,.page-contact .foot::before,.page-contact .foot::after{background:var(--red)!important}
+.page-contact .contact-quotes{background:var(--red)}
